@@ -170,22 +170,35 @@ try {
   assert(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 
   const keyboard = await browser.newPage({ viewport: { width: 768, height: 1024 }, reducedMotion: "reduce" })
-  await keyboard.goto(app)
-  await keyboard.keyboard.press("Tab")
-  assert.match(await keyboard.evaluate(() => document.activeElement.textContent), /Skip to content/)
-  await keyboard.keyboard.press("Enter")
-  for (let tab = 0; tab < 8; tab++) {
+  const catalog = Promise.withResolvers()
+  const catalogUrl = `${app}/catalog.json`
+  await keyboard.route(catalogUrl, async route => {
+    await catalog.promise
+    await route.continue()
+  })
+  try {
+    await Promise.all([keyboard.waitForRequest(catalogUrl), keyboard.goto(app, { waitUntil: "domcontentloaded" })])
+    await keyboard.locator("#ask:enabled").waitFor()
     await keyboard.keyboard.press("Tab")
-    if (await keyboard.evaluate(() => document.activeElement.id === "question")) break
+    assert.match(await keyboard.evaluate(() => document.activeElement.textContent), /Skip to content/)
+    await keyboard.keyboard.press("Enter")
+    for (let tab = 0; tab < 8; tab++) {
+      await keyboard.keyboard.press("Tab")
+      if (await keyboard.evaluate(() => document.activeElement.id === "question")) break
+    }
+    assert.equal(await keyboard.evaluate(() => document.activeElement.id), "question")
+    await keyboard.keyboard.type("Who wrote the Golestan?")
+    await keyboard.keyboard.press("Tab")
+    await keyboard.keyboard.press("Tab")
+    assert.equal(await keyboard.evaluate(() => document.activeElement.id), "ask")
+    await keyboard.keyboard.press("Enter")
+    await keyboard.getByText("The guide is checking the collection.", { exact: true }).waitFor()
+    assert.equal(new URL(keyboard.url()).search, "")
+  } finally {
+    catalog.resolve()
   }
-  assert.equal(await keyboard.evaluate(() => document.activeElement.id), "question")
-  await keyboard.keyboard.type("Who wrote the Golestan?")
-  await keyboard.keyboard.press("Tab")
-  await keyboard.keyboard.press("Tab")
-  assert.equal(await keyboard.evaluate(() => document.activeElement.id), "ask")
-  await keyboard.keyboard.press("Enter")
   await keyboard.getByText("Reading complete.", { exact: true }).waitFor()
-  proof.keyboard = {focus: await keyboard.evaluate(() => document.activeElement.id),
+  proof.keyboard = { submittedWhileCatalogWasLoading: true, focus: await keyboard.evaluate(() => document.activeElement.id),
     records: await keyboard.locator("#answer h4").allTextContents()}
   assert.equal(proof.keyboard.focus, "answer-title")
   assert(proof.keyboard.records.includes("Saʿdi of Shiraz"))

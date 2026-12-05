@@ -88,14 +88,8 @@ function recordView(record, lang, catalog, isShelf = false) {
   return article
 }
 
-const catalog = await fetch("/catalog.json").then(response => {
-  if (!response.ok) throw new Error("Catalog unavailable")
-  return response.json()
-}).catch(() => {
-  element("collection-status").classList.remove("sr-only")
-  element("collection-status").textContent = "The collection is temporarily unavailable. Reload the page to try again."
-})
-const catalogById = new Map((catalog?.records || []).map(record => [record.id, record]))
+let catalog
+const catalogById = new Map()
 let filter = "all"
 function renderShelf() {
   if (!catalog) return
@@ -104,7 +98,12 @@ function renderShelf() {
   for (const button of filters.children) button.setAttribute("aria-pressed", String(button.dataset.filter === filter))
   element("collection-status").textContent = `${shown.length} records shown.`
 }
-if (catalog) {
+const catalogReady = fetch("/catalog.json").then(response => {
+  if (!response.ok) throw new Error("Catalog unavailable")
+  return response.json()
+}).then(data => {
+  catalog = data
+  for (const record of catalog.records) catalogById.set(record.id, record)
   for (const kind of ["all", ...catalog.kinds]) {
     const button = node("button", kind === "all" ? "All records" : labels[kind])
     button.type = "button"
@@ -121,7 +120,12 @@ if (catalog) {
   }
   window.addEventListener("hashchange", revealRecord)
   revealRecord()
-}
+  return true
+}).catch(() => {
+  element("collection-status").classList.remove("sr-only")
+  element("collection-status").textContent = "The collection is temporarily unavailable. Reload the page to try again."
+  return false
+})
 
 const trace = new TraceBus()
 const engine = new Engine({ originUrl: location.origin, trace })
@@ -259,6 +263,10 @@ form.addEventListener("submit", async event => {
   status.textContent = "The guide is checking the collection."
   const start = trace.events.length
   try {
+    if (!(await catalogReady)) {
+      status.textContent = "Reload the page to try the collection again."
+      return
+    }
     if (!(await loadGuide()) && !(await loadGuide())) throw new Error("Guide unavailable")
     const task = language.value === "auto" ? request
       : `[lang=${language.value}] ${request}`
@@ -284,3 +292,4 @@ form.addEventListener("submit", async event => {
     trace.spans.clear()
   }
 })
+button.disabled = false

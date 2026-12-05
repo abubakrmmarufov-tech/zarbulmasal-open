@@ -52,14 +52,14 @@
           </div>
           <form id="question-form">
             <label class="sr-only" for="question">Question about the collection</label>
-            <textarea id="question" name="question" rows="2" maxlength="1000" placeholder="What does Rudaki’s Muliyan poem mean?" aria-describedby="status" required></textarea>
+            <textarea id="question" rows="2" maxlength="1000" placeholder="What does Rudaki’s Muliyan poem mean?" aria-describedby="status" required></textarea>
             <div class="form-footer">
               <label for="language">Answer in</label>
-              <select id="language" name="language">
+              <select id="language">
                 <option value="auto">Match question</option><option value="en">English</option>
                 <option value="tg" lang="tg">Тоҷикӣ</option><option value="fa" lang="fa">فارسی</option><option value="ru" lang="ru">Русский</option>
               </select>
-            <button id="ask" class="primary" type="submit">Ask the guide</button>
+              <button id="ask" class="primary" type="submit" disabled>Ask the guide</button>
             </div>
           </form>
           <p id="status" class="status" role="status"></p>
