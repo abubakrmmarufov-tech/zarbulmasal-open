@@ -1,4 +1,4 @@
-import { chooseLanguage, defaultModel, parseRequest, plan } from "./catalog.mjs"
+import { chooseLanguage, citedRecord, defaultModel, parseRequest, plan } from "./catalog.mjs"
 import { mcpNames } from "./protocol.mjs"
 
 const messages = {
@@ -59,8 +59,9 @@ export function catalogCompletion(body) {
       return call(kind + "_specialist", { request: header + query.slice(0, 1200 - header.length) }, index)
     }) }
   }
-  const returned = new Map(matchedResults.flatMap(result => result.records || []).map(record => [record?.id, record]))
-  const found = matches.map(record => returned.get(record.id)).filter(Boolean)
+  const returned = new Set(matchedResults.flatMap(result => Array.isArray(result.records) ? result.records : [])
+    .map(record => record?.id))
+  const found = matches.filter(record => returned.has(record.id)).map(record => citedRecord(record, lang))
   return { content: JSON.stringify({
     schema: "zarbulmasal.lesson.v1",
     language: lang,

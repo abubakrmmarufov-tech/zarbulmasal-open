@@ -1,4 +1,4 @@
-// Modified by Zarbulmasal Open (2026-12-06): bound network requests and omit cookies or automatic redirects.
+// Modified by Zarbulmasal Open (2026-12-06): bound network requests, omit cookies or redirects, and recover from a failed handshake.
 // mcp.js — an MCP (Model Context Protocol) client.
 //
 // Lets a browser-run agent call a HOSTED MCP server over JSON-RPC 2.0 / HTTP
@@ -17,7 +17,7 @@ export class McpClient {
     this.headers = headers || {};
     this.onProgress = onProgress;
     this.sessionId = null;
-    this.initialized = null; // a promise, once
+    this.initialized = null; // shared by concurrent calls until the handshake succeeds or fails
     this.rpcId = 0;
   }
 
@@ -38,14 +38,13 @@ export class McpClient {
 
       const resp = await fetch(this.url, { method: "POST", headers, body: JSON.stringify(body), credentials: "omit",
         redirect: "error", signal: AbortSignal.timeout(8000) });
-      const sid = resp.headers.get("Mcp-Session-Id");
-      if (sid) this.sessionId = sid;
-      if (notification) { this.trace?.end(span, { status: "ok", notification: true }); return null; }
-
       if (!resp.ok) {
         const text = await resp.text();
         throw new Error(`MCP HTTP ${resp.status}: ${text.slice(0, 200)}`);
       }
+      const sid = resp.headers.get("Mcp-Session-Id");
+      if (sid) this.sessionId = sid;
+      if (notification) { this.trace?.end(span, { status: "ok", notification: true }); return null; }
       const json = await readJsonRpcResponse(resp, body.id, (notice) => {
         const params = notice.params || {};
         const message = params.message || params.data?.message || (typeof params.data === "string" ? params.data : "");
@@ -78,7 +77,11 @@ export class McpClient {
         clientInfo: { name: "neuro-san-web", title: "neuro-san-web MCP client", version: "0.1.0" },
       }, { parentSpan });
       await this._rpc("notifications/initialized", {}, { parentSpan, notification: true });
-    })();
+    })().catch(error => {
+      this.initialized = null;
+      this.sessionId = null;
+      throw error;
+    });
     return this.initialized;
   }
 

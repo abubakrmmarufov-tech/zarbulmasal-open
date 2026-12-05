@@ -5,7 +5,7 @@ Source and language pass completed December 6, 2026, China time. The release can
 | Record | What may be published | Review result |
 |---|---|---|
 | Rudaki | Public biographical facts and project summary | Confirmed early New Persian poetry, music, Nasr II’s Bukhara court, the approximate death year and limited surviving corpus. Clarified the Tajik account of his music. |
-| Saʿdi of Shiraz | Public biographical facts and project summary | Confirmed the thirteenth-century poet and prose writer, Shiraz and the combination of poetry and prose in the *Golestan*. Added a manuscript catalogue as a second source. |
+| Saʿdi of Shiraz | Public biographical facts and project summary | Confirmed the thirteenth-century poet and prose writer, Shiraz and the combination of poetry and prose in the *Golestan*. Added a manuscript catalogue and the Ganjoor biography and works index. |
 | The scent of the Muliyan stream | One classical Persian couplet, Tajik Cyrillic rendering, and project English and Russian translations | Checked against the Persian edition and Askar Hakim’s published Tajik reading. Preserved the repeated ending. The note identifies the Nasr II story as a later account. |
 | The children of Adam | One classical Persian couplet, Tajik Cyrillic rendering, and project English and Russian translations | Kept the selected text’s wording and noted the variant. Chose the attested **Банӣ** spelling without treating alternatives as errors. Reworked the translations to retain the shared origin and parts metaphor. |
 | Out of sight, out of mind | Traditional Tajik wording and project editorial reading | The 2019 linguistics bulletin attests the phrase. The project labels the connection with Rudaki’s couplet as an interpretation. |
@@ -19,7 +19,7 @@ Source and language pass completed December 6, 2026, China time. The release can
 | gawhar · essence | Lexical fact and new contextual gloss | Checked the jewel and figurative essence or origin senses in Moʿin. The verse uses the figurative sense. |
 | Saʿid Nafisi’s edition of Rudaki | Bibliographic metadata and scholarly-source links | Confirmed the three-volume Tehran edition dated 1931–40 in Iranica. Added a university library holding for an individual volume. |
 | Golestan | Bibliographic metadata and scholarly-source links | Confirmed completion in 1258. The chapter and story numbers are specific to the Ganjoor edition. |
-| Shahnama · Book of Kings | Bibliographic metadata and scholarly-source links | Confirmed Ferdowsi’s epic and its legendary and historical scope. The library links give more context without republishing an edition. |
+| Shahnama · Book of Kings | Bibliographic metadata and scholarly-source links | Confirmed Ferdowsi’s epic and its legendary and historical scope. The library and Smithsonian links give more context without republishing an edition. |
 
 The [machine-readable manifest](../data/release-manifest.json) maps all sixteen records to their citations and distinguishes the status of each text field. The browser labels the classical excerpt, rendering or project translation. See [Attribution](attribution.md) for the terms, and [Rights research](release-rights-research.md) for the publisher and legal references.
 

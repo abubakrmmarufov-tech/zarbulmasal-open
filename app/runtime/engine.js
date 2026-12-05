@@ -201,6 +201,9 @@ export class Engine {
 
   async _compile(base, manifest, entry, { isTop = false } = {}) {
     const hoconUrl = resolveUrl(base, entry.hocon);
+    if (new URL(hoconUrl).origin !== new URL(base).origin) {
+      throw new Error("The network definition must be hosted on the manifest’s origin.");
+    }
     const text = await fetchText(hoconUrl);
     const config = parseHocon(text);
     if (!Array.isArray(config.tools) || config.tools.some(agent => !agent || typeof agent !== "object" ||

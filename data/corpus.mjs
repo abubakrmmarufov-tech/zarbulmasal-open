@@ -8,6 +8,7 @@ export const sources = {
   muliyanTajik: { label: "Rudaki Institute of Language and Literature · Askar Hakim on the Muliyan couplet", url: "https://izar.tj/ru/node/1088" },
   saadi: { label: "Encyclopaedia Iranica · Golestān-e Saʿdi", url: "https://www.iranicaonline.org/articles/golestan-e-sadi/" },
   saadiLibrary: { label: "Library of Congress · Saʿdi’s Gulistan manuscript", url: "https://www.loc.gov/item/2019714510/" },
+  saadiWorks: { label: "Ganjoor · Saʿdi’s biography and works", url: "https://ganjoor.net/saadi" },
   bani: { label: "Ganjoor · Golestan, chapter 1, story 10", url: "https://ganjoor.net/saadi/golestan/gbab1/sh10" },
   baniTajik: { label: "Omuzgor · Tajik spelling and edition discussion", url: "https://omuzgor-gazeta.tj/ban-durust-jo-bani/" },
   gawhar: { label: "Moʿin Persian Dictionary · gawhar", url: "https://vajehyab.com/moein/%DA%AF%D9%88%D9%87%D8%B1" },
@@ -18,7 +19,8 @@ export const sources = {
   nafisiCatalog: { label: "CiNii Books · University library holding of Nafisi’s Rudaki edition", url: "https://ci.nii.ac.jp/ncid/BC18563930?l=en" },
   reading: { label: "Persian Language Online · Rudaki, Persian text and reading notes", url: "https://persianlanguageonline.com/persian-poetry/rudaki/" },
   classical: { label: "Encyclopaedia Iranica · Classical Persian Literature", url: "https://www.iranicaonline.org/articles/iran-viii2-classical-persian-literature/" },
-  shahnamaLibrary: { label: "Library of Congress · Shah-nameh manuscript and description", url: "https://www.loc.gov/item/2012498868/" }
+  shahnamaLibrary: { label: "Library of Congress · Shah-nameh manuscript and description", url: "https://www.loc.gov/item/2012498868/" },
+  shahnamaSmithsonian: { label: "Smithsonian National Museum of Asian Art · Shahnama overview", url: "https://asia-archive.si.edu/learn/shahnama/" }
 }
 
 const note = "new-editorial"
@@ -38,7 +40,7 @@ export const records = [
       "Абӯабдуллоҳи Ҷаъфари Рӯдакӣ аз нахустин шоирони форсии нав буд. Ӯ дар дарбори Насри II дар Бухоро шеър мегуфт ва соз менавохт. Ӯ тақрибан соли 941 даргузашт. Аз осораш танҳо бахше боқӣ мондааст.",
       "ابوعبدالله جعفر رودکی، شاعر آغازین فارسی نو و موسیقی‌دان دربار نصر دوم سامانی در بخارا بود. او حدود سال ۹۴۱ میلادی درگذشت و تنها بخشی از آثارش باقی مانده است.",
       "Абу Абдаллах Джафар Рудаки — один из ранних поэтов новоперсидского языка и музыкант при дворе Насра II в Бухаре. Он умер около 941 года. Сохранилась лишь часть его произведений.")),
-  record("saadi", "poets", "saadi", note, ["saadi", "saadiLibrary"], localized("Saʿdi of Shiraz", "Саъдии Шерозӣ", "سعدی شیرازی", "Саади Ширази"),
+  record("saadi", "poets", "saadi", note, ["saadi", "saadiLibrary", "saadiWorks"], localized("Saʿdi of Shiraz", "Саъдии Шерозӣ", "سعدی شیرازی", "Саади Ширази"),
     localized(
       "Saʿdi of Shiraz was a thirteenth-century Persian poet and prose writer. His Golestan brings brief stories and verse together, often to draw out a moral observation.",
       "Саъдии Шерозӣ шоир ва нависандаи форсизабони асри XIII буд. Дар «Гулистон» ҳикояҳои кӯтоҳ ва шеърро ба ҳам меорад ва аз онҳо натиҷаи ахлоқӣ мегирад.",
@@ -107,7 +109,7 @@ export const records = [
       "Саъдӣ «Гулистон»-ро соли 1258 ба анҷом расонд. Дар матни «Ганҷур» шеъри «Банӣ Одам» дар ҳикояти даҳуми боби аввал омадааст.",
       "سعدی گلستان را در ۱۲۵۸ میلادی به پایان رساند. در متن گنجور، شعر «بنی آدم» در حکایت دهم باب اول آمده است.",
       "Саади завершил «Гулистан» в 1258 году. В издании на сайте «Ганджур» стихи «Дети Адама» находятся в десятом рассказе первой главы.")),
-  record("shahnama", "books", "general", facts, ["classical", "shahnamaLibrary"], localized("Shahnama · Book of Kings", "Шоҳнома", "شاهنامه", "Шахнаме · Книга царей"),
+  record("shahnama", "books", "general", facts, ["classical", "shahnamaLibrary", "shahnamaSmithsonian"], localized("Shahnama · Book of Kings", "Шоҳнома", "شاهنامه", "Шахнаме · Книга царей"),
     localized("Ferdowsi’s verse epic tells the stories of Iran’s legendary and historical rulers. The scholarly overview situates it within the classical Persian literary tradition.",
       "«Шоҳнома»-и Фирдавсӣ достони назмии шоҳони асотирию таърихии Эрон аст. Мақолаи илмӣ ҷойгоҳи онро дар адабиёти классикии форсӣ шарҳ медиҳад.",
       "شاهنامهٔ فردوسی منظومه‌ای حماسی دربارهٔ شاهان افسانه‌ای و تاریخی ایران است. مقالهٔ پژوهشی جایگاه آن را در ادبیات کلاسیک فارسی شرح می‌دهد.",

@@ -262,8 +262,28 @@ try {
   const deniedResult = await peerPage.evaluate(prompt => window.runTeacher(prompt), guidePrompt)
   assert.equal(previousContacts, contacts.length)
   assert.match(deniedResult.text, /allowed_peers/)
+
+  const graphUrl = `${app}/zarbulmasal.network.json`
+  const peerFailures = {}
+  for (const [label, intercept, expected] of [
+    ["malformed graph", route => route.fulfill({ status: 200, body: "unreadable graph",
+      contentType: "application/json", headers: { "access-control-allow-origin": "*" } }), /(?:HOCON|JSON) parse error|Unexpected token/i],
+    ["blocked graph request", route => route.abort("failed"), /failed to fetch|networkerror|load failed/i]
+  ]) {
+    await peerPage.route(graphUrl, intercept)
+    try {
+      await peerPage.goto(teacherOrigin)
+      await peerPage.waitForFunction(() => typeof window.runTeacher === "function")
+      const failure = await peerPage.evaluate(prompt => window.runTeacher(prompt), guidePrompt)
+      assert.deepEqual(failure.remote, ["error"], label)
+      assert.match(failure.text, expected, label)
+      assert.deepEqual(failure.agents, ["teacher"], label)
+      peerFailures[label] = failure.text
+    } finally { await peerPage.unroute(graphUrl, intercept) }
+  }
+  proof.interoperability.failures = peerFailures
   await writeFile(resolve(output, "journey-proof.json"), JSON.stringify(proof, null, 2) + "\n")
-  console.log("Browser scenarios passed: desktop lesson, eight everyday questions, contextual and language follow-ups, reset, blank and unsupported questions, recovery from discovery HTTP 503 responses, phone jump and RTL, keyboard, independent discovery and invocation, consent decline, policy denial, and exact-name mismatch.")
+  console.log("Browser scenarios passed: desktop lesson, eight everyday questions, contextual and language follow-ups, reset, blank and unsupported questions, discovery recovery, phone jump and RTL, keyboard on a slow load, independent discovery and invocation, consent and policy denial, exact-name mismatch, malformed graph and blocked graph request.")
   console.log("Four WCAG axe scans reported zero violations.")
   console.log(`Four local browser runs: ${time.map(value => Math.round(value) + " ms").join(", ")}.`)
   console.log(`Screenshots: ${output}`)

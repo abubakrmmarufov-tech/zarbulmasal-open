@@ -21,6 +21,11 @@ export const siteHeaders = {
   "Referrer-Policy": "no-referrer"
 }
 const loopback = new Set(["localhost", "127.0.0.1", "[::1]"])
+const loopbackListeners = new Set(["127.0.0.1", "::1"])
+
+function localOrigin({ address, port }) {
+  return `http://${address === "::1" ? "[::1]" : "127.0.0.1"}:${port}`
+}
 
 function originFromEnv(value) {
   const url = new URL(value)
@@ -132,9 +137,12 @@ export function makeServer({ origin, provider, requestOrigin = () => origin, cli
     res.setHeader("Cache-Control", "no-store")
     let release
     try {
-      const base = requestOrigin(req) || `http://127.0.0.1:${server.address().port}`
+      const base = requestOrigin(req) || localOrigin(server.address())
       const path = new URL(req.url, base).pathname
-      const files = publicFiles(base, provider)
+      const baseUrl = new URL(base)
+      const localProvider = provider && loopbackListeners.has(server.address()?.address) &&
+        loopback.has(baseUrl.hostname) && req.headers.host === baseUrl.host ? provider : undefined
+      const files = publicFiles(base, localProvider)
       const toolScope = kinds.find(kind => path === `/${kind}/mcp`)
       const toolEndpoint = path === "/mcp" || Boolean(toolScope)
       const routerEndpoint = path === "/v1/chat/completions"
@@ -153,8 +161,8 @@ export function makeServer({ origin, provider, requestOrigin = () => origin, cli
           res.setHeader("Allow", "POST, OPTIONS")
           return sendJson(res, 405, { error: "Use POST." }, req.method)
         }
-        if (routerEndpoint && provider && req.headers.origin && req.headers.origin !== base) {
-          return sendJson(res, 403, { error: "This provider is available to the publishing site." })
+        if (routerEndpoint && provider && (!localProvider || (req.headers.origin && req.headers.origin !== base))) {
+          return sendJson(res, 403, { error: "The configured provider is for direct loopback development only." })
         }
         release = (toolEndpoint ? mcpSlot : inferenceSlot)(clientAddress(req))
         if (!release) {
@@ -169,7 +177,7 @@ export function makeServer({ origin, provider, requestOrigin = () => origin, cli
           return res.end()
         }
         validateInference(body)
-        if (provider) return await sendProvider(req, res, body, provider)
+        if (localProvider) return await sendProvider(req, res, body, localProvider)
         try {
           return sendCatalogCompletion(res, body, catalogCompletion(body))
         } catch {
@@ -179,7 +187,7 @@ export function makeServer({ origin, provider, requestOrigin = () => origin, cli
       if (!["GET", "HEAD"].includes(req.method)) return sendJson(res, 405, { error: "Use GET or HEAD." }, req.method)
       if (files.has(path)) return sendJson(res, 200, files.get(path), req.method)
       if (path === "/catalog.json") return sendJson(res, 200, corpus, req.method)
-      if (path === "/health") return sendJson(res, 200, { network: networkName, model: provider?.model || defaultModel }, req.method)
+      if (path === "/health") return sendJson(res, 200, { network: networkName, model: localProvider?.model || defaultModel }, req.method)
       const page = path === "/" || path === `/${networkName}` ? "/index.html" : path
       const filename = resolve(appRoot, "." + decodeURIComponent(page))
       const type = types[extname(filename)]
@@ -210,6 +218,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (production && !PUBLIC_ORIGIN) throw new Error("Set PUBLIC_ORIGIN for production.")
   const origin = PUBLIC_ORIGIN && originFromEnv(PUBLIC_ORIGIN)
   if (production && !origin.startsWith("https:")) throw new Error("Production requires an HTTPS PUBLIC_ORIGIN.")
-  const server = makeServer({ origin, provider: providerFromEnv(process.env) })
-  server.listen(Number(PORT), HOST, () => console.log(`Zarbulmasal Open: ${origin || `http://127.0.0.1:${server.address().port}`}`))
+  const provider = providerFromEnv(process.env)
+  if (provider && (production || !(loopback.has(HOST) || loopbackListeners.has(HOST)) ||
+    (origin && !loopback.has(new URL(origin).hostname)))) {
+    throw new Error("The configured provider is for direct loopback development only. Remove the LLM_* settings for deployment.")
+  }
+  const server = makeServer({ origin, provider })
+  server.listen(Number(PORT), HOST, () => console.log(`Zarbulmasal Open: ${origin || localOrigin(server.address())}`))
 }

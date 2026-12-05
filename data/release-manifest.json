@@ -37,6 +37,10 @@
       "label": "Library of Congress · Saʿdi’s Gulistan manuscript",
       "url": "https://www.loc.gov/item/2019714510/"
     },
+    "saadiWorks": {
+      "label": "Ganjoor · Saʿdi’s biography and works",
+      "url": "https://ganjoor.net/saadi"
+    },
     "bani": {
       "label": "Ganjoor · Golestan, chapter 1, story 10",
       "url": "https://ganjoor.net/saadi/golestan/gbab1/sh10"
@@ -80,6 +84,10 @@
     "shahnamaLibrary": {
       "label": "Library of Congress · Shah-nameh manuscript and description",
       "url": "https://www.loc.gov/item/2012498868/"
+    },
+    "shahnamaSmithsonian": {
+      "label": "Smithsonian National Museum of Asian Art · Shahnama overview",
+      "url": "https://asia-archive.si.edu/learn/shahnama/"
     }
   },
   "records": [
@@ -106,7 +114,8 @@
       "rights": "new-editorial",
       "refs": [
         "saadi",
-        "saadiLibrary"
+        "saadiLibrary",
+        "saadiWorks"
       ],
       "languages": [
         "en",
@@ -375,7 +384,8 @@
       "rights": "bibliographic-facts",
       "refs": [
         "classical",
-        "shahnamaLibrary"
+        "shahnamaLibrary",
+        "shahnamaSmithsonian"
       ],
       "languages": [
         "en",
