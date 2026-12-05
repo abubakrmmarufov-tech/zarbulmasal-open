@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read Tajik and Persian literature across scripts and ask a browser-based agent for a cited lesson.">
-  <title>Zarbulmasal Open — Read across scripts</title>
+  <meta name="description" content="Read Rudaki and Saʿdi in Persian and Tajik Cyrillic, with English and Russian translations and sources.">
+  <title>Zarbulmasal Open — Tajik and Persian poetry</title>
   <link rel="icon" type="image/png" href="/assets/mark.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="alternate" type="application/json" href="/agent-manifest.json" title="Open Agentic Web manifest">
@@ -17,35 +17,33 @@
       <a class="brand" href="/"><span class="stamp" aria-hidden="true">З</span><span>Zarbulmasal <span class="brand-open">Open</span></span></a>
       <nav aria-label="Main navigation">
         <a href="#collection">Collection</a>
-        <a href="#agents">For agents <span aria-hidden="true">↗</span></a>
+        <a href="#agents">For agents</a>
       </nav>
     </div>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
-        <div class="eyebrow"><span class="line"></span> Tajik &amp; Persian literary heritage</div>
-        <h1 id="headline">Read across<br><em>scripts.</em></h1>
-        <p class="lede">Follow a line of poetry into its history, its language, and the sayings it brings to mind. Every reading leads back to its sources.</p>
-        <a class="primary" href="#reading-room">Open the reading room <span aria-hidden="true">↘</span></a>
+        <h1 id="headline">Tajik and <span>Persian poetry</span></h1>
+        <p class="lede">Read Rudaki and Saʿdi in Persian and Tajik Cyrillic, with English and Russian translations. Each poem links to its sources.</p>
+        <a class="primary" href="#reading-room">Open the reading room</a>
       </div>
       <figure class="folio">
         <div class="image-frame"><img src="/assets/shahnama.jpg" width="651" height="1200" alt="Figures in a painted manuscript pavilion overlooking a garden and water."></div>
-        <figcaption><span><i>Shahnama</i>, 1663–69</span><a href="https://www.metmuseum.org/art/collection/search/446551">The Met · Public domain ↗</a></figcaption>
+        <figcaption><span><i>Shahnama</i>, 1663–69</span><a href="https://www.metmuseum.org/art/collection/search/446551">The Met · Public domain</a></figcaption>
       </figure>
       <aside class="margin-quote">
         <p lang="fa" dir="rtl">بوی جوی مولیان آید همی</p>
         <p lang="tg">Бӯи ҷӯи Мӯлиён ояд ҳаме.</p>
-        <p class="credit"><a href="#record-muliyan-poem">Rudaki, opening line ↗</a></p>
+        <p class="credit"><a href="#record-muliyan-poem">Rudaki’s opening line</a></p>
       </aside>
     </section>
 
     <section class="room" id="reading-room" aria-labelledby="reading-title">
       <div class="wrap room-grid">
         <div class="room-header">
-          <p class="eyebrow">The reading room</p>
           <h2 id="reading-title">Start with a question</h2>
-          <p>Ask about Rudaki, the Samanids, Saʿdi, or words in the collection.</p>
+          <p>Ask about a poem, its history, or an unfamiliar word.</p>
         </div>
         <div class="console">
           <div id="reading-context" class="reading-context" hidden>
@@ -61,7 +59,7 @@
                 <option value="auto">Match question</option><option value="en">English</option>
                 <option value="tg" lang="tg">Тоҷикӣ</option><option value="fa" lang="fa">فارسی</option><option value="ru" lang="ru">Русский</option>
               </select>
-              <button id="ask" class="primary" type="submit">Ask the guide <span aria-hidden="true">↑</span></button>
+            <button id="ask" class="primary" type="submit">Ask the guide</button>
             </div>
           </form>
           <p id="status" class="status" role="status"></p>
@@ -95,8 +93,7 @@
     <section class="collection wrap" id="collection" aria-labelledby="collection-title">
       <header class="section-head">
         <div>
-          <p class="eyebrow">Open collection</p>
-          <h2 id="collection-title">Explore the shelves</h2>
+          <h2 id="collection-title">The collection</h2>
         </div>
         <div class="edition">
           <label for="edition-language">Reading language</label>
@@ -114,9 +111,8 @@
     <section class="agents" id="agents" aria-labelledby="agent-title">
       <div class="wrap agents-inner">
         <div>
-          <p class="eyebrow">For developers</p>
-          <h2 id="agent-title">Bring your own agent</h2>
-          <p>Import the published network into an Open Agentic Web runtime. Your browser runs the coordinator and its specialists. A read-only MCP service supplies records and citations.</p>
+          <h2 id="agent-title">Use the agent network</h2>
+          <p>Open the network URL in an Open Agentic Web runtime. Six specialists retrieve records and citations through read-only MCP tools.</p>
         </div>
         <div class="agent-links">
           <div class="endpoint">
@@ -126,9 +122,9 @@
           </div>
           <p id="copy-status" role="status" class="copy-status"></p>
           <div class="link-row">
-            <a href="/agent-manifest.json">Manifest ↗</a>
-            <a href="/zarbulmasal.network.json">Network JSON ↗</a>
-            <a href="/runtime/index.js">Browser runtime ↗</a>
+            <a href="/agent-manifest.json">Manifest</a>
+            <a href="/zarbulmasal.network.json">Network JSON</a>
+            <a href="/runtime/index.js">Browser runtime</a>
           </div>
         </div>
       </div>

@@ -77,7 +77,7 @@ function recordView(record, lang, catalog, isShelf = false) {
   const list = node("ul")
   for (const id of record.refs) {
     const source = catalog.sources[id]
-    const link = node("a", source.label + " ↗")
+    const link = node("a", source.label)
     link.href = source.url
     const line = node("li")
     line.append(link)
@@ -146,7 +146,7 @@ element("copy").addEventListener("click", async () => {
     element("copy-status").textContent = "Network URL copied."
   } catch {
     endpoint.select()
-    element("copy-status").textContent = "The network URL is selected. Use your browser’s copy command."
+    element("copy-status").textContent = "Copy the selected URL with your browser’s copy command."
   }
 })
 for (const button of document.querySelectorAll("[data-question]")) {
@@ -173,7 +173,7 @@ function updateTopic(record, language) {
   setLanguage(topic, language)
   element("reading-context").hidden = !record
   followUp.hidden = !record
-  question.placeholder = record ? "Ask a follow-up or name a new topic" : originalPlaceholder
+  question.placeholder = record ? "Ask a follow-up or start a new topic" : originalPlaceholder
 }
 
 question.addEventListener("input", clearQuestionFeedback)
@@ -192,7 +192,7 @@ function showAnswer(raw) {
   let lesson
   try { lesson = JSON.parse(candidate) } catch { /* checked below */ }
   if (lesson?.schema !== "zarbulmasal.lesson.v1" || !catalog?.languages.includes(lesson.language) || !Array.isArray(lesson.records)) {
-    answer.replaceChildren(node("p", "The guide did not return a verifiable reading. Try a narrower question or browse the collection."))
+    answer.replaceChildren(node("p", "The guide couldn’t verify this answer. Try a more specific question or browse the collection."))
     element("answer-count").textContent = "No verified result"
     return false
   }
@@ -237,7 +237,7 @@ function showActivity(after) {
     event.phase === "end" && event.status === "ok")
   activity.replaceChildren(
     ...[...names].map(name => node("li", name)),
-    ...(completed ? [node("li", "Cultural guide assembled the response")] : [])
+    ...(completed ? [node("li", "The guide combined the results")] : [])
   )
   if (!activity.children.length) activity.append(node("li", "No specialist call completed."))
   element("activity-count").textContent = names.size ? `${names.size} consulted` : ""
@@ -275,7 +275,7 @@ form.addEventListener("submit", async event => {
       answerTitle.scrollIntoView({ block: "start", behavior: "instant" })
     }
   } catch {
-    status.textContent = "The guide could not finish. Try again or browse the collection."
+    status.textContent = "The guide couldn’t answer. Try again or browse the collection."
   } finally {
     button.disabled = false
     reset.disabled = false
