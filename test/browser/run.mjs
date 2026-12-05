@@ -13,7 +13,7 @@ if (!officialRuntime) throw new Error("Set OFFICIAL_RUNTIME to the official cont
 const output = resolve(process.env.SCREENSHOT_DIR || ".local/screenshots")
 await mkdir(output, { recursive: true })
 const bound = []
-const proof = { everydayQuestions: [], followUps: {}, phone: {}, keyboard: {}, interoperability: {} }
+const proof = { everydayQuestions: [], followUps: {}, recovery: {}, phone: {}, keyboard: {}, interoperability: {} }
 async function start(server) {
   await once(server.listen(0, "127.0.0.1"), "listening")
   bound.push(server)
@@ -125,6 +125,23 @@ try {
   await desktop.getByText("The collection has no matching evidence.", { exact: false }).waitFor()
   assert.equal(await desktop.locator("#answer article").count(), 0)
   assert.deepEqual(errors, [])
+  const recovery = await browser.newPage()
+  let discoveryAttempts = 0
+  try {
+    await recovery.route(`${app}/agent-manifest.json`, async route => {
+      discoveryAttempts++
+      if (discoveryAttempts > 1) return route.continue()
+      await route.fulfill({ status: 503, body: "Discovery temporarily unavailable" })
+    })
+    await recovery.goto(app)
+    await recovery.locator("#cards article").first().waitFor()
+    const records = await ask(recovery, "Who was Rudaki?")
+    assert.deepEqual(records, ["Rudaki"])
+    assert.equal(discoveryAttempts, 2)
+    proof.recovery = { discoveryAttempts, records }
+  } finally {
+    await recovery.close()
+  }
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 1, hasTouch: true })
   await mobile.goto(app)
   await mobile.locator("#cards article").first().waitFor()
@@ -233,7 +250,7 @@ try {
   assert.equal(previousContacts, contacts.length)
   assert.match(deniedResult.text, /allowed_peers/)
   await writeFile(resolve(output, "journey-proof.json"), JSON.stringify(proof, null, 2) + "\n")
-  console.log("Browser scenarios passed: desktop lesson, eight everyday questions, contextual and language follow-ups, reset, blank and unsupported questions, phone jump and RTL, keyboard, independent discovery and invocation, consent decline, policy denial, and exact-name mismatch.")
+  console.log("Browser scenarios passed: desktop lesson, eight everyday questions, contextual and language follow-ups, reset, blank and unsupported questions, recovery from discovery HTTP 503 responses, phone jump and RTL, keyboard, independent discovery and invocation, consent decline, policy denial, and exact-name mismatch.")
   console.log("Four WCAG axe scans reported zero violations.")
   console.log(`Four local browser runs: ${time.map(value => Math.round(value) + " ms").join(", ")}.`)
   console.log(`Screenshots: ${output}`)

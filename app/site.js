@@ -125,11 +125,19 @@ if (catalog) {
 
 const trace = new TraceBus()
 const engine = new Engine({ originUrl: location.origin, trace })
-const guideReady = engine.loadTop().then(({ manifest }) => {
-  const href = new URL(manifest.networks[0].name, location.origin + "/")
-  element("endpoint").value = href.href
-  return manifest
-}).catch(() => null)
+let guideReady
+function loadGuide() {
+  guideReady ??= engine.loadTop().then(({ manifest }) => {
+    const href = new URL(manifest.networks[0].name, location.origin + "/")
+    element("endpoint").value = href.href
+    return true
+  }).catch(() => {
+    guideReady = undefined
+    return false
+  })
+  return guideReady
+}
+void loadGuide()
 element("copy").addEventListener("click", async () => {
   const endpoint = element("endpoint")
   if (!endpoint.value) return
@@ -251,7 +259,7 @@ form.addEventListener("submit", async event => {
   status.textContent = "The guide is checking the collection."
   const start = trace.events.length
   try {
-    if (!(await guideReady)) throw new Error("Guide unavailable")
+    if (!(await loadGuide()) && !(await loadGuide())) throw new Error("Guide unavailable")
     const task = language.value === "auto" ? request
       : `[lang=${language.value}] ${request}`
     const result = await engine.runTurn(task)
