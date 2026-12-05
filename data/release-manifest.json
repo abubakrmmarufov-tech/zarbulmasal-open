@@ -1,0 +1,397 @@
+{
+  "version": 2,
+  "policy": "Independent source allowlist. No private application data is copied.",
+  "release": {
+    "factualMetadata": "No copyright is claimed in underlying facts or bibliographic metadata.",
+    "projectEditorialText": "CC BY 4.0, where the project can grant rights; excludes cited source content.",
+    "editorialLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Zarbulmasal Open and the sources identified in each record",
+    "languageNote": "Project editorial copy and translations were AI-assisted and source-checked."
+  },
+  "counts": {
+    "poets": 2,
+    "poems": 2,
+    "proverbs": 2,
+    "history": 2,
+    "glossary": 5,
+    "books": 3
+  },
+  "sources": {
+    "rudaki": {
+      "label": "Encyclopaedia Iranica · Rudaki",
+      "url": "https://www.iranicaonline.org/articles/rudaki/"
+    },
+    "muliyan": {
+      "label": "Ganjoor · Rudaki, poem 121",
+      "url": "https://ganjoor.net/roodaki/baghimande/sh121"
+    },
+    "muliyanTajik": {
+      "label": "Rudaki Institute of Language and Literature · Askar Hakim on the Muliyan couplet",
+      "url": "https://izar.tj/ru/node/1088"
+    },
+    "saadi": {
+      "label": "Encyclopaedia Iranica · Golestān-e Saʿdi",
+      "url": "https://www.iranicaonline.org/articles/golestan-e-sadi/"
+    },
+    "saadiLibrary": {
+      "label": "Library of Congress · Saʿdi’s Gulistan manuscript",
+      "url": "https://www.loc.gov/item/2019714510/"
+    },
+    "bani": {
+      "label": "Ganjoor · Golestan, chapter 1, story 10",
+      "url": "https://ganjoor.net/saadi/golestan/gbab1/sh10"
+    },
+    "baniTajik": {
+      "label": "Omuzgor · Tajik spelling and edition discussion",
+      "url": "https://omuzgor-gazeta.tj/ban-durust-jo-bani/"
+    },
+    "gawhar": {
+      "label": "Moʿin Persian Dictionary · gawhar",
+      "url": "https://vajehyab.com/moein/%DA%AF%D9%88%D9%87%D8%B1"
+    },
+    "proverbs": {
+      "label": "Moscow State University, Dushanbe · Bulletin (2019), PDF p. 48",
+      "url": "https://www.msu.tj/file/vestnik/vestnik_%282%2C_4%29_2019_gn.pdf#page=48"
+    },
+    "samanids": {
+      "label": "Encyclopaedia Iranica · Khorasan in the Taherid and Samanid Periods",
+      "url": "https://www.iranicaonline.org/articles/khorasan-vi-history-in-the-taherid-and-samanid-periods/"
+    },
+    "bukhara": {
+      "label": "Encyclopaedia Iranica · Bukhara from the Arab Invasions to the Mongols",
+      "url": "https://www.iranicaonline.org/articles/bukhara-ii/"
+    },
+    "bukharaUnesco": {
+      "label": "UNESCO · Historic Centre of Bukhara",
+      "url": "https://whc.unesco.org/en/list/602/"
+    },
+    "nafisiCatalog": {
+      "label": "CiNii Books · University library holding of Nafisi’s Rudaki edition",
+      "url": "https://ci.nii.ac.jp/ncid/BC18563930?l=en"
+    },
+    "reading": {
+      "label": "Persian Language Online · Rudaki, Persian text and reading notes",
+      "url": "https://persianlanguageonline.com/persian-poetry/rudaki/"
+    },
+    "classical": {
+      "label": "Encyclopaedia Iranica · Classical Persian Literature",
+      "url": "https://www.iranicaonline.org/articles/iran-viii2-classical-persian-literature/"
+    },
+    "shahnamaLibrary": {
+      "label": "Library of Congress · Shah-nameh manuscript and description",
+      "url": "https://www.loc.gov/item/2012498868/"
+    }
+  },
+  "records": [
+    {
+      "id": "rudaki",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "rudaki",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "saadi",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "saadi",
+        "saadiLibrary"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "muliyan-poem",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "muliyan",
+        "muliyanTajik",
+        "rudaki"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "bani-adam",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "bani",
+        "baniTajik",
+        "saadi"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "out-of-sight",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "proverbs"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "four-eyes",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "proverbs"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "samanids",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "samanids",
+        "bukhara",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "bukhara",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "bukhara",
+        "rudaki",
+        "bukharaUnesco"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-buy",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-juy",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-yor",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-yod",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-gawhar",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "bani",
+        "gawhar"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "rudaki-edition",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "rudaki",
+        "nafisiCatalog"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "golestan",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "saadi",
+        "saadiLibrary",
+        "bani"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "shahnama",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "classical",
+        "shahnamaLibrary"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    }
+  ],
+  "excluded": [
+    "Private app database and assets",
+    "Modern translations and annotations",
+    "Book full texts",
+    "Textbook scans",
+    "Portraits, covers and audio from the private app"
+  ]
+}

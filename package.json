@@ -1,0 +1,20 @@
+{
+  "name": "zarbulmasal-open",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser/run.mjs",
+    "audit:corpus": "node scripts/corpus-manifest.mjs --check",
+    "demo:peer": "node test/browser/demo.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.2"
+  }
+}

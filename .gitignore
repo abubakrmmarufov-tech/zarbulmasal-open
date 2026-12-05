@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.local/
+.wrangler/
+test-results/
+playwright-report/
+.DS_Store

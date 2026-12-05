@@ -1,0 +1,30 @@
+# Open Agentic Web Challenge requirements
+
+Verified December 6, 2026, China time. The Devpost rules select the specification as of the opening of the submission period. The last commit on the official repository before that cutoff was `e4a8727d5c6807233b8976f28494bbdac7bc1c6e`. It carries the November 6 MVP Profile 0.2. Current main carries Profile 0.3 and offers a partner checker. [Official rules](https://cognizant-agenticweb.devpost.com/rules) · [Contest-start specification](https://github.com/cognizant-ai-labs/agentic-web/blob/e4a8727d5c6807233b8976f28494bbdac7bc1c6e/docs/worldwide_agentic_web_mvp_spec.md) · [Current specification](https://github.com/cognizant-ai-labs/agentic-web/blob/ffae6f28aeb936b8ed05708c0b88a411736d1f34/docs/worldwide_agentic_web_mvp_spec.md).
+
+The submission period opened November 11, 2026 at 8:00 p.m. Pacific and closes January 11, 2027 at 8:00 a.m. PST, which is January 12 at 00:00 China time. Plan owner approval by January 9 China time. Judging ends January 18 at 5:00 p.m. PST, or January 19 at 09:00 China time. The first round is pass/fail conformance. The second round weights technical implementation, design, potential impact and quality of the idea equally. The public cash prizes are USD 5,000, 3,000 and 2,000. Published Otari credits are USD 1,500, 750 and 500 respectively, with a separate USD 250 employee-prize credit. [Official rules](https://cognizant-agenticweb.devpost.com/rules) · [Challenge page](https://cognizant-agenticweb.devpost.com/).
+
+| Check | Implementation or outstanding evidence |
+|---|---|
+| Public HTTPS website usable in a current browser | Local Chromium desktop and mobile checks, with an HTTPS deployment and repeat verification pending approval |
+| Data-only Neuro SAN graph and discoverable exact network | `/agent-manifest.json`, `/zarbulmasal.network.json`, `/links.json`, seven named agents and public CORS |
+| Browser execution and grounded actions | Browser runtime calls the guide, relevant specialists and their scoped, read-only MCP services. The default keyless deterministic adapter uses the streaming OpenAI-compatible interface |
+| Inference portability and secrets | The caller keeps its selected router when importing the network. The test fixture uses a synthetic caller-owned key. A separate tool-capable provider can be configured by the operator. Real external provider use remains unverified |
+| Network composition and missing knowledge | Repeatable browser scenario on two loopback origins, with actual discovery and MCP calls. User approval gates the partner fetch in the independent caller scenario |
+| Security and trustworthy output | Deny-by-default private context. No writes. The UI shows catalog-backed records, bounded trace data and gaps. Browser/HTTP tests cover separate origins, missing exact names, denied consent and input bounds |
+| Originality and existing work | New Git history. Prior Flutter app inspired the project and was inspected read-only. Disclose that in the entry |
+| Open implementation | Day-one source prepared locally. Challenge overview calls for open source. The formal rules do not specify an SPDX identifier, particular Git host, or named license. Owner must approve the release boundary and chosen licenses before publishing |
+| Usable during judging | Hosting and unmetered access for judges remain to be verified. No login/keys needed for the default local path |
+| English text and test instructions | README, public site interface, and draft Devpost materials are in English. Cultural text and alternative readings remain multilingual |
+| Screenshots and demonstration | Local screenshots and script. Record the actual browser plus the entrant explaining the project. Target under two minutes. The public YouTube link and final images belong in the submission |
+| Eligibility and entry | Entrant must confirm age of majority where they reside, residency restrictions and other eligibility criteria. Owner controls submission and accepts the legal terms |
+
+The current upstream `check_partner.mjs` inspects discovery, CORS and partner-facing graph validation. Its same-origin MCP notes describe the scope of that actor’s consent behavior. The repository still describes a dedicated competition validation script as forthcoming as of verification. [Organizer testing documentation](https://github.com/cognizant-ai-labs/agentic-web/blob/ffae6f28aeb936b8ed05708c0b88a411736d1f34/README.md#testing).
+
+The contest-start profile asks for a real browser runtime, local agent delegation and composable published network. The local catalog adapter does not establish compatibility with every foundation model, and a private loopback run does not prove compliance of a future public deployment. Re-run the checker and browser scenario against the approved HTTPS host.
+
+## Local verification record
+
+At the initial build, the unit and HTTP suite passed all 12 cases. Chromium passed the desktop lesson, explicit and detected language requests, the unsupported-question path, mobile RTL, and the separate-origin classroom run. Three axe scans reported zero WCAG 2.0/2.1 A/AA violations in the exercised views. Four local browser turns finished in 57–151 ms. This range is a local observation, not a production latency estimate. The December 4 upstream partner checker passed the local network and emitted its expected informational warnings about scope of consent for the six read-only same-site MCP URLs. The test exercised synthetic credentials and used no paid tokens.
+
+The later usability pass verified 14 unit and HTTP checks and four automated WCAG 2.0–2.2 A/AA scans. Eight everyday questions returned the expected records, including all six answerable questions from the first walkthrough. Browser checks also covered conversation reset, topic switching, language-only follow-ups, the phone result jump and the independent classroom caller. The live walkthrough used Chromium with phone, tablet, and desktop viewport sizes. Physical phone and public hosting verification remain separate.
