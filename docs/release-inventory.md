@@ -8,10 +8,10 @@ This is the exact file list for the audited public snapshot. The published histo
 .gitignore
 LICENSE
 README.md
-app/assets/Fraunces-OFL.txt
-app/assets/fraunces.woff2
+app/assets/SourceSerif4-OFL.txt
 app/assets/mark.png
 app/assets/shahnama.jpg
+app/assets/source-serif-4-display.woff2
 app/index.html
 app/runtime/LICENSE.txt
 app/runtime/README.md
