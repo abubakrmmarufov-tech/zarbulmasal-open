@@ -74,7 +74,7 @@ The result is deterministic. `results/sealed-final-v0.3.json` holds the stored o
 
 **Licence.** The code is under MIT and the question sets are under CC BY 4.0, like the rest of the project.
 
-**The website.** `src/site-parity.mjs <address> results/sealed-final-v0.3.json` opens a site in Chrome, asks all 140 questions inside the page and compares the records. On 23 December 2026 a local copy of version 0.3 on the Cloudflare runtime selected the same records for 140 of 140 questions. The median was 3 ms, and the page sent no request while it answered.
+**The website.** `src/site-parity.mjs <address> results/sealed-final-v0.3.json` opens a site in Chrome, asks all 140 questions inside the page and compares the records. On 23 December 2026 the public site with version 0.3 selected the same records for 140 of 140 questions. The median answer time was 3 ms, and the page sent no request while it answered (`results/site-parity-v0.3.txt`).
 
 ## Limits
 
