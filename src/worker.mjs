@@ -1,23 +1,21 @@
 import { httpServerHandler } from "cloudflare:node"
-import { makeServer, siteHeaders } from "./server.mjs"
+import { pageHeaders } from "./headers.mjs"
+import { networkName } from "./catalog.mjs"
+import { makeServer } from "./server.mjs"
 
 const node = httpServerHandler(makeServer({
   requestOrigin: req => req.headers["x-zarbulmasal-origin"],
   clientAddress: req => req.headers["cf-connecting-ip"] || req.socket.remoteAddress
 }))
 
+// Cloudflare serves the files in dist/ before this Worker runs, with the headers in dist/_headers.
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
-    const path = url.pathname
-    if (["GET", "HEAD"].includes(request.method) &&
-        (path === "/" || path === "/zarbulmasal" || path === "/index.html" || path.startsWith("/runtime/"))) {
-      if (path === "/" || path === "/zarbulmasal") url.pathname = "/index.html"
-      const response = await env.ASSETS.fetch(new Request(url, request))
-      const headers = new Headers(response.headers)
-      for (const [header, value] of Object.entries(siteHeaders)) headers.set(header, value)
-      if (path.startsWith("/runtime/")) headers.set("Access-Control-Allow-Origin", "*")
-      return new Response(response.body, { status: response.status, headers })
+    if (["GET", "HEAD"].includes(request.method) && url.pathname === `/${networkName}`) {
+      const page = await env.ASSETS.fetch(new Request(new URL("/", url), { method: "GET" }))
+      const html = await page.text()
+      return new Response(request.method === "HEAD" ? null : html, { status: page.status, headers: { "Content-Type": "text/html; charset=utf-8", ...pageHeaders(html) } })
     }
     const headers = new Headers(request.headers)
     // The Worker sets its own origin from Cloudflare's request URL. Incoming

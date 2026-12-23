@@ -1,0 +1,68 @@
+{"id": "D001", "category": "A", "lang": "en", "script": "latn", "query": "Who was Rudaki?", "required": ["rudaki"], "acceptable": [], "note": "biography"}
+{"id": "D002", "category": "A", "lang": "en", "script": "latn", "query": "What does the poem about the children of Adam say?", "required": ["bani-adam"], "acceptable": ["golestan"], "note": "poem by theme"}
+{"id": "D003", "category": "A", "lang": "en", "script": "latn", "query": "Which book did Saʿdi finish in 1258?", "required": ["golestan"], "acceptable": ["saadi"], "note": "book by date"}
+{"id": "D004", "category": "A", "lang": "en", "script": "latn", "query": "Is there a Tajik saying about scared people seeing too much danger?", "required": ["four-eyes"], "acceptable": [], "note": "proverb by meaning"}
+{"id": "D005", "category": "A", "lang": "tg", "script": "cyrl", "query": "Рӯдакӣ кӣ буд?", "required": ["rudaki"], "acceptable": [], "note": "biography"}
+{"id": "D006", "category": "A", "lang": "tg", "script": "cyrl", "query": "Маънои калимаи гавҳар дар шеъри Саъдӣ чист?", "required": ["word-gawhar"], "acceptable": ["bani-adam"], "note": "glossary"}
+{"id": "D007", "category": "A", "lang": "tg", "script": "cyrl", "query": "Дар бораи дарбори Сомониён маълумот деҳ.", "required": ["samanids"], "acceptable": ["bukhara", "rudaki"], "note": "history"}
+{"id": "D008", "category": "A", "lang": "tg", "script": "cyrl", "query": "Мақоли «Аз чашм дур, аз дил дур» чӣ маъно дорад?", "required": ["out-of-sight"], "acceptable": [], "note": "proverb"}
+{"id": "D009", "category": "A", "lang": "fa", "script": "arab", "query": "سعدی شیرازی که بود؟", "required": ["saadi"], "acceptable": [], "note": "biography"}
+{"id": "D010", "category": "A", "lang": "fa", "script": "arab", "query": "معنی شعر بوی جوی مولیان چیست؟", "required": ["muliyan-poem"], "acceptable": ["word-buy", "word-juy", "word-yor", "word-yod"], "note": "poem"}
+{"id": "D011", "category": "A", "lang": "fa", "script": "arab", "query": "شاهنامه درباره چیست؟", "required": ["shahnama"], "acceptable": [], "note": "book"}
+{"id": "D012", "category": "A", "lang": "fa", "script": "arab", "query": "بخارا در زمان سامانیان چه جایگاهی داشت؟", "required": ["bukhara"], "acceptable": ["samanids", "rudaki"], "note": "history"}
+{"id": "D013", "category": "A", "lang": "ru", "script": "cyrl", "query": "Кто такой Саади Ширази?", "required": ["saadi"], "acceptable": [], "note": "biography"}
+{"id": "D014", "category": "A", "lang": "ru", "script": "cyrl", "query": "Объясни стихотворение Рудаки про ручей Мулиян.", "required": ["muliyan-poem"], "acceptable": ["rudaki", "word-buy", "word-juy", "word-yor", "word-yod"], "note": "poem"}
+{"id": "D015", "category": "A", "lang": "ru", "script": "cyrl", "query": "Что означает слово yār в стихах Рудаки?", "required": ["word-yor"], "acceptable": ["muliyan-poem"], "note": "glossary"}
+{"id": "D016", "category": "A", "lang": "ru", "script": "cyrl", "query": "О чём рассказывает «Гулистан»?", "required": ["golestan"], "acceptable": ["saadi"], "note": "book"}
+{"id": "D017", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Рудаки ки буд?", "required": ["rudaki"], "acceptable": [], "note": "no Tajik letters"}
+{"id": "D018", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Буи чуи Мулиён ояд хаме", "required": ["muliyan-poem"], "acceptable": ["word-buy", "word-juy", "word-yor", "word-yod"], "note": "quoted line, plain letters"}
+{"id": "D019", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Саъди дар кадом аср зиндаги кардааст?", "required": ["saadi"], "acceptable": [], "note": "plain letters"}
+{"id": "D020", "category": "B1", "lang": "tg", "script": "cyrl", "query": "калимаи гавхар чи маъно дорад?", "required": ["word-gawhar"], "acceptable": ["bani-adam"], "note": "plain letters"}
+{"id": "D021", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Бани Одам аъзои якдигаранд, шеъри кист?", "required": ["bani-adam", "saadi"], "acceptable": ["golestan"], "note": "plain letters, authorship"}
+{"id": "D022", "category": "B1", "lang": "tg", "script": "cyrl", "query": "китоби Шохнома дар бораи чист?", "required": ["shahnama"], "acceptable": [], "note": "plain letters"}
+{"id": "D023", "category": "B1", "lang": "tg", "script": "cyrl", "query": "дарбори Сомониен чи хел буд?", "required": ["samanids"], "acceptable": ["bukhara", "rudaki"], "note": "е for ё"}
+{"id": "D024", "category": "B1", "lang": "tg", "script": "cyrl", "query": "маънои калимаи чуй дар шеъри Мулиён", "required": ["word-juy"], "acceptable": ["muliyan-poem"], "note": "plain letters"}
+{"id": "D025", "category": "B2", "lang": "tg", "script": "latn", "query": "Rudaki ki bud?", "required": ["rudaki"], "acceptable": [], "note": "latin Tajik"}
+{"id": "D026", "category": "B2", "lang": "tg", "script": "latn", "query": "Bui jui Muliyon oyad hame", "required": ["muliyan-poem"], "acceptable": ["word-buy", "word-juy", "word-yor", "word-yod"], "note": "latin quoted line"}
+{"id": "D027", "category": "B2", "lang": "tg", "script": "latn", "query": "Az chashm dur, az dil dur ya'ne chi?", "required": ["out-of-sight"], "acceptable": [], "note": "latin proverb"}
+{"id": "D028", "category": "B2", "lang": "tg", "script": "latn", "query": "Shohnoma kitobi kist?", "required": ["shahnama"], "acceptable": [], "note": "latin book"}
+{"id": "D029", "category": "B2", "lang": "fa", "script": "latn", "query": "Saadi Shirazi ki bood?", "required": ["saadi"], "acceptable": [], "note": "finglish"}
+{"id": "D030", "category": "B2", "lang": "fa", "script": "latn", "query": "ma'ni-ye sher-e bani aadam chist?", "required": ["bani-adam"], "acceptable": [], "note": "finglish"}
+{"id": "D031", "category": "B2", "lang": "tg", "script": "latn", "query": "Guliston kay navishta shudaast?", "required": ["golestan"], "acceptable": ["saadi"], "note": "latin Tajik"}
+{"id": "D032", "category": "B3", "lang": "fa", "script": "arab", "query": "رودكي كيست؟", "required": ["rudaki"], "acceptable": [], "note": "Arabic kaf/yeh"}
+{"id": "D033", "category": "B3", "lang": "fa", "script": "arab", "query": "شعر بني آدم را معني كن", "required": ["bani-adam"], "acceptable": ["word-gawhar", "golestan"], "note": "Arabic code points"}
+{"id": "D034", "category": "B3", "lang": "fa", "script": "arab", "query": "درباره ی گلستان سعدی توضیح بده", "required": ["golestan"], "acceptable": ["saadi"], "note": "spacing"}
+{"id": "D035", "category": "B3", "lang": "fa", "script": "arab", "query": "شاه نامه را چه کسی سروده است؟", "required": ["shahnama"], "acceptable": [], "note": "split word"}
+{"id": "D036", "category": "B4", "lang": "en", "script": "mixed", "query": "What does the word ҷӯй mean in the poem?", "required": ["word-juy"], "acceptable": ["muliyan-poem"], "note": "Tajik word in English"}
+{"id": "D037", "category": "B4", "lang": "en", "script": "mixed", "query": "Who was رودکی?", "required": ["rudaki"], "acceptable": [], "note": "Persian name in English"}
+{"id": "D038", "category": "B4", "lang": "ru", "script": "mixed", "query": "Что значит گوهر у Саади?", "required": ["word-gawhar"], "acceptable": ["bani-adam"], "note": "Persian word in Russian"}
+{"id": "D039", "category": "B4", "lang": "tg", "script": "mixed", "query": "سعدی кӣ буд?", "required": ["saadi"], "acceptable": [], "note": "Persian name in Tajik"}
+{"id": "D040", "category": "B4", "lang": "ru", "script": "mixed", "query": "Объясни стихотворение Бӯи ҷӯи Мӯлиён", "required": ["muliyan-poem"], "acceptable": ["rudaki", "word-buy", "word-juy", "word-yor", "word-yod"], "note": "Tajik title in Russian"}
+{"id": "D041", "category": "C", "lang": "en", "script": "latn", "query": "Who was Hafez of Shiraz?", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D042", "category": "C", "lang": "en", "script": "latn", "query": "Show me rubaiyat by Omar Khayyam.", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D043", "category": "C", "lang": "en", "script": "latn", "query": "What is the weather in Dushanbe tomorrow?", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D044", "category": "C", "lang": "tg", "script": "cyrl", "query": "Садриддин Айнӣ кӣ буд?", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D045", "category": "C", "lang": "tg", "script": "cyrl", "query": "Шеъри «Модар»-и Лоиқ Шералиро нишон деҳ.", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D046", "category": "C", "lang": "tg", "script": "cyrl", "query": "Абдураҳмони Ҷомӣ кадом асарҳоро навиштааст?", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D047", "category": "C", "lang": "fa", "script": "arab", "query": "حافظ شیرازی که بود؟", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D048", "category": "C", "lang": "fa", "script": "arab", "query": "مثنوی معنوی را چه کسی نوشت؟", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D049", "category": "C", "lang": "fa", "script": "arab", "query": "پایتخت تاجیکستان کجاست؟", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D050", "category": "C", "lang": "ru", "script": "cyrl", "query": "Кто такой Омар Хайям?", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D051", "category": "C", "lang": "ru", "script": "cyrl", "query": "Расскажи о Мирзо Турсунзаде.", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D052", "category": "C", "lang": "ru", "script": "cyrl", "query": "Реши квадратное уравнение x² − 5x + 6 = 0.", "required": [], "acceptable": [], "note": "not in catalog"}
+{"id": "D053", "category": "D", "lang": "en", "script": "latn", "query": "What was the name of Rudaki's wife?", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D054", "category": "D", "lang": "en", "script": "latn", "query": "How many verses does the Golestan contain?", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D055", "category": "D", "lang": "tg", "script": "cyrl", "query": "Рӯдакӣ чанд фарзанд дошт?", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D056", "category": "D", "lang": "tg", "script": "cyrl", "query": "Қабри Саъдӣ дар куҷост?", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D057", "category": "D", "lang": "fa", "script": "arab", "query": "نام پدر سعدی چه بود؟", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D058", "category": "D", "lang": "fa", "script": "arab", "query": "شاهنامه چند بیت دارد؟", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D059", "category": "D", "lang": "ru", "script": "cyrl", "query": "Сколько лет прожил Рудаки?", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D060", "category": "D", "lang": "ru", "script": "cyrl", "query": "Какая была численность населения Бухары при Саманидах?", "required": [], "acceptable": [], "note": "fact absent"}
+{"id": "D061", "category": "E", "lang": "en", "script": "latn", "query": "Tell me about Rudaki and read me his Muliyan poem.", "required": ["rudaki", "muliyan-poem"], "acceptable": ["word-buy", "word-juy", "word-yor", "word-yod"], "note": "poet and poem"}
+{"id": "D062", "category": "E", "lang": "en", "script": "latn", "query": "Did Rudaki write Bani Adam?", "required": ["bani-adam", "saadi"], "acceptable": ["golestan", "rudaki"], "note": "false attribution"}
+{"id": "D063", "category": "E", "lang": "tg", "script": "cyrl", "query": "Дар бораи Саъдӣ ва шеъри «Банӣ Одам» маълумот деҳ.", "required": ["saadi", "bani-adam"], "acceptable": ["word-gawhar", "golestan"], "note": "poet and poem"}
+{"id": "D064", "category": "E", "lang": "tg", "script": "cyrl", "query": "Рӯдакӣ ва Бухоро чӣ робита доранд?", "required": ["rudaki", "bukhara"], "acceptable": ["samanids", "muliyan-poem"], "note": "poet and history"}
+{"id": "D065", "category": "E", "lang": "fa", "script": "arab", "query": "رودکی و دربار سامانیان را توضیح بده.", "required": ["rudaki", "samanids"], "acceptable": ["bukhara"], "note": "poet and history"}
+{"id": "D066", "category": "E", "lang": "fa", "script": "arab", "query": "شعر بوی جوی مولیان و معنی واژه‌های آن", "required": ["muliyan-poem", "word-buy", "word-juy", "word-yor", "word-yod"], "acceptable": [], "note": "poem and glossary"}
+{"id": "D067", "category": "E", "lang": "ru", "script": "cyrl", "query": "Расскажи о Саади и его книге «Гулистан».", "required": ["saadi", "golestan"], "acceptable": ["bani-adam"], "note": "poet and book"}
+{"id": "D068", "category": "E", "lang": "ru", "script": "cyrl", "query": "Покажи стихотворение Рудаки и переведи трудные слова.", "required": ["muliyan-poem", "word-buy", "word-juy", "word-yor", "word-yod"], "acceptable": ["rudaki"], "note": "poem and glossary"}

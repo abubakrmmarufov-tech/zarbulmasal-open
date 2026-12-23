@@ -1,0 +1,34 @@
+Frozen 2026-12-23T08:39:36Z, before any system was run on it
+689242b1014f8203d6df7acaefdf3fc9822ee00e708d6c0e93710a10279d4cf1  blind-test.jsonl
+c9be523c76426c177cf246a2b3197d8e62bbad175a5df0a03009d47097bab49e  dev.jsonl
+
+Candidate v0.2 frozen 2026-12-23T08:43:23Z, before the blind set was opened or run
+sha256(src/catalog.mjs + src/tajik-input.mjs) dd9f7886d7432b70
+7aa08a4397192ae9132918417c0fc5186e0eea7e6c4e88fe9fdfeb082fcd85fa  zarbulmasal-open-v0.2.patch
+689242b1014f8203d6df7acaefdf3fc9822ee00e708d6c0e93710a10279d4cf1  data/blind-test.jsonl
+
+Version 0.3 search frozen 2026-12-23T10:13:46Z, before the sealed test for it was written
+233c71f861be932fafa848325e29add2c14023009c8b93bfea63ffc7cf5945fe  data/*.mjs + src/{browse,catalog,evidence,facts,language,messages,planner,rules,search,sentences,tajik-input,verses,words}.mjs (joined in this order)
+
+Sealed test for version 0.3 (160 questions, written by a separate agent that saw only catalog-v0.3-for-author.json) locked 2026-12-23T10:19:04Z, unread
+1b46bd99b3c9473995caaaf4c8a297b9aa4ea1a314ea692e1b5d7d5db3b80766  data/sealed-v0.3.jsonl
+(the sub-label B1 to B4 was copied by a script from "note" to "category"; nothing else was changed)
+
+Version 0.3 search frozen again 2026-12-23T13:24:38Z, after a code review and before the sealed test was opened or run
+A separate reviewer, who saw the code and not the test, found mistakes in greetings, Russian word fragments and follow-up questions. They were fixed, so this
+version replaces the one frozen at 10:13:46Z.
+1c5a35bd9230048de458bb81491dc584c41f01ec38353ba98212410294539e13  data/*.mjs + src/{browse,catalog,evidence,facts,follow-up,language,messages,planner,rules,search,sentences,tajik-input,verses,words}.mjs (joined in this order)
+
+First sealed test opened and run once on the version above: 139 of 160 (86.9%). That version is kept in frozen-v0.3-first/.
+Afterwards its failures were read and general mistakes were fixed, so this test no longer measures later versions independently.
+
+Version 0.3 final search frozen 2026-12-23T13:29:59Z, before a second sealed test was written by another separate agent
+4d9f151e94f63663a4fb3539765eb9c9c5526bc47e18643f5d0c554a4c50dab2  data/*.mjs + src/{browse,catalog,evidence,facts,follow-up,language,messages,planner,rules,search,sentences,tajik-input,verses,words}.mjs (joined in this order)
+
+Second sealed test locked 2026-12-23T13:35:51Z, before any system ran on it
+511147b83b66360721b398f082a80533ce2755913d858c4e128a6bd52bd504f6  data/sealed-v0.3-final.jsonl
+Rules fixed before the run:
+- Main result: share of all 140 questions handled correctly, judged by src/metrics.mjs as in the earlier tests.
+- 20 questions (category F) are the second step of a conversation. Zarbulmasal remembers its own answer to the first step, as on the site. The baselines search for both steps joined together.
+- The author marked 19 labels as uncertain (list in src/compare.mjs). The result without them is reported too.
+- One run. No change to the search or to the labels afterwards. All systems and all failures are reported.

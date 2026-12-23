@@ -1,0 +1,56 @@
+data/blind-test.jsonl · 120 questions · sha256 689242b1014f
+Title match                  success  52.5 found  40.8 abstain C 100.0 D  56.3 precision  87.9 balanced  62.4
+   A 12/32  B1 3/10  B2 2/8  B3 1/6  B4 5/8  C 28/28  D 9/16  E 3/12   |  en 13/24  fa 18/34  ru 14/24  tg 18/38
+BM25                         success  50.0 found  51.3 abstain C  53.6 D  37.5 precision  88.1 balanced  49.5
+   A 24/32  B1 5/10  B2 1/8  B3 3/6  B4 6/8  C 15/28  D 6/16  E 0/12   |  en 13/24  fa 17/34  ru 13/24  tg 17/38
+Character trigrams           success  59.2 found  53.9 abstain C  92.9 D  25.0 precision  95.0 balanced  61.1
+   A 26/32  B1 5/10  B2 2/8  B3 4/6  B4 4/8  C 26/28  D 4/16  E 0/12   |  en 18/24  fa 21/34  ru 14/24  tg 18/38
+Zarbulmasal Open v0.2        success  61.7 found  48.7 abstain C 100.0 D  68.8 precision  94.4 balanced  68.7
+   A 13/32  B1 5/10  B2 3/8  B3 4/6  B4 5/8  C 28/28  D 11/16  E 5/12   |  en 15/24  fa 20/34  ru 16/24  tg 23/38
+citations { returned: 76, valid: 76 } language { right: 106, n: 120 } {"bm25":{"threshold":3,"top":1},"trigrams":{"threshold":0.09,"top":1}}
+  ✗ T001 A en «Which Persian writer of the 1200s mixed short tales with verse to teach a moral?» need [saadi] got [] wrong []
+  ✗ T002 A en «Which poem opens with the smell of a stream reminding the poet of a dear friend?» need [muliyan-poem] got [] wrong []
+  ✗ T004 A en «What kind of watercourse is a juy?» need [word-juy] got [] wrong []
+  ✗ T005 A en «When did Saadi finish writing the Golestan?» need [golestan] got [] wrong []
+  ✗ T006 A en «Why did Bukhara matter so much for scholarship and Persian literature?» need [bukhara] got [] wrong []
+  ✗ T008 A en «Who edited the three-volume work on Rudaki that came out in Tehran in the 1930s?» need [rudaki-edition] got [] wrong []
+  ✗ T011 A tg «Кадом мақоли халқӣ дар бораи он аст, ки дурӣ фаромӯшӣ меорад?» need [out-of-sight] got [] wrong []
+  ✗ T012 A tg «Вожаи «ёр» танҳо ба маънои маҳбуб аст ё дӯстро ҳам «ёр» мегӯянд?» need [word-yor] got [] wrong []
+  ✗ T013 A tg «Сомониён ба рушди адабиёти форсӣ чӣ гуна мусоидат кардаанд?» need [samanids] got [] wrong []
+  ✗ T015 A tg «Дар бораи Саъдии Шерозӣ маълумоти мухтасар диҳед.» need [saadi] got [] wrong []
+  ✗ T018 A fa «در مصراع «بوی جوی مولیان آید همی» منظور از «بو» چیست؟» need [word-buy] got [muliyan-poem] wrong []
+  ✗ T019 A fa «رودکی حدود چه سالی درگذشت و آیا همهٔ شعرهایش به ما رسیده است؟» need [rudaki] got [muliyan-poem] wrong [muliyan-poem]
+  ✗ T021 A fa «شاهنامه سرودهٔ کیست و داستان چه کسانی را روایت می‌کند؟» need [shahnama] got [] wrong []
+  ✗ T022 A fa «این‌که می‌گویند آدم ترسو چهار چشم دارد یعنی چه؟» need [four-eyes] got [] wrong []
+  ✗ T023 A fa «چرا می‌گویند سامانیان حامی ادبیات فارسی بودند؟» need [samanids] got [] wrong []
+  ✗ T026 A ru «В каком стихотворении говорится, что если болит одна часть тела, остальные не знают покоя?» need [bani-adam] got [] wrong []
+  ✗ T027 A ru «Как по-таджикски будет «с глаз долой — из сердца вон»?» need [out-of-sight] got [rudaki] wrong [rudaki]
+  ✗ T028 A ru «Какой город был столицей Саманидов?» need [bukhara] got [samanids] wrong []
+  ✗ T031 A ru ««Ёр» у Рудаки — это друг или возлюбленный?» need [word-yor] got [] wrong []
+  ✗ T033 B1 tg «Рудаки кай вафот кардааст?» need [rudaki] got [] wrong []
+  ✗ T036 B1 tg «Точикон мегуянд: аз чашм дур, аз дил дур. Маънояш чист?» need [out-of-sight] got [] wrong []
+  ✗ T039 B1 tg «гавхар дар шеъри Саъди чи маъно дорад?» need [word-gawhar] got [bani-adam] wrong []
+  ✗ T040 B1 tg «Сомониён ба шоирон чи тавр ёри мерасонданд?» need [samanids] got [rudaki] wrong []
+  ✗ T042 B1 tg «Мавзеи Мулиён ва джуи он ба кадом шахр тааллук дошт?» need [bukhara] got [] wrong []
+  ✗ T044 B2 tg «in misra' az kadom she'r ast: buyi juyi muliyon oyad hame» need [muliyan-poem] got [] wrong []
+  ✗ T045 B2 fa «saadi golestan ro key tamoom kard?» need [golestan] got [] wrong []
+  ✗ T046 B2 fa «bani adam azaye yekdigarand manish chie?» need [bani-adam] got [] wrong []
+  ✗ T047 B2 tg «shohnomai firdavsi dar borai chi ast» need [shahnama] got [] wrong []
+  ✗ T049 B2 fa «saeed nafisi sherhaye rudaki ro to chand jeld chap karde?» need [rudaki-edition] got [] wrong []
+  ✗ T052 B3 fa «سامانيان چه كمكي به ادبيات فارسي كردند؟» need [samanids] got [] wrong []
+  ✗ T053 B3 fa «رودكي شاعر دربار كدام پادشاه ساماني بود؟» need [rudaki] got [rudaki,samanids,bukhara] wrong [bukhara]
+  ✗ T062 B4 fa ««Бӯи ҷӯи Мӯлиён» به خط فارسی چگونه نوشته می‌شود؟» need [muliyan-poem] got [] wrong []
+  ✗ T063 B4 fa «منظور از gawhar در شعر سعدی چیست؟» need [word-gawhar] got [bani-adam] wrong []
+  ✗ T064 B4 tg «Шеъри «Банӣ Одам» дар кадом боби Golestan омадааст?» need [golestan] got [bani-adam] wrong []
+  ✗ T098 D tg ««Гулистон»-ро кӣ ба забони русӣ тарҷума кардааст?» need [] got [word-gawhar] wrong [word-gawhar]
+  ✗ T100 D tg «Мақоли «Тарсончак чор чашм дорад» бори аввал дар кадом сол сабт шудааст?» need [] got [four-eyes] wrong [four-eyes]
+  ✗ T103 D fa «قیمت چاپ سعید نفیسی از اشعار رودکی چقدر است؟» need [] got [rudaki-edition] wrong [rudaki-edition]
+  ✗ T105 D ru «Есть ли у Рудаки стихи о весне?» need [] got [muliyan-poem] wrong [muliyan-poem]
+  ✗ T107 D ru «Кто был последним правителем из династии Саманидов?» need [] got [samanids] wrong [samanids]
+  ✗ T109 E en «Which poem mentions the Muliyan stream, and what do its words for scent and stream mean?» need [muliyan-poem,word-buy,word-juy] got [muliyan-poem] wrong []
+  ✗ T110 E en «My friend says "The children of Adam" comes from the Shahnama. Which book is it really in, and what is the poem about?» need [golestan,bani-adam] got [bani-adam,shahnama] wrong []
+  ✗ T111 E en «How are Rudaki, Bukhara and the Samanids connected?» need [rudaki,bukhara,samanids] got [samanids,bukhara] wrong []
+  ✗ T114 E tg ««Шоҳнома»-ро Рӯдакӣ навиштааст ё каси дигар? Худи Рӯдакӣ кӣ буд?» need [shahnama,rudaki] got [shahnama] wrong []
+  ✗ T117 E fa «رودکی که بود و چه کسی شعرهای او را در سه جلد چاپ کرد؟» need [rudaki,rudaki-edition] got [rudaki,muliyan-poem,rudaki-edition] wrong [muliyan-poem]
+  ✗ T118 E ru «Как слово «гавҳар» помогает понять стихи Саади «Дети Адама»?» need [word-gawhar,bani-adam] got [bani-adam] wrong []
+  ✗ T120 E ru «Какие есть пословицы о страхе и о разлуке?» need [four-eyes,out-of-sight] got [] wrong []

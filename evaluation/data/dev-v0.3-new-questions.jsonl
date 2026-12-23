@@ -1,0 +1,120 @@
+{"id": "P001", "category": "A", "lang": "en", "script": "latn", "query": "Who was the musician-poet at the court of the Samanid ruler Nasr II?", "required": ["rudaki"], "acceptable": ["samanids", "bukhara"], "note": "Court poet by role"}
+{"id": "P002", "category": "A", "lang": "en", "script": "latn", "query": "Is there a poem comparing humanity to limbs of a single body?", "required": ["bani-adam"], "acceptable": ["saadi", "golestan", "word-gawhar"], "note": "Theme of Bani Adam"}
+{"id": "P003", "category": "A", "lang": "en", "script": "latn", "query": "Which saying would fit a lesson about teamwork?", "required": ["one-hand"], "acceptable": [], "note": "Proverb by theme"}
+{"id": "P004", "category": "A", "lang": "en", "script": "latn", "query": "Where can I read about Nasir Khusraw's seven-year journey?", "required": ["safarnama"], "acceptable": ["nosir-khusrav"], "note": "Travel book"}
+{"id": "P005", "category": "A", "lang": "en", "script": "latn", "query": "Which thirteenth-century writer from Shiraz was fond of short moral tales?", "required": ["saadi"], "acceptable": ["golestan"], "note": "Indirect description"}
+{"id": "P006", "category": "A", "lang": "en", "script": "latn", "query": "Why does a Persian couplet look so different in Tajikistan than in Iran?", "required": ["tajik-scripts"], "acceptable": [], "note": "Script history"}
+{"id": "P007", "category": "A", "lang": "en", "script": "latn", "query": "What does the word qāfila mean?", "required": ["word-qofila"], "acceptable": ["caravan-of-life"], "note": "Glossary lookup"}
+{"id": "P008", "category": "A", "lang": "en", "script": "latn", "query": "Which Persian poet helped reform the calendar?", "required": ["khayyam"], "acceptable": [], "note": "Indirect description"}
+{"id": "P009", "category": "A", "lang": "tg", "script": "cyrl", "query": "Кадом шоир аз Хуҷанд буд ва дар Табрез аз олам гузашт?", "required": ["kamol"], "acceptable": [], "note": "Indirect biography"}
+{"id": "P010", "category": "A", "lang": "tg", "script": "cyrl", "query": "Асосгузори насри реалистии тоҷик кист?", "required": ["ayni"], "acceptable": ["yoddoshtho"], "note": "Epithet"}
+{"id": "P011", "category": "A", "lang": "tg", "script": "cyrl", "query": "Шеъре, ки дар он най аз ҷудоӣ менолад, кадом аст?", "required": ["reed-song"], "acceptable": ["rumi", "masnavi", "word-nay"], "note": "Theme of reed song"}
+{"id": "P012", "category": "A", "lang": "tg", "script": "cyrl", "query": "Мақоле дар бораи он ки дӯсти ҳақиқӣ кай маълум мешавад?", "required": ["friend-in-need"], "acceptable": [], "note": "Proverb by theme"}
+{"id": "P013", "category": "A", "lang": "tg", "script": "cyrl", "query": "«Баҳористон»-ро кӣ ва кай навиштааст?", "required": ["baharestan"], "acceptable": ["jomi"], "note": "Book authorship"}
+{"id": "P014", "category": "A", "lang": "tg", "script": "cyrl", "query": "Бухоро дар таърихи адабиёти мо чӣ мақом дошт?", "required": ["bukhara"], "acceptable": ["samanids"], "note": "History theme"}
+{"id": "P015", "category": "A", "lang": "tg", "script": "cyrl", "query": "«Зи дониш дили пир барно бувад» — ин мисраъ аз куҷост?", "required": ["knowledge-couplet"], "acceptable": ["ferdowsi", "shahnama", "word-donish"], "note": "Quoted line"}
+{"id": "P016", "category": "A", "lang": "tg", "script": "cyrl", "query": "Калимаи «ёд» дар байти Мӯлиён чӣ маъно дорад?", "required": ["word-yod"], "acceptable": ["muliyan-poem"], "note": "Glossary in context"}
+{"id": "P017", "category": "A", "lang": "fa", "script": "arab", "query": "کدام شاعر به استادی در غزل مشهور است و مردم با دیوانش فال می‌گیرند؟", "required": ["hafez"], "acceptable": [], "note": "Indirect description"}
+{"id": "P018", "category": "A", "lang": "fa", "script": "arab", "query": "شعری که شاعر در آن سمرقند و بخارا را به خال یار می‌بخشد کدام است؟", "required": ["shirazi-turk"], "acceptable": ["hafez"], "note": "Theme of ghazal"}
+{"id": "P019", "category": "A", "lang": "fa", "script": "arab", "query": "گلستان سعدی در چه سالی به پایان رسید؟", "required": ["golestan"], "acceptable": ["saadi"], "note": "Completion date"}
+{"id": "P020", "category": "A", "lang": "fa", "script": "arab", "query": "سامانیان چه نقشی در رشد شعر فارسی داشتند؟", "required": ["samanids"], "acceptable": ["bukhara", "rudaki"], "note": "Patronage"}
+{"id": "P021", "category": "A", "lang": "fa", "script": "arab", "query": "ضرب‌المثلی دربارهٔ اینکه پس‌انداز اندک کم‌کم زیاد می‌شود دارید؟", "required": ["drop-by-drop"], "acceptable": [], "note": "Proverb by theme"}
+{"id": "P022", "category": "A", "lang": "fa", "script": "arab", "query": "مثنوی مولوی چند دفتر دارد؟", "required": ["masnavi"], "acceptable": ["rumi"], "note": "Book structure"}
+{"id": "P023", "category": "A", "lang": "fa", "script": "arab", "query": "«به زیر آوری چرخ نیلوفری را» از کدام شعر است؟", "required": ["tree-of-knowledge"], "acceptable": ["nosir-khusrav"], "note": "Quoted line"}
+{"id": "P024", "category": "A", "lang": "fa", "script": "arab", "query": "واژهٔ «جوی» در شعر رودکی یعنی چه؟", "required": ["word-juy"], "acceptable": ["muliyan-poem"], "note": "Glossary in context"}
+{"id": "P025", "category": "A", "lang": "ru", "script": "cyrl", "query": "Какой поэт родом из Туса трудился над своим эпосом более тридцати лет?", "required": ["ferdowsi"], "acceptable": ["shahnama"], "note": "Indirect biography"}
+{"id": "P026", "category": "A", "lang": "ru", "script": "cyrl", "query": "Есть ли стихотворение, где на все приказы возлюбленной отвечают «слушаюсь»?", "required": ["by-my-eyes"], "acceptable": [], "note": "Theme of poem"}
+{"id": "P027", "category": "A", "lang": "ru", "script": "cyrl", "query": "Рубаи о быстротечной жизни, похожей на караван", "required": ["caravan-of-life"], "acceptable": ["khayyam", "word-qofila"], "note": "Theme of quatrain"}
+{"id": "P028", "category": "A", "lang": "ru", "script": "cyrl", "query": "Пословица о том, что у страха глаза велики", "required": ["four-eyes"], "acceptable": [], "note": "Equivalent Russian idiom"}
+{"id": "P029", "category": "A", "lang": "ru", "script": "cyrl", "query": "Что Айни написал о своей жизни?", "required": ["yoddoshtho"], "acceptable": ["ayni"], "note": "Autobiography"}
+{"id": "P030", "category": "A", "lang": "ru", "script": "cyrl", "query": "Кто издал научный труд о жизни и стихах Рудаки в трёх томах?", "required": ["rudaki-edition"], "acceptable": ["rudaki"], "note": "Edition lookup"}
+{"id": "P031", "category": "A", "lang": "ru", "script": "cyrl", "query": "Что означает слово «ёр» в стихах о Мулияне?", "required": ["word-yor"], "acceptable": ["muliyan-poem"], "note": "Glossary in context"}
+{"id": "P032", "category": "A", "lang": "ru", "script": "cyrl", "query": "Где родился Джалал ад-Дин Руми и где он умер?", "required": ["rumi"], "acceptable": [], "note": "Biography"}
+{"id": "P033", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Рудаки кай аз олам гузашт?", "required": ["rudaki"], "acceptable": [], "note": "ӯ/ӣ dropped"}
+{"id": "P034", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Шеъри буи чуи Мулиён", "required": ["muliyan-poem"], "acceptable": ["word-buy", "word-juy", "bukhara"], "note": "Title without Tajik letters"}
+{"id": "P035", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Носири Хусрав дар кучо таваллуд шудааст?", "required": ["nosir-khusrav"], "acceptable": [], "note": "ҷ replaced"}
+{"id": "P036", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Макол дар бораи харакат ва баракат", "required": ["effort-and-blessing"], "acceptable": [], "note": "қ ҳ replaced"}
+{"id": "P037", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Тарсончак чанд чашм дорад?", "required": ["four-eyes"], "acceptable": [], "note": "Proverb question"}
+{"id": "P038", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Камоли Хучанди кист?", "required": ["kamol"], "acceptable": [], "note": "ҷ ӣ replaced"}
+{"id": "P039", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Китоби Ёддоштхо чанд чилд аст?", "required": ["yoddoshtho"], "acceptable": ["ayni"], "note": "ҳ ҷ replaced"}
+{"id": "P040", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Кадом шоир дар бораи дарахт ва меваи дониш навиштааст?", "required": ["tree-of-knowledge"], "acceptable": ["nosir-khusrav", "word-donish"], "note": "Theme without special letters"}
+{"id": "P041", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Хофизи Шерози дар кадом аср зиндаги мекард?", "required": ["hafez"], "acceptable": [], "note": "ҳ ӣ replaced"}
+{"id": "P042", "category": "B1", "lang": "tg", "script": "cyrl", "query": "Забони точики кай ба хати кирилли гузашт?", "required": ["tajik-scripts"], "acceptable": [], "note": "ҷ ӣ replaced"}
+{"id": "P043", "category": "B2", "lang": "tg", "script": "latn", "query": "Rudaki kist va dar kujo sheer meguft?", "required": ["rudaki"], "acceptable": ["samanids", "bukhara"], "note": "Tajik chat Latin"}
+{"id": "P044", "category": "B2", "lang": "tg", "script": "latn", "query": "maqol dar borai az chashm dur", "required": ["out-of-sight"], "acceptable": [], "note": "Proverb fragment"}
+{"id": "P045", "category": "B2", "lang": "fa", "script": "latn", "query": "beshno in ney chon shekayat mikonad", "required": ["reed-song"], "acceptable": ["rumi", "masnavi", "word-nay"], "note": "Finglish quoted line"}
+{"id": "P046", "category": "B2", "lang": "fa", "script": "latn", "query": "bani adam azaye yekdigarand sher az kist?", "required": ["bani-adam"], "acceptable": ["saadi", "golestan"], "note": "Finglish authorship"}
+{"id": "P047", "category": "B2", "lang": "tg", "script": "latn", "query": "Umari Khayyom ki bud?", "required": ["khayyam"], "acceptable": [], "note": "Tajik name in Latin"}
+{"id": "P048", "category": "B2", "lang": "tg", "script": "latn", "query": "Gulistonro kay navishtaand", "required": ["golestan"], "acceptable": ["saadi"], "note": "Book date"}
+{"id": "P049", "category": "B2", "lang": "fa", "script": "latn", "query": "ferdosi koja be donya umad?", "required": ["ferdowsi"], "acceptable": [], "note": "Colloquial Finglish"}
+{"id": "P050", "category": "B2", "lang": "tg", "script": "latn", "query": "qatra qatra daryo yani chi", "required": ["drop-by-drop"], "acceptable": [], "note": "Proverb meaning"}
+{"id": "P051", "category": "B3", "lang": "fa", "script": "arab", "query": "رودكي در دربار كدام پادشاه بود؟", "required": ["rudaki"], "acceptable": ["samanids", "bukhara"], "note": "Arabic ي ك"}
+{"id": "P052", "category": "B3", "lang": "fa", "script": "arab", "query": "ضرب المثل يك دست صدا ندارد", "required": ["one-hand"], "acceptable": [], "note": "Arabic ي ك, no half-space"}
+{"id": "P053", "category": "B3", "lang": "fa", "script": "arab", "query": "سفرنامه ناصرخسرو درباره چيست؟", "required": ["safarnama"], "acceptable": ["nosir-khusrav"], "note": "Joined name, Arabic yeh"}
+{"id": "P054", "category": "B3", "lang": "fa", "script": "arab", "query": "حكيم عمر خيام رياضي دان هم بود؟", "required": ["khayyam"], "acceptable": [], "note": "Missing half-space"}
+{"id": "P055", "category": "B3", "lang": "fa", "script": "arab", "query": "اين قافله عمر عجب مي گذرد", "required": ["caravan-of-life"], "acceptable": ["khayyam", "word-qofila"], "note": "Quoted line, spaced می"}
+{"id": "P056", "category": "B3", "lang": "fa", "script": "arab", "query": "عبدالرحمان جامي چه آثاري دارد؟", "required": ["jomi"], "acceptable": ["baharestan"], "note": "Variant spelling رحمان"}
+{"id": "P057", "category": "B4", "lang": "en", "script": "mixed", "query": "What does гавҳар mean?", "required": ["word-gawhar"], "acceptable": ["bani-adam"], "note": "Cyrillic word in English"}
+{"id": "P058", "category": "B4", "lang": "en", "script": "mixed", "query": "Tell me about the poet کمال خجندی", "required": ["kamol"], "acceptable": [], "note": "Persian name in English"}
+{"id": "P059", "category": "B4", "lang": "ru", "script": "mixed", "query": "Что такое Shahnama и когда она завершена?", "required": ["shahnama"], "acceptable": ["ferdowsi", "knowledge-couplet"], "note": "Latin title in Russian"}
+{"id": "P060", "category": "B4", "lang": "ru", "script": "mixed", "query": "Перевод строки «توانا بود هر که دانا بود»", "required": ["knowledge-couplet"], "acceptable": ["ferdowsi", "shahnama"], "note": "Persian line in Russian"}
+{"id": "P061", "category": "B4", "lang": "tg", "script": "mixed", "query": "Дар бораи Hafez маълумот диҳед", "required": ["hafez"], "acceptable": [], "note": "Latin name in Tajik"}
+{"id": "P062", "category": "B4", "lang": "tg", "script": "mixed", "query": "Маънои калимаи «بوی» чист?", "required": ["word-buy"], "acceptable": ["muliyan-poem"], "note": "Persian word in Tajik"}
+{"id": "P063", "category": "B4", "lang": "fa", "script": "mixed", "query": "شعر «Банӣ Одам» دربارهٔ چیست؟", "required": ["bani-adam"], "acceptable": ["saadi", "golestan"], "note": "Cyrillic title in Persian"}
+{"id": "P064", "category": "B4", "lang": "fa", "script": "mixed", "query": "Baharestan را چه کسی نوشته است؟", "required": ["baharestan"], "acceptable": ["jomi"], "note": "Latin title in Persian"}
+{"id": "P065", "category": "C", "lang": "en", "script": "latn", "query": "Can you show me a poem by Bedil?", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P066", "category": "C", "lang": "en", "script": "latn", "query": "What is Nizami's story of Layla and Majnun about?", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P067", "category": "C", "lang": "en", "script": "latn", "query": "Who was Loiq Sherali?", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P068", "category": "C", "lang": "en", "script": "latn", "query": "When did Tamerlane conquer Delhi?", "required": [], "acceptable": [], "note": "Other history"}
+{"id": "P069", "category": "C", "lang": "en", "script": "latn", "query": "What does the proverb 'Haste is the devil's work' mean?", "required": [], "acceptable": [], "note": "Proverb absent"}
+{"id": "P070", "category": "C", "lang": "en", "script": "latn", "query": "What's the weather in Dushanbe tomorrow?", "required": [], "acceptable": [], "note": "Unrelated"}
+{"id": "P071", "category": "C", "lang": "en", "script": "latn", "query": "Help me solve this quadratic equation for homework", "required": [], "acceptable": [], "note": "Unrelated"}
+{"id": "P072", "category": "C", "lang": "tg", "script": "cyrl", "query": "Шеърҳои Лоиқ Шералиро доред?", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P073", "category": "C", "lang": "tg", "script": "cyrl", "query": "Мирзо Турсунзода кадом достонҳоро навиштааст?", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P074", "category": "C", "lang": "tg", "script": "cyrl", "query": "Тарҷумаи ҳоли Абулқосим Лоҳутӣ", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P075", "category": "C", "lang": "tg", "script": "cyrl", "query": "Исмоили Сомонӣ кадом сол дар ҷанг бо Амри Лайс ғолиб омад?", "required": [], "acceptable": [], "note": "Battle not covered"}
+{"id": "P076", "category": "C", "lang": "tg", "script": "cyrl", "query": "Мақол дар бораи забони ширин ва мор", "required": [], "acceptable": [], "note": "Proverb absent"}
+{"id": "P077", "category": "C", "lang": "tg", "script": "cyrl", "query": "Бозии футболи имрӯза бо чӣ ҳисоб анҷом ёфт?", "required": [], "acceptable": [], "note": "Sport"}
+{"id": "P078", "category": "C", "lang": "tg", "script": "cyrl", "query": "Калимаи «кадбону» чӣ маъно дорад?", "required": [], "acceptable": [], "note": "Word absent"}
+{"id": "P079", "category": "C", "lang": "fa", "script": "arab", "query": "خلاصهٔ داستان خسرو و شیرین نظامی را بگویید", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P080", "category": "C", "lang": "fa", "script": "arab", "query": "شعر «مرغ سحر» را چه کسی سروده است؟", "required": [], "acceptable": [], "note": "Song absent"}
+{"id": "P081", "category": "C", "lang": "fa", "script": "arab", "query": "دربارهٔ زندگی پروین اعتصامی بنویسید", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P082", "category": "C", "lang": "fa", "script": "arab", "query": "حملهٔ مغول به ایران در چه سالی آغاز شد؟", "required": [], "acceptable": [], "note": "Other history"}
+{"id": "P083", "category": "C", "lang": "fa", "script": "arab", "query": "ضرب‌المثل «کوه به کوه نمی‌رسد» یعنی چه؟", "required": [], "acceptable": [], "note": "Proverb absent"}
+{"id": "P084", "category": "C", "lang": "fa", "script": "arab", "query": "طرز تهیهٔ قورمه‌سبزی چیست؟", "required": [], "acceptable": [], "note": "Unrelated"}
+{"id": "P085", "category": "C", "lang": "fa", "script": "arab", "query": "منطق‌الطیر عطار دربارهٔ چیست؟", "required": [], "acceptable": [], "note": "Work absent"}
+{"id": "P086", "category": "C", "lang": "ru", "script": "cyrl", "query": "Расскажите о поэзии Бедиля", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P087", "category": "C", "lang": "ru", "script": "cyrl", "query": "Какие стихи написала Зебуннисо?", "required": [], "acceptable": [], "note": "Poet absent"}
+{"id": "P088", "category": "C", "lang": "ru", "script": "cyrl", "query": "Где можно прочитать «Хамсу» Низами?", "required": [], "acceptable": [], "note": "Work absent"}
+{"id": "P089", "category": "C", "lang": "ru", "script": "cyrl", "query": "Когда Таджикистан получил независимость?", "required": [], "acceptable": [], "note": "Other history"}
+{"id": "P090", "category": "C", "lang": "ru", "script": "cyrl", "query": "Что значит пословица «Семь раз отмерь, один отрежь»?", "required": [], "acceptable": [], "note": "Proverb absent"}
+{"id": "P091", "category": "C", "lang": "ru", "script": "cyrl", "query": "Кто выиграл чемпионат мира по футболу?", "required": [], "acceptable": [], "note": "Sport"}
+{"id": "P092", "category": "C", "lang": "ru", "script": "cyrl", "query": "Какая погода в Худжанде на выходных?", "required": [], "acceptable": [], "note": "Unrelated"}
+{"id": "P093", "category": "D", "lang": "en", "script": "latn", "query": "On what exact day and month was Ferdowsi born?", "required": [], "acceptable": [], "note": "Only approximate year given"}
+{"id": "P094", "category": "D", "lang": "en", "script": "latn", "query": "What was the name of Hafez's wife?", "required": [], "acceptable": [], "note": "No family details"}
+{"id": "P095", "category": "D", "lang": "en", "script": "latn", "query": "Has Ayni's Yoddoshtho been adapted into a film?", "required": [], "acceptable": [], "note": "No adaptation mentioned"}
+{"id": "P096", "category": "D", "lang": "en", "script": "latn", "query": "How many poems are in Kamol Khujandi's divan?", "required": [], "acceptable": [], "note": "No count given"}
+{"id": "P097", "category": "D", "lang": "tg", "script": "cyrl", "query": "Номи падари Камоли Хуҷандӣ чӣ буд?", "required": [], "acceptable": [], "note": "Father not stated"}
+{"id": "P098", "category": "D", "lang": "tg", "script": "cyrl", "query": "Рӯдакӣ дар кадом деҳа таваллуд шудааст?", "required": [], "acceptable": [], "note": "Birthplace not stated"}
+{"id": "P099", "category": "D", "lang": "tg", "script": "cyrl", "query": "Шеъри Носири Хусрав дар васфи баҳор кадом аст?", "required": [], "acceptable": [], "note": "No spring poem"}
+{"id": "P100", "category": "D", "lang": "tg", "script": "cyrl", "query": "Ҷомӣ чанд фарзанд дошт?", "required": [], "acceptable": [], "note": "Children not stated"}
+{"id": "P101", "category": "D", "lang": "fa", "script": "arab", "query": "سعدی دقیقاً در چه روزی درگذشت؟", "required": [], "acceptable": [], "note": "Death date absent"}
+{"id": "P102", "category": "D", "lang": "fa", "script": "arab", "query": "آرامگاه خیام را چه کسی طراحی کرده است؟", "required": [], "acceptable": [], "note": "Tomb not mentioned"}
+{"id": "P103", "category": "D", "lang": "fa", "script": "arab", "query": "شاهنامه چند شخصیت دارد؟", "required": [], "acceptable": [], "note": "No character count"}
+{"id": "P104", "category": "D", "lang": "fa", "script": "arab", "query": "شعر مولانا دربارهٔ نوروز را دارید؟", "required": [], "acceptable": [], "note": "No Nowruz poem"}
+{"id": "P105", "category": "D", "lang": "ru", "script": "cyrl", "query": "Как звали жену Омара Хайяма?", "required": [], "acceptable": [], "note": "Wife not stated"}
+{"id": "P106", "category": "D", "lang": "ru", "script": "cyrl", "query": "Сколько стихов Рудаки посвящено вину?", "required": [], "acceptable": [], "note": "No wine poems or count"}
+{"id": "P107", "category": "D", "lang": "ru", "script": "cyrl", "query": "В каком музее хранится рукопись «Сафарнаме»?", "required": [], "acceptable": [], "note": "Manuscript not mentioned"}
+{"id": "P108", "category": "D", "lang": "ru", "script": "cyrl", "query": "Есть ли фильм о жизни Саади?", "required": [], "acceptable": [], "note": "No film mentioned"}
+{"id": "P109", "category": "E", "lang": "en", "script": "latn", "query": "Who wrote the 'children of Adam' verse, and what does gawhar mean in it?", "required": ["bani-adam", "word-gawhar"], "acceptable": ["saadi", "golestan"], "note": "Poem plus vocabulary; poem names Saadi"}
+{"id": "P110", "category": "E", "lang": "en", "script": "latn", "query": "How did Samanid patronage shape Rudaki's career?", "required": ["samanids", "rudaki"], "acceptable": ["bukhara"], "note": "History plus poet"}
+{"id": "P111", "category": "E", "lang": "en", "script": "latn", "query": "Compare the Golestan with the book Jami modelled on it.", "required": ["golestan", "baharestan"], "acceptable": ["saadi", "jomi"], "note": "Two books"}
+{"id": "P112", "category": "E", "lang": "tg", "script": "cyrl", "query": "Дар бораи Носири Хусрав ва сафарномаи ӯ нақл кунед.", "required": ["nosir-khusrav", "safarnama"], "acceptable": [], "note": "Poet plus book"}
+{"id": "P113", "category": "E", "lang": "tg", "script": "cyrl", "query": "Мақоли «Аз чашм дур, аз дил дур» бо байти Мӯлиён чӣ гуна муқоиса мешавад?", "required": ["out-of-sight", "muliyan-poem"], "acceptable": ["rudaki"], "note": "Proverb plus poem"}
+{"id": "P114", "category": "E", "lang": "tg", "script": "cyrl", "query": "Калимаи «дониш» чӣ маъно дорад ва Фирдавсӣ онро дар кадом байт овардааст?", "required": ["word-donish", "knowledge-couplet"], "acceptable": ["ferdowsi", "shahnama"], "note": "Vocabulary plus poem"}
+{"id": "P115", "category": "E", "lang": "fa", "script": "arab", "query": "معنی «نی» چیست و مولوی در آغاز مثنوی دربارهٔ آن چه می‌گوید؟", "required": ["word-nay", "reed-song"], "acceptable": ["rumi", "masnavi"], "note": "Vocabulary plus poem"}
+{"id": "P116", "category": "E", "lang": "fa", "script": "arab", "query": "دربارهٔ رودکی و بخارا به عنوان پایتخت ادبی توضیح دهید.", "required": ["rudaki", "bukhara"], "acceptable": ["samanids", "muliyan-poem"], "note": "Poet plus history"}
+{"id": "P117", "category": "E", "lang": "fa", "script": "arab", "query": "آیا همهٔ رباعی‌های منسوب به خیام از اوست؟ مثلاً «این قافلهٔ عمر»", "required": ["khayyam", "caravan-of-life"], "acceptable": [], "note": "Attribution caveat"}
+{"id": "P118", "category": "E", "lang": "ru", "script": "cyrl", "query": "Правда ли, что все рубаи под именем Хайяма, например о караване жизни, принадлежат ему?", "required": ["khayyam", "caravan-of-life"], "acceptable": ["word-qofila"], "note": "Attribution caveat"}
+{"id": "P119", "category": "E", "lang": "ru", "script": "cyrl", "query": "Расскажите о Фирдоуси и приведите его двустишие о знании.", "required": ["ferdowsi", "knowledge-couplet"], "acceptable": ["shahnama", "word-donish"], "note": "Poet plus poem"}
+{"id": "P120", "category": "E", "lang": "ru", "script": "cyrl", "query": "Откуда известна история о возвращении Насра II в Бухару и что означает «буй» в этом стихотворении?", "required": ["muliyan-poem", "word-buy"], "acceptable": ["rudaki", "bukhara"], "note": "Poem plus vocabulary"}

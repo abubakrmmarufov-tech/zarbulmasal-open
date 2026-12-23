@@ -3,23 +3,22 @@ import { readFile } from "node:fs/promises"
 import { extname, resolve, sep } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { kinds, languages, records, sources } from "../data/corpus.mjs"
+import { couplets } from "../data/couplets.mjs"
 import { defaultModel, networkName } from "./catalog.mjs"
-import { catalogCompletion, sendCatalogCompletion } from "./inference.mjs"
+import { lasting, pageHeaders, siteHeaders } from "./headers.mjs"
+import { catalogCompletion, completionReply } from "./inference.mjs"
 import { runMcp } from "./mcp.mjs"
 import { publicFiles } from "./protocol.mjs"
+import { version } from "./version.mjs"
 
-const appRoot = fileURLToPath(new URL("../app", import.meta.url))
+const appRoot = fileURLToPath(new URL("../dist", import.meta.url))
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".jpg": "image/jpeg", ".woff2": "font/woff2", ".png": "image/png", ".txt": "text/plain; charset=utf-8"
+  ".avif": "image/avif", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2",
+  ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8"
 }
 
-export const siteHeaders = {
-  "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
-  "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer"
-}
 const loopback = new Set(["localhost", "127.0.0.1", "[::1]"])
 const loopbackListeners = new Set(["127.0.0.1", "::1"])
 
@@ -44,7 +43,7 @@ function providerFromEnv(env) {
   return { url: base.href.replace(/\/$/, "") + "/chat/completions", model: env.LLM_MODEL, key: env.LLM_API_KEY }
 }
 
-const corpus = { kinds, languages, sources, records }
+const corpus = { version, kinds, languages, sources, records, couplets }
 function sendJson(res, code, value, method = "GET") {
   res.writeHead(code, { "Content-Type": "application/json; charset=utf-8" })
   res.end(method === "HEAD" ? undefined : JSON.stringify(value))
@@ -129,6 +128,14 @@ async function sendProvider(req, res, body, provider) {
   }
 }
 
+// The file for a requested path, or nothing when the path is not valid text.
+function fileFor(page) {
+  try {
+    const path = decodeURIComponent(page)
+    return path.includes("\0") ? undefined : resolve(appRoot, "." + path)
+  } catch { return undefined }
+}
+
 export function makeServer({ origin, provider, requestOrigin = () => origin, clientAddress = req => req.socket.remoteAddress } = {}) {
   const inferenceSlot = makeLimiter(provider ? 80 : 180, provider ? 5 : 24)
   const mcpSlot = makeLimiter(240, 32)
@@ -179,7 +186,10 @@ export function makeServer({ origin, provider, requestOrigin = () => origin, cli
         validateInference(body)
         if (localProvider) return await sendProvider(req, res, body, localProvider)
         try {
-          return sendCatalogCompletion(res, body, catalogCompletion(body))
+          const reply = completionReply(body, catalogCompletion(body))
+          res.setHeader("Content-Type", reply.type)
+          if (reply.route) res.setHeader("X-Nsdeploy-LLM-Route", reply.route)
+          return res.end(reply.text)
         } catch {
           return sendJson(res, 400, { error: "Question must be text of at most 1400 characters." })
         }
@@ -187,9 +197,10 @@ export function makeServer({ origin, provider, requestOrigin = () => origin, cli
       if (!["GET", "HEAD"].includes(req.method)) return sendJson(res, 405, { error: "Use GET or HEAD." }, req.method)
       if (files.has(path)) return sendJson(res, 200, files.get(path), req.method)
       if (path === "/catalog.json") return sendJson(res, 200, corpus, req.method)
-      if (path === "/health") return sendJson(res, 200, { network: networkName, model: localProvider?.model || defaultModel }, req.method)
+      if (path === "/health") return sendJson(res, 200, { network: networkName, version, model: localProvider?.model || defaultModel }, req.method)
       const page = path === "/" || path === `/${networkName}` ? "/index.html" : path
-      const filename = resolve(appRoot, "." + decodeURIComponent(page))
+      const filename = fileFor(page)
+      if (!filename) return sendJson(res, 404, { error: "Not found." }, req.method)
       const type = types[extname(filename)]
       if (!filename.startsWith(appRoot + sep) || !type) return sendJson(res, 404, { error: "Not found." }, req.method)
       const data = await readFile(filename).catch(error => {
@@ -197,7 +208,8 @@ export function makeServer({ origin, provider, requestOrigin = () => origin, cli
         return null
       })
       if (!data) return sendJson(res, 404, { error: "Not found." }, req.method)
-      if (path.startsWith("/assets/")) res.setHeader("Cache-Control", "public, max-age=86400")
+      if (page === "/index.html") for (const [header, value] of Object.entries(pageHeaders(data.toString()))) res.setHeader(header, value)
+      if (path.startsWith("/static/")) res.setHeader("Cache-Control", lasting)
       res.writeHead(200, { "Content-Type": type, "Content-Length": data.length })
       res.end(req.method === "HEAD" ? undefined : data)
     } catch (error) {

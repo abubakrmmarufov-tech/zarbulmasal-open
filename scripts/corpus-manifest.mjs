@@ -6,7 +6,10 @@ export function validateCorpus() {
   const ids = new Set()
   const rights = new Set(["new-editorial", "bibliographic-facts", "public-domain-original", "traditional-short-expression"])
   const allowedHosts = new Set(["www.iranicaonline.org", "ganjoor.net", "www.msu.tj", "persianlanguageonline.com",
-    "izar.tj", "omuzgor-gazeta.tj", "vajehyab.com", "www.loc.gov", "whc.unesco.org", "ci.nii.ac.jp", "asia-archive.si.edu"])
+    "izar.tj", "omuzgor-gazeta.tj", "vajehyab.com", "www.loc.gov", "whc.unesco.org", "ci.nii.ac.jp", "asia-archive.si.edu",
+    "shahnameh.fitzmuseum.cam.ac.uk", "collections.agakhanmuseum.org", "mathshistory.st-andrews.ac.uk", "dpul.princeton.edu", "iis.ac.uk",
+    "www.dar-al-masnavi.org", "www.ebsco.com", "khovar.tj", "www.mvd.tj", "expo.uoregon.edu", "donish.org", "kumitaizabon.tj",
+    "www.omniglot.com", "ucentralasia.org", "ovozitojik.uz"])
   const counts = Object.fromEntries(kinds.map(kind => [kind, 0]))
   for (const source of Object.values(sources)) {
     const url = new URL(source.url)

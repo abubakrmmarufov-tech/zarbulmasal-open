@@ -1,9 +1,10 @@
 import { kinds } from "../data/corpus.mjs"
 import { lookup, networkName } from "./catalog.mjs"
 import { mcpNames, mcpTools } from "./protocol.mjs"
+import { version } from "./version.mjs"
 
 const supported = new Set(["2025-03-26", "2025-06-18", "2025-11-25"])
-const info = { name: networkName, version: "0.1.0" }
+const info = { name: networkName, version }
 
 export function runMcp(message, scope) {
   const id = message?.id ?? null

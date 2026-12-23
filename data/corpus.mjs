@@ -1,3 +1,5 @@
+import { classicRecords, classicSources } from "./classics.mjs"
+
 export const kinds = ["poets", "poems", "proverbs", "history", "glossary", "books"]
 export const languages = ["en", "tg", "fa", "ru"]
 
@@ -20,7 +22,8 @@ export const sources = {
   reading: { label: "Persian Language Online · Rudaki, Persian text and reading notes", url: "https://persianlanguageonline.com/persian-poetry/rudaki/" },
   classical: { label: "Encyclopaedia Iranica · Classical Persian Literature", url: "https://www.iranicaonline.org/articles/iran-viii2-classical-persian-literature/" },
   shahnamaLibrary: { label: "Library of Congress · Shah-nameh manuscript and description", url: "https://www.loc.gov/item/2012498868/" },
-  shahnamaSmithsonian: { label: "Smithsonian National Museum of Asian Art · Shahnama overview", url: "https://asia-archive.si.edu/learn/shahnama/" }
+  shahnamaSmithsonian: { label: "Smithsonian National Museum of Asian Art · Shahnama overview", url: "https://asia-archive.si.edu/learn/shahnama/" },
+  ...classicSources
 }
 
 const note = "new-editorial"
@@ -33,19 +36,21 @@ const record = (id, kind, scope, rights, refs, title, description, extra = {}) =
 })
 const excerpt = (fa, tg, en, ru) => localized(en, tg, fa, ru)
 
-export const records = [
+const firstRecords = [
   record("rudaki", "poets", "rudaki", note, ["rudaki", "reading"], localized("Rudaki", "Рӯдакӣ", "رودکی", "Рудаки"),
     localized(
       "Abu Abdallah Jaʿfar Rudaki was an early New Persian poet and musician at the Samanid court of Nasr II in Bukhara. He died around 941. Only a fraction of his work survives.",
       "Абӯабдуллоҳи Ҷаъфари Рӯдакӣ аз нахустин шоирони форсии нав буд. Ӯ дар дарбори Насри II дар Бухоро шеър мегуфт ва соз менавохт. Ӯ тақрибан соли 941 даргузашт. Аз осораш танҳо бахше боқӣ мондааст.",
       "ابوعبدالله جعفر رودکی، شاعر آغازین فارسی نو و موسیقی‌دان دربار نصر دوم سامانی در بخارا بود. او حدود سال ۹۴۱ میلادی درگذشت و تنها بخشی از آثارش باقی مانده است.",
-      "Абу Абдаллах Джафар Рудаки — один из ранних поэтов новоперсидского языка и музыкант при дворе Насра II в Бухаре. Он умер около 941 года. Сохранилась лишь часть его произведений.")),
+      "Абу Абдаллах Джафар Рудаки — один из ранних поэтов новоперсидского языка и музыкант при дворе Насра II в Бухаре. Он умер около 941 года. Сохранилась лишь часть его произведений."),
+    { covers: ["death", "place"], related: ["muliyan-poem", "samanids", "rudaki-edition"] }),
   record("saadi", "poets", "saadi", note, ["saadi", "saadiLibrary", "saadiWorks"], localized("Saʿdi of Shiraz", "Саъдии Шерозӣ", "سعدی شیرازی", "Саади Ширази"),
     localized(
       "Saʿdi of Shiraz was a thirteenth-century Persian poet and prose writer. His Golestan brings brief stories and verse together, often to draw out a moral observation.",
       "Саъдии Шерозӣ шоир ва нависандаи форсизабони асри XIII буд. Дар «Гулистон» ҳикояҳои кӯтоҳ ва шеърро ба ҳам меорад ва аз онҳо натиҷаи ахлоқӣ мегирад.",
       "سعدی شیرازی شاعر و نویسندهٔ فارسی‌زبان سدهٔ سیزدهم میلادی بود. او در گلستان حکایت‌های کوتاه و شعر را در کنار هم قرار می‌دهد و از آن‌ها نکته‌ای اخلاقی بیرون می‌کشد.",
-      "Саади Ширази — персидский поэт и прозаик XIII века. В «Гулистане» короткие рассказы соседствуют со стихами и часто подводят читателя к нравственному выводу.")),
+      "Саади Ширази — персидский поэт и прозаик XIII века. В «Гулистане» короткие рассказы соседствуют со стихами и часто подводят читателя к нравственному выводу."),
+    { related: ["bani-adam", "golestan"] }),
   record("muliyan-poem", "poems", "rudaki", text, ["muliyan", "muliyanTajik", "rudaki"], localized("The scent of the Muliyan stream", "Бӯи ҷӯи Мӯлиён", "بوی جوی مولیان", "Аромат ручья Мулиян"),
     localized(
       "In the opening couplet, the scent of the stream brings a dear companion to mind. Both lines end with āyad hamī (“keeps coming”). The account linking the poem to Nasr II’s return to Bukhara was written down later.",
@@ -75,7 +80,7 @@ export const records = [
       "Ин тасвир муболиға аст: каси тарсида хатарро аз будаш бештар мебинад.",
       "این تصویر اغراق‌آمیز است: آدم ترسیده خطر را بیشتر از اندازهٔ واقعی آن می‌بیند.",
       "Образ преувеличивает то, сколько опасностей замечает испуганный человек. Близкое русское выражение — «у страха глаза велики»."),
-    { excerpt: { tg: "Тарсончак чор чашм дорад." } }),
+    { excerpt: { tg: "Тарсончак чор чашм дорад." }, covers: ["count"] }),
   record("samanids", "history", "rudaki", note, ["samanids", "bukhara", "reading"], localized("The Samanid court", "Дарбори Сомониён", "دربار سامانیان", "Двор Саманидов"),
     localized("Samanid patronage helped early New Persian literature develop in Transoxiana and Khorasan. Rudaki’s court career is one example of that patronage.",
       "Пуштибонии Сомониён ба рушди адабиёти форсии нав дар Мовароуннаҳр ва Хуросон ёрӣ расонд. Фаъолияти Рӯдакӣ дар дарбор як намунаи он аст.",
@@ -103,15 +108,21 @@ export const records = [
     localized("Saʿid Nafisi’s scholarly edition of Rudaki’s life and poetry appeared in three volumes in Tehran between 1931 and 1940. See the Iranica bibliography under Nafisi for the edition details.",
       "Маҷмӯаи илмӣ дар бораи рӯзгор ва ашъори Рӯдакӣ, ки солҳои 1931–1940 дар се ҷилд дар Теҳрон чоп шуд. Маълумоти нашр дар китобномаи манбаъ омадааст.",
       "مجموعه‌ای پژوهشی دربارهٔ زندگی و شعر رودکی که در سه جلد در تهران، بین ۱۹۳۱ تا ۱۹۴۰، منتشر شد. جزئیات چاپ در کتاب‌شناسی منبع آمده است.",
-      "Научное издание о жизни и поэзии Рудаки вышло в трёх томах в Тегеране в 1931–1940 годах. Библиографические сведения приведены в источнике.")),
+      "Научное издание о жизни и поэзии Рудаки вышло в трёх томах в Тегеране в 1931–1940 годах. Библиографические сведения приведены в источнике."),
+    { covers: ["count", "written"] }),
   record("golestan", "books", "saadi", facts, ["saadi", "saadiLibrary", "bani"], localized("Golestan", "Гулистон", "گلستان", "Гулистан"),
-    localized("Saʿdi completed the Golestan in 1258. In the linked Ganjoor edition, chapter 1, story 10 contains the verse “The children of Adam.”",
-      "Саъдӣ «Гулистон»-ро соли 1258 ба анҷом расонд. Дар матни «Ганҷур» шеъри «Банӣ Одам» дар ҳикояти даҳуми боби аввал омадааст.",
-      "سعدی گلستان را در ۱۲۵۸ میلادی به پایان رساند. در متن گنجور، شعر «بنی آدم» در حکایت دهم باب اول آمده است.",
-      "Саади завершил «Гулистан» в 1258 году. В издании на сайте «Ганджур» стихи «Дети Адама» находятся в десятом рассказе первой главы.")),
-  record("shahnama", "books", "general", facts, ["classical", "shahnamaLibrary", "shahnamaSmithsonian"], localized("Shahnama · Book of Kings", "Шоҳнома", "شاهنامه", "Шахнаме · Книга царей"),
-    localized("Ferdowsi’s verse epic tells the stories of Iran’s legendary and historical rulers. The scholarly overview situates it within the classical Persian literary tradition.",
-      "«Шоҳнома»-и Фирдавсӣ достони назмии шоҳони асотирию таърихии Эрон аст. Мақолаи илмӣ ҷойгоҳи онро дар адабиёти классикии форсӣ шарҳ медиҳад.",
-      "شاهنامهٔ فردوسی منظومه‌ای حماسی دربارهٔ شاهان افسانه‌ای و تاریخی ایران است. مقالهٔ پژوهشی جایگاه آن را در ادبیات کلاسیک فارسی شرح می‌دهد.",
-      "«Шахнаме» Фирдоуси — стихотворный эпос о легендарных и исторических правителях Ирана. Научный обзор объясняет его место в классической персидской литературе."))
+    localized("The Golestan, or “Rose Garden”, is Saʿdi’s book of short stories in prose mixed with verse. He completed it in 1258. The verse “The children of Adam” stands in the tenth story of the first chapter.",
+      "«Гулистон» китоби Саъдӣ аст, ки дар он ҳикояҳои кӯтоҳи насрӣ бо шеър омехтаанд. Саъдӣ онро соли 1258 ба анҷом расонд. Шеъри «Банӣ Одам» дар ҳикояти даҳуми боби аввал омадааст.",
+      "گلستان کتاب سعدی است که در آن حکایت‌های کوتاه به نثر با شعر آمیخته‌اند. سعدی آن را در ۱۲۵۸ میلادی به پایان رساند. شعر «بنی آدم» در حکایت دهم باب اول آمده است.",
+      "«Гулистан», то есть «Розовый сад», — книга Саади, в которой короткие рассказы в прозе чередуются со стихами. Он завершил её в 1258 году. Стихи «Дети Адама» стоят в десятом рассказе первой главы."),
+    { covers: ["written"] }),
+  record("shahnama", "books", "ferdowsi", facts, ["agaKhan", "classical", "shahnamaLibrary", "shahnamaSmithsonian"], localized("Shahnama · Book of Kings", "Шоҳнома", "شاهنامه", "Шахнаме · Книга царей"),
+    localized("Ferdowsi’s verse epic tells the stories of Iran’s legendary and historical rulers. He completed it in 1010. It has about 50,000 couplets.",
+      "«Шоҳнома»-и Фирдавсӣ достони назмии шоҳони асотирию таърихии Эрон аст. Шоир онро соли 1010 ба анҷом расонд. Асар тақрибан 50 000 байт дорад.",
+      "شاهنامهٔ فردوسی منظومه‌ای حماسی دربارهٔ شاهان افسانه‌ای و تاریخی ایران است. شاعر آن را در سال ۱۰۱۰ میلادی به پایان رساند. این کتاب حدود ۵۰٬۰۰۰ بیت دارد.",
+      "«Шахнаме» Фирдоуси — стихотворный эпос о легендарных и исторических правителях Ирана. Поэт завершил его в 1010 году. В поэме около 50 000 бейтов."),
+    { covers: ["count", "written"], related: ["knowledge-couplet"] })
 ]
+
+// Records stay grouped by kind, first release first.
+export const records = kinds.flatMap(kind => [...firstRecords.filter(item => item.kind === kind), ...classicRecords[kind]])

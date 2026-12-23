@@ -1,0 +1,1028 @@
+{
+  "version": 2,
+  "policy": "Independent source allowlist. No private application data is copied.",
+  "release": {
+    "factualMetadata": "No copyright is claimed in underlying facts or bibliographic metadata.",
+    "projectEditorialText": "CC BY 4.0, where the project can grant rights; excludes cited source content.",
+    "editorialLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Zarbulmasal Open and the sources identified in each record",
+    "languageNote": "Project editorial copy and translations were AI-assisted and source-checked."
+  },
+  "counts": {
+    "poets": 10,
+    "poems": 8,
+    "proverbs": 6,
+    "history": 3,
+    "glossary": 8,
+    "books": 7
+  },
+  "sources": {
+    "rudaki": {
+      "label": "Encyclopaedia Iranica · Rudaki",
+      "url": "https://www.iranicaonline.org/articles/rudaki/"
+    },
+    "muliyan": {
+      "label": "Ganjoor · Rudaki, poem 121",
+      "url": "https://ganjoor.net/roodaki/baghimande/sh121"
+    },
+    "muliyanTajik": {
+      "label": "Rudaki Institute of Language and Literature · Askar Hakim on the Muliyan couplet",
+      "url": "https://izar.tj/ru/node/1088"
+    },
+    "saadi": {
+      "label": "Encyclopaedia Iranica · Golestān-e Saʿdi",
+      "url": "https://www.iranicaonline.org/articles/golestan-e-sadi/"
+    },
+    "saadiLibrary": {
+      "label": "Library of Congress · Saʿdi’s Gulistan manuscript",
+      "url": "https://www.loc.gov/item/2019714510/"
+    },
+    "saadiWorks": {
+      "label": "Ganjoor · Saʿdi’s biography and works",
+      "url": "https://ganjoor.net/saadi"
+    },
+    "bani": {
+      "label": "Ganjoor · Golestan, chapter 1, story 10",
+      "url": "https://ganjoor.net/saadi/golestan/gbab1/sh10"
+    },
+    "baniTajik": {
+      "label": "Omuzgor · Tajik spelling and edition discussion",
+      "url": "https://omuzgor-gazeta.tj/ban-durust-jo-bani/"
+    },
+    "gawhar": {
+      "label": "Moʿin Persian Dictionary · gawhar",
+      "url": "https://vajehyab.com/moein/%DA%AF%D9%88%D9%87%D8%B1"
+    },
+    "proverbs": {
+      "label": "Moscow State University, Dushanbe · Bulletin (2019), PDF p. 48",
+      "url": "https://www.msu.tj/file/vestnik/vestnik_%282%2C_4%29_2019_gn.pdf#page=48"
+    },
+    "samanids": {
+      "label": "Encyclopaedia Iranica · Khorasan in the Taherid and Samanid Periods",
+      "url": "https://www.iranicaonline.org/articles/khorasan-vi-history-in-the-taherid-and-samanid-periods/"
+    },
+    "bukhara": {
+      "label": "Encyclopaedia Iranica · Bukhara from the Arab Invasions to the Mongols",
+      "url": "https://www.iranicaonline.org/articles/bukhara-ii/"
+    },
+    "bukharaUnesco": {
+      "label": "UNESCO · Historic Centre of Bukhara",
+      "url": "https://whc.unesco.org/en/list/602/"
+    },
+    "nafisiCatalog": {
+      "label": "CiNii Books · University library holding of Nafisi’s Rudaki edition",
+      "url": "https://ci.nii.ac.jp/ncid/BC18563930?l=en"
+    },
+    "reading": {
+      "label": "Persian Language Online · Rudaki, Persian text and reading notes",
+      "url": "https://persianlanguageonline.com/persian-poetry/rudaki/"
+    },
+    "classical": {
+      "label": "Encyclopaedia Iranica · Classical Persian Literature",
+      "url": "https://www.iranicaonline.org/articles/iran-viii2-classical-persian-literature/"
+    },
+    "shahnamaLibrary": {
+      "label": "Library of Congress · Shah-nameh manuscript and description",
+      "url": "https://www.loc.gov/item/2012498868/"
+    },
+    "shahnamaSmithsonian": {
+      "label": "Smithsonian National Museum of Asian Art · Shahnama overview",
+      "url": "https://asia-archive.si.edu/learn/shahnama/"
+    },
+    "fitzwilliam": {
+      "label": "Fitzwilliam Museum, Cambridge · Ferdowsi: the Poet and the Legend",
+      "url": "https://shahnameh.fitzmuseum.cam.ac.uk/ferdowsi"
+    },
+    "agaKhan": {
+      "label": "Aga Khan Museum · Folio from the Shahnameh of Shah Tahmasp",
+      "url": "https://collections.agakhanmuseum.org/collection/artifact/the-death-of-zahhak-akm155"
+    },
+    "shahnamaOpening": {
+      "label": "Ganjoor · Shahnama, opening section",
+      "url": "https://ganjoor.net/ferdousi/shahname/aghaz/sh1"
+    },
+    "khayyam": {
+      "label": "MacTutor, University of St Andrews · Omar Khayyam",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/"
+    },
+    "khayyamPoem": {
+      "label": "Ganjoor · Khayyam, quatrain 66",
+      "url": "https://ganjoor.net/khayyam/robaee/sh66"
+    },
+    "nosir": {
+      "label": "Princeton University Library · Nāṣir-i Khusraw",
+      "url": "https://dpul.princeton.edu/badakhshan_collection/feature/na-ir-i-khusraw"
+    },
+    "nosirPortrait": {
+      "label": "Institute of Ismaili Studies · Nasir Khusraw: A Portrait (PDF)",
+      "url": "https://iis.ac.uk/wp-content/uploads/2024/10/hunsberger_khusraw_portrait-269198911.pdf"
+    },
+    "nosirPoem": {
+      "label": "Ganjoor · Nasir Khusraw, ode 6",
+      "url": "https://ganjoor.net/naserkhosro/divann/ghaside-naser/sh6"
+    },
+    "rumi": {
+      "label": "Dar al-Masnavi · Rumi and His Place in the History of Sufism (PDF)",
+      "url": "https://www.dar-al-masnavi.org/pdf/gamard.rumi.essay.pdf"
+    },
+    "rumiLife": {
+      "label": "Dar al-Masnavi · The Life and Works of Rumi (PDF)",
+      "url": "https://www.dar-al-masnavi.org/mawlana.encyclopaedia.pdf"
+    },
+    "masnaviOpening": {
+      "label": "Ganjoor · Masnavi, book 1, opening",
+      "url": "https://ganjoor.net/moulavi/masnavi/daftar1/sh1"
+    },
+    "hafez": {
+      "label": "EBSCO Research Starters · Hafiz",
+      "url": "https://www.ebsco.com/research-starters/biography/hafiz"
+    },
+    "hafezTajik": {
+      "label": "Rudaki Institute of Language and Literature · The language of Hafiz’s ghazals",
+      "url": "https://izar.tj/ru/node/1301"
+    },
+    "hafezPoem": {
+      "label": "Ganjoor · Hafez, ghazal 3",
+      "url": "https://ganjoor.net/hafez/ghazal/sh3"
+    },
+    "kamol": {
+      "label": "Khovar news agency · 700 years of Kamol Khujandi",
+      "url": "https://khovar.tj/2020/10/suhanronii-peshvoi-millat-emomal-ra-mon-dar-simpoziumi-bajnalmilal-ba-iftihori-700-solagii-kamoli-hu-and88/"
+    },
+    "kamolLife": {
+      "label": "Ministry of Internal Affairs of Tajikistan · Kamol Khujandi",
+      "url": "https://www.mvd.tj/57-kamoli-huand.html"
+    },
+    "kamolPoem": {
+      "label": "Ganjoor · Kamol Khujandi, ghazal 773",
+      "url": "https://ganjoor.net/khojandi/ghazalkk/sh773"
+    },
+    "jomi": {
+      "label": "Khovar news agency · Honouring Abdurahman Jomi",
+      "url": "https://khovar.tj/2014/09/buzurgdoshti-mavlono-abdura-1203-moni-1206-om-1251/"
+    },
+    "baharestan": {
+      "label": "University of Oregon · Al-Beharistan (The Abode of Nature)",
+      "url": "https://expo.uoregon.edu/spotlight/medieval-manuscripts/feature/al-beharistan-the-abode-of-nature"
+    },
+    "baharestanLesson": {
+      "label": "Donish.org · Tajik literature, grade 9: Bahoriston",
+      "url": "https://donish.org/ru/course/learn/32-adabiyoti-tojik-sinfi-9/lesson/309--bahoriston-.-sababi-navishta-shudani-asar--sokht-va-tarkibi-on"
+    },
+    "ayni": {
+      "label": "Committee on Language and Terminology of Tajikistan · Sadriddin Ayni",
+      "url": "https://kumitaizabon.tj/tg/print/152"
+    },
+    "scripts": {
+      "label": "Omniglot · Tajik alphabets",
+      "url": "https://www.omniglot.com/writing/tajik.htm"
+    },
+    "scriptsAyni": {
+      "label": "Rudaki Institute of Language and Literature · Ayni and the change of alphabet",
+      "url": "https://izar.tj/en/node/975"
+    },
+    "badakhshanWisdom": {
+      "label": "University of Central Asia · Badakhshan Folk Wisdom (PDF, in Tajik)",
+      "url": "https://ucentralasia.org/media/qdwmxd3s/badakhshan-folk-wisdom-book-taj.pdf"
+    },
+    "friendProverb": {
+      "label": "Ovozi Tojik newspaper · On choosing friends",
+      "url": "https://ovozitojik.uz/news/15385"
+    },
+    "donish": {
+      "label": "Moʿin Persian Dictionary · dānish",
+      "url": "https://vajehyab.com/moein/%D8%AF%D8%A7%D9%86%D8%B4"
+    },
+    "nay": {
+      "label": "Moʿin Persian Dictionary · nay",
+      "url": "https://vajehyab.com/moein/%D9%86%DB%8C"
+    },
+    "qofila": {
+      "label": "Moʿin Persian Dictionary · qāfila",
+      "url": "https://vajehyab.com/moein/%D9%82%D8%A7%D9%81%D9%84%D9%87"
+    }
+  },
+  "records": [
+    {
+      "id": "rudaki",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "rudaki",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "saadi",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "saadi",
+        "saadiLibrary",
+        "saadiWorks"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "ferdowsi",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "fitzwilliam",
+        "agaKhan"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "khayyam",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "khayyam"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "nosir-khusrav",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "nosir",
+        "nosirPortrait"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "rumi",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "rumi",
+        "rumiLife"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "hafez",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "hafez",
+        "hafezTajik"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "kamol",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "kamol",
+        "kamolLife"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "jomi",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "jomi",
+        "baharestan"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "ayni",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "ayni"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "muliyan-poem",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "muliyan",
+        "muliyanTajik",
+        "rudaki"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "bani-adam",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "bani",
+        "baniTajik",
+        "saadi"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "knowledge-couplet",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "shahnamaOpening"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "caravan-of-life",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "khayyamPoem",
+        "khayyam"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "tree-of-knowledge",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "nosirPoem"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "reed-song",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "masnaviOpening",
+        "rumi"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "shirazi-turk",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "hafezPoem"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "by-my-eyes",
+      "kind": "poems",
+      "rights": "public-domain-original",
+      "refs": [
+        "kamolPoem"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptUse": {
+        "en": "CC BY 4.0 project reading translation where rights subsist",
+        "tg": "Tajik Cyrillic rendering of the classical text",
+        "fa": "classical public-domain text",
+        "ru": "CC BY 4.0 project reading translation where rights subsist"
+      }
+    },
+    {
+      "id": "out-of-sight",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "proverbs"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "four-eyes",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "proverbs"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "one-hand",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "badakhshanWisdom"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "drop-by-drop",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "badakhshanWisdom"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "effort-and-blessing",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "badakhshanWisdom"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "friend-in-need",
+      "kind": "proverbs",
+      "rights": "traditional-short-expression",
+      "refs": [
+        "friendProverb"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [
+        "tg"
+      ],
+      "excerptUse": {
+        "tg": "attested traditional wording"
+      }
+    },
+    {
+      "id": "samanids",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "samanids",
+        "bukhara",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "bukhara",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "bukhara",
+        "rudaki",
+        "bukharaUnesco"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "tajik-scripts",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "scripts",
+        "scriptsAyni"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-buy",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-juy",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-yor",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-yod",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "muliyan",
+        "reading"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-gawhar",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "bani",
+        "gawhar"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-donish",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "donish",
+        "shahnamaOpening"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-nay",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "nay",
+        "masnaviOpening"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "word-qofila",
+      "kind": "glossary",
+      "rights": "new-editorial",
+      "refs": [
+        "qofila",
+        "khayyamPoem"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "rudaki-edition",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "rudaki",
+        "nafisiCatalog"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "golestan",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "saadi",
+        "saadiLibrary",
+        "bani"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "shahnama",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "agaKhan",
+        "classical",
+        "shahnamaLibrary",
+        "shahnamaSmithsonian"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "masnavi",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "rumi",
+        "rumiLife",
+        "masnaviOpening"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "safarnama",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "nosir",
+        "nosirPortrait"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "baharestan",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "baharestanLesson",
+        "baharestan"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "yoddoshtho",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "ayni"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    }
+  ],
+  "excluded": [
+    "Private app database and assets",
+    "Modern translations and annotations",
+    "Book full texts",
+    "Textbook scans",
+    "Portraits, covers and audio from the private app"
+  ]
+}

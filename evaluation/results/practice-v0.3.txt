@@ -1,0 +1,10 @@
+The four practice files dev-v0.3-*.jsonl together · 644 questions
+Title match                  success  38.2 found  23.5 abstain C  96.6 D  52.8 precision  90.4 balanced  53.3
+   A 51/291  B1 8/38  B2 4/31  B3 3/22  B4 22/29  C 123/133  D 29/56  E 6/44   |  en 63/178  fa 63/139  ru 56/138  tg 64/189
+BM25                         success  50.3 found  41.9 abstain C  83.2 D  50.9 precision  87.4 balanced  57.6
+   A 151/291  B1 13/38  B2 1/31  B3 9/22  B4 13/29  C 107/133  D 30/56  E 0/44   |  en 87/178  fa 72/139  ru 79/138  tg 86/189
+Character trigrams           success  57.8 found  60.6 abstain C  65.5 D  15.1 precision  84.6 balanced  55.3
+   A 205/291  B1 27/38  B2 9/31  B3 12/22  B4 19/29  C 89/133  D 11/56  E 0/44   |  en 97/178  fa 84/139  ru 79/138  tg 112/189
+Zarbulmasal Open v0.3        success  94.7 found  98.3 abstain C  99.2 D 100.0 precision  95.4 balanced  98.9
+   A 260/291  B1 38/38  B2 31/31  B3 22/22  B4 29/29  C 131/133  D 56/56  E 43/44   |  en 161/178  fa 138/139  ru 130/138  tg 181/189
+citations { returned: 636, valid: 636 } language { right: 634, n: 644 } {"bm25":{"threshold":5.5,"top":1},"trigrams":{"threshold":0.08,"top":1}}

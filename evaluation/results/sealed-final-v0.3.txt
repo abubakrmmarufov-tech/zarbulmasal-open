@@ -1,0 +1,32 @@
+data/sealed-v0.3-final.jsonl · 140 questions · sha256 511147b83b66
+Title match                  success  35.0 found  17.7 abstain C 100.0 D  37.5 precision 100.0 balanced  45.2
+   A 4/36  B1 1/10  B2 2/8  B3 1/4  B4 3/6  C 24/24  D 6/16  E 3/16  F 5/20   |  en 12/30  fa 15/37  ru 10/30  tg 12/43
+BM25                         success  47.1 found  41.7 abstain C  79.2 D  43.8 precision  81.4 balanced  50.4
+   A 26/36  B1 5/10  B2 1/8  B3 1/4  B4 2/6  C 19/24  D 7/16  E 0/16  F 5/20   |  en 16/30  fa 16/37  ru 17/30  tg 17/43
+Character trigrams           success  47.1 found  51.0 abstain C  66.7 D   6.3 precision  86.4 balanced  44.8
+   A 31/36  B1 9/10  B2 2/8  B3 0/4  B4 2/6  C 16/24  D 1/16  E 0/16  F 5/20   |  en 13/30  fa 17/37  ru 16/30  tg 20/43
+Zarbulmasal Open v0.3        success  84.3 found  79.2 abstain C 100.0 D  93.8 precision  95.1 balanced  88.4
+   A 27/36  B1 10/10  B2 7/8  B3 3/4  B4 5/6  C 24/24  D 15/16  E 12/16  F 15/20   |  en 23/30  fa 32/37  ru 25/30  tg 38/43
+citations { returned: 124, valid: 124 } language { right: 137, n: 140 } {"bm25":{"threshold":5.5,"top":1},"trigrams":{"threshold":0.08,"top":1}}
+  ✗ V003 A en «My cousin in Tehran can't read the poems I send her from Dushanbe, even though we understand each other on the phone. Why?» need [tajik-scripts] got [] wrong []
+  ✗ V005 A en «Is a nay a plant or a musical instrument?» need [word-nay] got [reed-song] wrong []
+  ✗ V007 A en «how many times did Nasir Khusraw go to Mecca» need [safarnama] got [nosir-khusrav] wrong []
+  ✗ V008 A en «Which dynasty supported the first poets who wrote in New Persian?» need [samanids] got [] wrong []
+  ✗ V009 A en «What do people mean when they answer "ba chashm" to a request?» need [by-my-eyes] got [] wrong []
+  ✗ V011 A tg «Мехоҳам ба фарзандам фаҳмонам, ки аз пули майда ҳам сармояи калон ҷамъ мешавад. Кадом мақол мувофиқ аст?» need [drop-by-drop] got [] wrong []
+  ✗ V012 A tg ««Чу узве ба дард оварад рӯзгор» — аввали ин шеър чӣ буд?» need [bani-adam] got [] wrong []
+  ✗ V033 A ru «Ищу стихи, где поэт за одну родинку отдаёт два города.» need [shirazi-turk] got [] wrong []
+  ✗ V036 A ru «Какую книгу Джами взял за образец для «Бахаристана»?» need [baharestan] got [] wrong []
+  ✗ V053 B2 tg «tarsonchak chor chashm dorad, in chi mano dorad» need [four-eyes] got [shirazi-turk,four-eyes,word-yod,word-gawhar,word-donish,shahnama] wrong [shirazi-turk,word-yod,word-gawhar,word-donish,shahnama]
+  ✗ V057 B3 fa «مولوي كجا بدنيا آمد» need [rumi] got [] wrong []
+  ✗ V062 B4 tg ««اگر آن ترک شیرازی»-ро кадом шоир гуфтааст?» need [hafez] got [shirazi-turk] wrong []
+  ✗ V104 D ru «Кто разработал латинский алфавит для таджикского языка?» need [] got [tajik-scripts] wrong [tajik-scripts]
+  ✗ V105 E en «Compare what Ferdowsi and Nasir Khusraw say about knowledge» need [knowledge-couplet,tree-of-knowledge] got [nosir-khusrav,ferdowsi] wrong []
+  ✗ V107 E en «Which of the classical poets were born in what is now Tajikistan?» need [kamol,nosir-khusrav,rumi] got [kamol] wrong []
+  ✗ V116 E fa «کدام شاعران اهل شیراز بودند؟» need [saadi,hafez] got [] wrong []
+  ✗ V119 E ru ««Воспоминания» Айни печатали уже кириллицей или ещё латиницей?» need [yoddoshtho,tajik-scripts] got [word-yod] wrong [word-yod]
+  ✗ V129 F tg «Калимаи «най» чӣ маъно дорад? » Он дар кадом шеър омадааст?» need [reed-song] got [word-nay] wrong []
+  ✗ V132 F fa «فردوسی که بود؟ » کتابش چند بیت دارد؟» need [shahnama] got [] wrong []
+  ✗ V133 F fa «سامانیان چه خدمتی به ادبیات فارسی کردند؟ » پایتخت‌شان کجا بود؟» need [bukhara] got [] wrong []
+  ✗ V134 F fa ««قطره قطره دریا گردد» یعنی چه؟ » به روسی چه می‌گویند؟» need [drop-by-drop] got [] wrong []
+  ✗ V136 F ru «Расскажите о Руми. » А сколько бейтов в его главной поэме?» need [masnavi] got [] wrong []

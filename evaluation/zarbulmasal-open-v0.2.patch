@@ -1,0 +1,304 @@
+diff --git a/src/catalog.mjs b/src/catalog.mjs
+index d774a83..a56e2c9 100644
+--- a/src/catalog.mjs
++++ b/src/catalog.mjs
+@@ -1,4 +1,5 @@
+ import { kinds, languages, records, sources } from "../data/corpus.mjs"
++import { restoreTajik } from "./tajik-input.mjs"
+ 
+ export const networkName = "zarbulmasal"
+ export const defaultModel = "zarbul-catalog-v1"
+@@ -55,7 +56,12 @@ const aliases = {
+ const stopWords = new Set(("a an and about are as at be behind by can could did die do does for find from give had has have he her him his how i in is it its me more of on or please read relate related say she show someone tell than that the their them then there they this to us want was we were what when where which who will with word words would you your meaning mean means explain wrote authored composed poem poems poetry poet poets proverb proverbs history glossary books book bibliography story title english persian farsi tajik russian capital s work works known know written " +
+   "чӣ ки дар аз ба ва ин он як аст буд кист чиро бораи калима китоб шеър тоҷикӣ фаҳмонед " +
+   "چه چی چیست کیست در و از به که است این آن یک را برای درباره معنی یعنی کنید بگو شعر کتاب " +
+-  "что кто какой про это в на кто такой такая где по о об и за из как книга стих стихотворение слово"
++  "что кто какой про это в на кто такой такая где по о об и за из как книга стих стихотворение слово " +
++  // The same “tell me”, “explain” and “show me” requests that English already ignores.
++  "маъно маънои маънояш яъне кай навишта шудааст маълумот маълумоте деҳ диҳед деҳед гӯй гӯед бигӯ бигӯед нақл кун кунед шарҳ нишон хонед робита доранд лутфан ман маро мо ба бо " +
++  "رابطه ارتباط دارند توضیح بده بدهید دهید شرح معرفی بگویید نشان لطفا لطفاً من مرا می خواهم بدانم با ی ای درباره " +
++  "расскажи расскажите объясни объясните покажи покажите рассказывает рассказывается чём чем мне пожалуйста хочу узнать его её их связь связаны " +
++  "relation relationship connection connected"
+ ).split(/\s+/u))
+ 
+ const normalize = value => value.toLowerCase().normalize("NFKC")
+@@ -86,6 +92,7 @@ export function chooseLanguage(query, requested) {
+   const normalized = normalize(query)
+   const explicit = Object.entries(languageRequests).find(([, pattern]) => pattern.test(normalized))
+   if (explicit) return explicit[0]
++  if (restoreTajik(query)?.isTajik) return "tg"
+   if ((normalized.match(/[a-z]/g) || []).length > (normalized.match(/[^\p{Script=Latin}\P{L}]/gu) || []).length) return "en"
+   if (/\p{Script=Arabic}/u.test(normalized)) return "fa"
+   if (/[ҷҳғӯқӣ]|\bтоҷик/u.test(normalized)) return "tg"
+@@ -93,12 +100,26 @@ export function chooseLanguage(query, requested) {
+   return "en"
+ }
+ 
++// Persian titles are often typed as two words (شاه نامه for شاهنامه).
++function splitTitle(name, words) {
++  const title = name.trim()
++  if (title.length < 6 || !/^\p{Script=Arabic}+$/u.test(title)) return undefined
++  const at = words.findIndex((word, i) => word + words[i + 1] === title)
++  return at < 0 ? undefined : ` ${words[at]} ${words[at + 1]} `
++}
++
+ function namedRecords(query) {
+   const searched = phrase(query)
+-  return index.flatMap(({record, names}) => {
+-    const matched = names.filter(name => searched.includes(name)).sort((a, b) => b.length - a.length)[0]
++  const words = tokens(query)
++  const found = index.flatMap(({record, names}) => {
++    const matched = names.filter(name => searched.includes(name)).sort((a, b) => b.length - a.length)[0] ||
++      names.map(name => splitTitle(name, words)).find(Boolean)
+     return matched ? [{record, matched}] : []
+   }).sort((a, b) => b.matched.length - a.matched.length)
++  // “ҷӯи” inside the title “Бӯи ҷӯи Мӯлиён” is part of the title, so it does not name the glossary word.
++  return found.filter(({matched}, i) => found.slice(0, i).reduce((text, longer) =>
++    longer.matched.length > matched.length && longer.matched.includes(matched) ? text.replaceAll(longer.matched, "  ") : text,
++  searched).includes(matched))
+ }
+ 
+ function searchKind(kind, words) {
+@@ -124,7 +145,7 @@ function domainMatches(kind, subject, named, words, browse) {
+   return browse ? records.filter(record => record.kind === kind) : searchKind(kind, words)
+ }
+ 
+-export function plan(query, { previous, only } = {}) {
++function planSpelled(query, { previous, only } = {}) {
+   const normalized = normalize(query.trim())
+   const named = namedRecords(normalized)
+   const whoWrote = authorship.test(normalized)
+@@ -208,6 +229,47 @@ export function plan(query, { previous, only } = {}) {
+   }
+ }
+ 
++const conjunction = / (?:and|ва|و|и) /u
++
++// “Rudaki and Bukhara” names two records. The planner follows one subject, so the second
++// name is added when a conjunction stands between the two names.
++function coordinatedRecords(query) {
++  const text = phrase(normalize(query))
++  const placed = namedRecords(query).filter(({record}) => record.kind !== "glossary")
++    .map(({record, matched}) => ({ record, start: text.indexOf(matched), end: text.indexOf(matched) + matched.length }))
++    .sort((a, b) => a.start - b.start)
++  const joined = placed.flatMap((item, i) => {
++    const next = placed[i + 1]
++    return next && next.start >= item.end - 1 && conjunction.test(` ${text.slice(item.end - 1, next.start + 1)} `)
++      ? [item.record, next.record] : []
++  })
++  return [...new Set(joined)]
++}
++
++function planCoordinated(query, options) {
++  const base = planSpelled(query, options)
++  const normalized = normalize(query)
++  if (authorship.test(normalized) || biographicalPrecision.test(normalized) || translatorIdentity.test(normalized)) return base
++  const joined = coordinatedRecords(query).filter(record => !options?.only || record.kind === options.only)
++  // Words left over after the names and the request (“bitcoin”, “weather”) mean the question
++  // asks for something the names alone do not answer, so a refusal stands.
++  const rest = namedRecords(query).reduce((text, {matched}) => text.replaceAll(matched, "  "), phrase(normalized))
++  if (!joined.length || (!base.matches.length && significant(tokens(rest)).length)) return base
++  const matches = [...new Set([...base.matches, ...joined])]
++  return { ...base, matches, focus: base.focus || matches[0].id,
++    requested: kinds.filter(kind => base.requested.includes(kind) || joined.some(record => record.kind === kind)) }
++}
++
++// A question that finds nothing as typed is tried once more in standard Tajik spelling.
++export function plan(query, options) {
++  const typed = planCoordinated(query, options)
++  if (typed.matches.length) return typed
++  const restored = restoreTajik(query)
++  if (!restored) return typed
++  const result = planCoordinated(restored.text, options)
++  return result.matches.length ? result : typed
++}
++
+ // Specialist requests use the existing public query string. A selection is
+ // bounded to catalog IDs and the specialist can only return its own domain.
+ export function parseRequest(request) {
+diff --git a/src/tajik-input.mjs b/src/tajik-input.mjs
+new file mode 100644
+index 0000000..86c9cad
+--- /dev/null
++++ b/src/tajik-input.mjs
+@@ -0,0 +1,104 @@
++// Restores standard Tajik spelling in questions typed without a Tajik keyboard.
++// Two everyday habits are covered: Russian-keyboard Cyrillic (ҷӯй → чуй, Рӯдакӣ → Рудаки)
++// and Latin chat spelling (Rudaki ki bud?). Both are compared through one sound key.
++// The planner calls this only when the original question found nothing, so a question
++// that already works keeps its result.
++import { records } from "../data/corpus.mjs"
++
++// Words that show the question itself is Tajik or colloquial Persian, in standard spelling.
++const functionWords = ("кӣ кист чӣ чист буд аст ва аз дар бо ба бораи барои ин кадом кай куҷо чаро чанд дорад дошт " +
++  "маъно маънои маънояш яъне шеър шеъри шеърро байт байти мақол мақоли зарбулмасал зарбулмасали калима калимаи вожа вожаи луғат " +
++  "шоир шоири китоб китоби асар таърих таърихи дарбор дарбори пойтахт зиндагӣ зиндагии навиштааст навишта шудааст навишт суруд " +
++  "тарҷума тарҷумаи хон гӯй деҳ нишон фаҳмон маълумот нақл шарҳ").split(" ")
++const english = /\b(?:the|what|who|whose|which|where|when|why|how|is|are|was|were|do|does|did|of|in|on|about|tell|show|me|my|and|for|with|please|a|an)\b/iu
++
++const russian = /(?<!\p{L})(?:кто|что|чём|чем|как|какой|какая|какие|каким|где|когда|почему|это|для|про|из|на|о|об|и|в|с|она|его|её|или|мне|расскажи|объясни|покажи)(?!\p{L})/iu
++
++const latinDigraphs = [["shch", "š"], ["sh", "š"], ["ch", "č"], ["kh", "h"], ["gh", "g"], ["zh", "z"],
++  ["oo", "U"], ["ou", "U"], ["ee", "I"], ["aa", "A"], ["yo", "IA"], ["yu", "IU"], ["ya", "IA"]]
++const latin = { a: "A", e: "I", i: "I", u: "U", y: "I", j: "č", q: "k", x: "h", w: "v", c: "k" }
++const cyrillic = { а: "A", о: "A", у: "U", ӯ: "U", и: "I", ӣ: "I", й: "I", е: "I", э: "I", ы: "I", ё: "IA", я: "IA", ю: "IU",
++  ҷ: "č", ч: "č", ш: "š", щ: "š", х: "h", ҳ: "h", ғ: "g", г: "g", қ: "k", к: "k", ж: "z", з: "z", ц: "s", ъ: "", ь: "",
++  б: "b", п: "p", т: "t", д: "d", р: "r", с: "s", ф: "f", л: "l", м: "m", н: "n", в: "v" }
++
++const collapse = key => key.replace(/([AIU])\1+/gu, "$1")
++const cyrillicKey = word => collapse([...word.replaceAll("дж", "ч")].map(letter => cyrillic[letter] ?? letter).join(""))
++// A plain Cyrillic key keeps every vowel distinct, so short words such as ҷӯй are only
++// matched by their exact keyboard substitution (чуй) and never by a similar sound (чой).
++const keyboardKey = word => [...word.replaceAll("дж", "ч")].map(letter =>
++  ({ ӯ: "у", ӣ: "и", й: "и", ҷ: "ч", ҳ: "х", ғ: "г", қ: "к", ё: "е", э: "е", ъ: "", ь: "" })[letter] ?? letter).join("")
++
++// Latin “o” stands for Tajik о or ӯ/у, so a word with it has several possible keys.
++function latinKeys(word) {
++  let text = word
++  for (const [from, to] of latinDigraphs) text = text.replaceAll(from, to)
++  let keys = [""]
++  for (const letter of text) {
++    const options = letter === "o" ? ["A", "U"] : [latin[letter] ?? letter]
++    keys = keys.flatMap(key => options.map(option => key + option)).slice(0, 32)
++  }
++  return [...new Set(keys.map(collapse))]
++}
++
++const normalize = text => text.toLowerCase().normalize("NFKC")
++const isLatin = word => /^[a-zāīūēōšžčğ]+$/u.test(word)
++const plainLatin = text => text.normalize("NFD").replace(/(\p{Script=Latin})\p{M}+/gu, "$1").normalize("NFC")
++const split = text => plainLatin(normalize(text)).replace(/(\p{L})['’ʿʾ`](?=\p{L})/gu, "$1").match(/[\p{L}\p{M}\p{N}]+/gu) || []
++
++const minimumSoundKey = 5
++const titleWords = records.flatMap(record => split(`${record.title.tg} ${record.excerpt?.tg || ""}`))
++const vocabulary = [...functionWords.map(word => ({ word, isFunction: true })), ...titleWords.map(word => ({ word }))]
++  .map(item => ({ ...item, sound: cyrillicKey(item.word), keyboard: keyboardKey(item.word) }))
++// A quoted line stands for its title. A name is replaced only by its own standard spelling,
++// because the longer title could add words such as “пойтахт” that were never asked about.
++const quotedLines = records.flatMap(record => (record.excerpt?.tg?.split("\n") || [])
++  .map(line => ({ text: record.title.tg, words: split(line) })))
++const spelledNames = [...records.map(record => record.title.tg), "Рӯдакӣ", "Саъдӣ", "Саъдӣ Шерозӣ", "Мӯлиён", "Бухоро", "Сомониён"]
++  .map(name => ({ text: name, words: split(name) }))
++const names = [...quotedLines, ...spelledNames]
++  .map(name => ({ ...name, sound: name.words.map(cyrillicKey), keyboard: name.words.map(keyboardKey) }))
++  .sort((a, b) => b.words.length - a.words.length || b.sound.join("").length - a.sound.join("").length)
++
++const withoutSuffix = (key, target) => key === target || key === target + "I" || key === target + "и" ||
++  key === target + "rA" || key === target + "ро"
++
++function matchesName(name, tokens, start) {
++  if (start + name.words.length > tokens.length) return false
++  const last = name.words.length - 1
++  const latinName = tokens.slice(start, start + name.words.length).some(token => isLatin(token.word))
++  if (latinName && name.sound.join("").length < minimumSoundKey) return false
++  return name.words.every((_, offset) => {
++    const token = tokens[start + offset]
++    const equal = offset === last ? withoutSuffix : (key, target) => key === target
++    return isLatin(token.word) ? token.keys.some(key => equal(key, name.sound[offset]))
++      : equal(keyboardKey(token.word), name.keyboard[offset])
++  })
++}
++
++// Returns the question in standard Tajik spelling, or null when the text gives no sign
++// of being Tajik typed on another keyboard.
++export function restoreTajik(query) {
++  const words = split(query)
++  if (!words.length || words.some(word => /\p{Script=Arabic}/u.test(word))) return null
++  if (russian.test(query) || (words.some(isLatin) && english.test(query))) return null
++  const tokens = words.map(word => ({ word, keys: isLatin(word) ? latinKeys(word) : [] }))
++  const result = []
++  let functionHits = 0
++  let nameHits = 0
++  for (let i = 0; i < tokens.length;) {
++    const name = names.find(candidate => matchesName(candidate, tokens, i))
++    if (name) {
++      result.push(name.text)
++      nameHits += name.words.length
++      i += name.words.length
++      continue
++    }
++    const { word, keys } = tokens[i]
++    const known = vocabulary.find(item => isLatin(word) ? keys.includes(item.sound) : keyboardKey(word) === item.keyboard)
++    if (known?.isFunction) functionHits++
++    result.push(known?.word || word)
++    i++
++  }
++  const isTajik = functionHits > 1 || (functionHits === 1 && nameHits > 0)
++  return isTajik || nameHits > 1 ? { text: result.join(" "), isTajik } : null
++}
+diff --git a/test/tajik-input.test.mjs b/test/tajik-input.test.mjs
+new file mode 100644
+index 0000000..ff805fe
+--- /dev/null
++++ b/test/tajik-input.test.mjs
+@@ -0,0 +1,70 @@
++import assert from "node:assert/strict"
++import { test } from "node:test"
++import { chooseLanguage, plan } from "../src/catalog.mjs"
++import { restoreTajik } from "../src/tajik-input.mjs"
++
++const ids = query => [...new Set(plan(query).matches.map(record => record.id))]
++
++test("Tajik typed on a Russian keyboard reaches the same records as standard spelling", () => {
++  assert.deepEqual(ids("Рудаки ки буд?"), ids("Рӯдакӣ кӣ буд?"))
++  assert.deepEqual(ids("Буи чуи Мулиён ояд хаме"), ["muliyan-poem"])
++  assert.deepEqual(ids("калимаи гавхар чи маъно дорад?"), ["word-gawhar"])
++  assert.deepEqual(ids("китоби Шохнома дар бораи чист?"), ["shahnama"])
++  assert.deepEqual(ids("маънои калимаи чуй дар шеъри Мулиён"), ids("маънои калимаи ҷӯй дар шеъри Мӯлиён"))
++  assert.ok(ids("маънои калимаи чуй дар шеъри Мулиён").includes("word-juy"))
++})
++test("Tajik and Persian typed in Latin letters reach catalog records", () => {
++  assert.deepEqual(ids("Rudaki ki bud?"), ["rudaki"])
++  assert.deepEqual(ids("Bui jui Muliyon oyad hame"), ["muliyan-poem"])
++  assert.deepEqual(ids("Az chashm dur, az dil dur ya'ne chi?"), ["out-of-sight"])
++  assert.deepEqual(ids("Shohnoma kitobi kist?"), ["shahnama"])
++  assert.deepEqual(ids("Saadi Shirazi ki bood?"), ["saadi"])
++})
++test("a restored question is answered in Tajik", () => {
++  assert.equal(chooseLanguage("Рудаки ки буд?"), "tg")
++  assert.equal(chooseLanguage("Rudaki ki bud?"), "tg")
++  assert.equal(chooseLanguage("Кто такой Рудаки?"), "ru")
++  assert.equal(chooseLanguage("Who was Rudaki?"), "en")
++})
++test("ordinary English and Russian words are not turned into Tajik glossary words", () => {
++  for (const query of ["Tell me about joy", "The boy next door", "Who was Hafez of Shiraz?", "a bud in my yard"]) {
++    assert.equal(restoreTajik(query), null, query)
++    assert.deepEqual(ids(query), [], query)
++  }
++  for (const query of ["Кто такой Омар Хайям?", "Какая погода в Душанбе?", "Хофиз ки буд?", "Hofizi Sherozi ki bud?", "Омар Хайём ки буд?", "Баҳор кай меояд?"]) {
++    assert.deepEqual(ids(query), [], query)
++  }
++})
++test("requests to explain or tell work in each reading language", () => {
++  assert.deepEqual(ids("О чём рассказывает «Гулистан»?"), ["golestan"])
++  assert.deepEqual(ids("درباره ی گلستان سعدی توضیح بده"), ["golestan"])
++  assert.deepEqual(ids("Расскажи о Саади"), ["saadi"])
++  assert.deepEqual(ids("Дар бораи «Гулистон» нақл кунед"), ["golestan"])
++})
++test("two catalog names joined by a conjunction return both records", () => {
++  assert.deepEqual(ids("Рӯдакӣ ва Бухоро чӣ робита доранд?").sort(), ["bukhara", "rudaki"])
++  assert.deepEqual(ids("Tell me about Rudaki and read me his Muliyan poem.").sort(), ["muliyan-poem", "rudaki"])
++  assert.deepEqual(ids("Расскажи о Саади и его книге «Гулистан».").sort(), ["golestan", "saadi"])
++})
++test("a word inside a title does not replace the titled poem", () => {
++  assert.deepEqual(ids("Бӯи ҷӯи Мӯлиён"), ["muliyan-poem"])
++  assert.deepEqual(ids("What does ҷӯй mean in Бӯи ҷӯи Мӯлиён?"), ["word-juy"])
++})
++test("a Persian title typed as two words still names the book", () => {
++  assert.deepEqual(ids("شاه نامه را چه کسی سروده است؟"), ["shahnama"])
++})
++test("restoration never changes a question that already found records", () => {
++  const typed = "Шеъри Рӯдакиро фаҳмонед"
++  assert.deepEqual(ids(typed), ["muliyan-poem"])
++})
++test("neither restoration nor a conjunction weakens a refusal", () => {
++  for (const query of ["Бухоро обу ҳаво чӣ гуна аст", "Нархи нон дар Бухоро чанд аст", "What did Rudaki and Saadi say about bitcoin",
++    "Are Rudaki and Saadi buried in London", "Rudaki and Bukhara weather"]) assert.deepEqual(ids(query), [], query)
++})
++test("Latin “dar borai” reads as “дар бораи” and “он” may open a Tajik question", () => {
++  assert.deepEqual(ids("Maqol dar borai chashm"), ids("Мақол дар бораи чашм"))
++  assert.deepEqual(ids("Он калимаи гавхар чи маъно дорад"), ["word-gawhar"])
++})
++test("one accidental Tajik-looking word does not switch an English answer to Tajik", () => {
++  for (const query of ["Tai chi classes", "Bud Light price", "Dar es Salaam hotels", "Az Alkmaar score"]) assert.equal(chooseLanguage(query), "en", query)
++})

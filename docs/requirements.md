@@ -1,5 +1,7 @@
 # Open Agentic Web Challenge requirements
 
+> Version 0.3 note, December 23, 2026: on the site itself the guide, the specialists and the tools now run inside the page, so a visitor's question is not sent to the server. For an agent on another website nothing changed: discovery, the portable network, consent and the MCP endpoints work as described below. Run `npm run test:peer` for the partner checks and `npm run test:browser` for the site.
+
 Verified December 6, 2026, China time. The formal rules select the specification at the submission opening. The final upstream commit before the November 11, 2026, 8:00 p.m. Pacific cutoff was `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` at 7:57:53 p.m. It carries MVP Profile 0.2. The current revision checked, `973af218c654c3da30b013b7361a5f002bad2f94`, carries Profile 0.3. The two specification files have the same §6 checks. The starter README’s description of visitor keys is narrower than the specification. Both profiles allow an optional BYOK path. [Rules](https://cognizant-agenticweb.devpost.com/rules) · [Profile 0.2](https://github.com/cognizant-ai-labs/agentic-web/blob/e4a8727d5c6807233b8976f28494bbdac7bc1c6e/docs/worldwide_agentic_web_mvp_spec.md) · [Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/973af218c654c3da30b013b7361a5f002bad2f94/docs/worldwide_agentic_web_mvp_spec.md)
 
 | Check | Implementation and reproduction |

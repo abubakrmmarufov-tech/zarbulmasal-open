@@ -1,5 +1,18 @@
 # Corpus release review
 
+## Version 0.3: 26 more records
+
+Completed December 23, 2026, China time. Version 0.3 adds eight poets, six poems, four proverbs, one history record, three words and four books. Together with the first 16 records there are 42, linked to 46 sources.
+
+- Each new record names the sources for its facts. The verses follow the linked editions. The Tajik Cyrillic texts are renderings of the same lines.
+- Where sources disagree, the record says so. Nosir Khusrav's death is given as a range, 1072–1088, and Hafez's birth as around 1320.
+- The Golestan record was rewritten in all four languages to state its form, its date and the place of the couplet “The children of Adam”.
+- Titles, summaries, translations and the word-by-word meanings of the eight couplets were written with AI assistance and checked against the sources by the same tools. **No native-speaking specialist has reviewed them yet.**
+
+`npm run audit:corpus` checks every record for sources, rights, four languages and Unicode form. The [manifest](../data/release-manifest.json) lists all records.
+
+## Versions 0.1 and 0.2: the first 16 records
+
 Source and language pass completed December 6, 2026, China time. The release candidate contains 16 records in four reading languages. Every record was checked against the sources listed below. The textual review checked that the language versions agree on the underlying claim or sense. The translations and commentary are AI-assisted editorial readings with source checks. Independent human literary and language sign-off remains open.
 
 | Record | What may be published | Review result |

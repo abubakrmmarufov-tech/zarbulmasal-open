@@ -1,0 +1,28 @@
+v0.3 against each other system, 140 questions, whole-question success
+  vs Zarbulmasal Open v0.2-rules gained 52  lost 2  p = 0.0000
+     gained: V002 A en, V006 A en, V010 A tg, V015 A tg, V016 A tg, V017 A tg, V018 A tg, V020 A fa, V021 A fa, V022 A fa, V023 A fa, V026 A fa, V027 A fa, V028 A ru, V029 A ru, V030 A ru, V031 A ru, V032 A ru, V037 B1 tg, V038 B1 tg, V039 B1 tg, V040 B1 tg, V043 B1 tg, V044 B1 tg, V045 B1 tg, V047 B2 tg, V048 B2 fa, V049 B2 tg, V050 B2 fa, V052 B2 fa, V054 B2 fa, V055 B3 fa, V058 B3 fa, V059 B4 en, V092 D en, V101 D ru, V102 D ru, V103 D ru, V108 E en, V109 E tg, V111 E tg, V112 E tg, V115 E fa, V118 E ru, V120 E ru, V125 F en, V126 F tg, V127 F tg, V128 F tg, V131 F fa, V137 F ru, V139 F ru
+     lost: V062, V104
+  vs Title match                gained 71  lost 2  p = 0.0000
+  vs BM25                       gained 60  lost 8  p = 0.0000
+  vs Character trigrams         gained 61  lost 9  p = 0.0000
+
+Without the labels their author marked as uncertain
+  Zarbulmasal Open v0.3          103/121 = 85.1% [77.7, 90.4]
+  Zarbulmasal Open v0.2-rules    56/121 = 46.3% [37.6, 55.1]
+  Title match                    46/121 = 38.0% [29.9, 46.9]
+  BM25                           63/121 = 52.1% [43.2, 60.8]
+  Character trigrams             63/121 = 52.1% [43.2, 60.8]
+
+Tajik questions only, and spelling groups B1+B2 (Tajik and Persian typed without the right keyboard)
+  Zarbulmasal Open v0.3          tg 38/43 = 88.4% [75.5, 94.9]   B1+B2 17/18 = 94.4% [74.2, 99.0]
+  Zarbulmasal Open v0.2-rules    tg 19/43 = 44.2% [30.4, 58.9]   B1+B2 4/18 = 22.2% [9.0, 45.2]
+  Title match                    tg 12/43 = 27.9% [16.7, 42.7]   B1+B2 3/18 = 16.7% [5.8, 39.2]
+  BM25                           tg 17/43 = 39.5% [26.4, 54.4]   B1+B2 6/18 = 33.3% [16.3, 56.3]
+  Character trigrams             tg 20/43 = 46.5% [32.5, 61.1]   B1+B2 11/18 = 61.1% [38.6, 79.7]
+
+How failures split, per system: answerable with nothing returned / wrong or partial record / unanswerable but answered
+  Zarbulmasal Open v0.3          13 / 8 / 1
+  Zarbulmasal Open v0.2-rules    56 / 11 / 5
+  Title match                    56 / 23 / 12
+  BM25                           26 / 30 / 18
+  Character trigrams             8 / 39 / 27

@@ -1,0 +1,50 @@
+// Other ways people write the names in the collection, by language. The titles themselves are added automatically.
+// The Tajik column holds standard spelling only: src/tajik-input.mjs restores keyboard and chat spellings to it.
+const names = (en, tg, fa, ru) => ({ en: split(en), tg: split(tg), fa: split(fa), ru: split(ru) })
+const split = text => text.split(";").map(item => item.trim()).filter(Boolean)
+
+export const otherNames = {
+  rudaki: names("rudaki; rudaky; rudagi", "рӯдакӣ", "رودکی", "рудаки"),
+  saadi: names("saadi; sa'di; sadi; saʿdi", "саъдӣ; саъдии шерозӣ", "سعدی", "саади"),
+  ferdowsi: names("ferdowsi; firdausi; firdawsi; firdavsi; ferdosi; firdousi", "фирдавсӣ", "فردوسی", "фирдоуси; фирдавси"),
+  khayyam: names("khayyam; khayam; hayyam", "хайём; умари хайём", "خیام", "хайям"),
+  "nosir-khusrav": names("nasir khusraw; nasir khusrau; naser khosrow; nosir khusrav; nosiri khusrav; naser khosro; nasir khosro", "носири хусрав; носир хусрав", "ناصرخسرو; ناصر خسرو", "насир хосров; насир-и хосров; насир хисроу; носир хусрав"),
+  rumi: names("rumi; jalal al-din rumi; jalaluddin rumi; mawlana; mevlana; molana", "румӣ; мавлоно; мавлавӣ; ҷалолиддини румӣ; ҷалолиддини балхӣ", "مولوی; مولانا; جلال الدین بلخی; رومی; جلال الدین محمد بلخی", "руми; джалаладдин руми; джалалиддин руми; мевляна"),
+  hafez: names("hafez; hafiz", "ҳофиз; ҳофизи шерозӣ", "حافظ", "хафиз; хафез"),
+  kamol: names("kamol khujandi; kamal khujandi; kamal khojandi; kamol", "камоли хуҷандӣ; камол", "کمال خجندی", "камол худжанди; камал худжанди; камоли худжанди; камол ходженди; кемаль худжанди; кемале худжанди; кемаля худжанди; камоле худжанди; камале худжанди"),
+  jomi: names("jami; jomi; haft awrang; abdurahman jami", "ҷомӣ; абдураҳмони ҷомӣ; ҳафт авранг", "جامی; هفت اورنگ", "джами; хафт авранг"),
+  ayni: names("ayni; aini; ainy", "айнӣ", "عینی", "айни"),
+  "muliyan-poem": names("muliyan; mulian; mooliyan; muliyon", "мӯлиён", "مولیان", "мулиян; мулиан"),
+  "bani-adam": names("sons of adam; bani adam; beni adam; human beings are members of one another", "банӣ одам", "بنی آدم", "бани адам"),
+  "knowledge-couplet": names("whoever has knowledge has power; whoever is wise is powerful", "тавоно бувад; тавоно буд ҳар ки доно буд", "توانا بود", ""),
+  "caravan-of-life": names("caravan of life", "қофилаи умр", "قافله عمر", "караван жизни"),
+  "tree-of-knowledge": names("tree of knowledge", "дарахти ту гар; бори дониш бигирад", "درخت تو گر", "дерево знания"),
+  "reed-song": names("song of the reed; listen to the reed; reed's song; beshno in ney; beshno az ney; bishnav in nay; bishnav az nay", "бишнав аз най; бишнав ин най; суруди най; найнома", "بشنو از نی; بشنو این نی; نی نامه", "песнь тростника; песня тростника"),
+  "shirazi-turk": names("shirazi turk; turk of shiraz; samarkand and bukhara", "турки шерозӣ; самарқанду бухороро; холи ҳиндуяш", "ترک شیرازی; سمرقند و بخارا را; خال هندویش", "самарканд и бухару"),
+  "by-my-eyes": names("by my eyes; on my eyes; ba chashm", "гуфтам ба чашм; ба чашм", "گفتم به چشم; به چشم", "ба чашм"),
+  golestan: names("golestan; gulistan; gulestan; golestān; rose garden", "гулистон", "گلستان", "гулистан"),
+  shahnama: names("shahnama; shahnameh; shahname; book of kings", "шоҳнома", "شاهنامه", "шахнаме; шах-наме; книга царей"),
+  masnavi: names("masnavi; mathnawi; mathnavi", "маснавӣ; маснавии маънавӣ", "مثنوی", "маснави; месневи; маснави-йи манави"),
+  safarnama: names("safarnama; safarnameh; book of travels", "сафарнома", "سفرنامه", "сафарнаме; сафар-наме"),
+  baharestan: names("baharestan; baharistan; bahoriston", "баҳористон", "بهارستان", "бахаристан"),
+  yoddoshtho: names("yoddoshtho; yoddosht; yaddashtha", "ёддоштҳо", "یادداشتها; یادداشت های عینی", "ёддоштхо"),
+  samanids: names("samanid; samanids; samanid court", "сомониён; сомонӣ", "سامانیان; سامانی", "саманиды; саманидов; саманидах; саманидами; саманидам; саманидская династия; саманидской династии; саманидскую династию"),
+  bukhara: names("bukhara; bukhoro; bokhara", "бухоро", "بخارا", "бухара"),
+  "tajik-scripts": names("tajik alphabet; tajik alphabets; tajik script; tajik scripts", "алифбои тоҷикӣ; хати тоҷикӣ; алифбои форсӣ", "خط تاجیکی; الفبای تاجیکی", "таджикский алфавит; таджикская письменность; таджикской письменности; таджикского алфавита; таджикскую письменность"),
+  "rudaki-edition": names("said nafisi; sa'id nafisi; saʿid nafisi; saeed nafisi; nafisi", "саид нафисӣ; нафисӣ", "سعید نفیسی; نفیسی", "саида нафиси; саид нафиси; нафиси"),
+  "word-buy": names("būy; booy", "бӯй", "بو", "запах"),
+  "word-juy": names("juy; jūy; jooy", "ҷӯй; ҷӯи", "جوی", "ручей"),
+  "word-yod": names("yad; yod; yād", "ёд", "یاد", "память"),
+  "word-yor": names("yor; yār", "ёр", "یار", ""),
+  "word-gawhar": names("gawhar; gohar; gavhar; jewel", "гавҳар", "گوهر", ""),
+  "word-donish": names("donish; dānish; danesh", "дониш", "دانش", ""),
+  "word-nay": names("nay; ney", "най", "نی", ""),
+  "word-qofila": names("qofila; qafila; qāfila", "қофила", "قافله", ""),
+  "out-of-sight": names("out of sight; forget; forgetting; forgotten", "аз чашм дур", "دور از چشم; از دل برود هر آنکه از دیده برفت", "с глаз долой"),
+  "four-eyes": names("four eyes; fear makes the wolf bigger; fear has big eyes", "тарсончак; чор чашм", "چهار چشم", "у страха глаза велики"),
+  "one-hand": names("one hand", "як даст садо; аз як даст", "یک دست صدا", "одной рукой; один в поле не воин"),
+  "drop-by-drop": names("drop by drop; little by little", "қатра қатра", "قطره قطره", "капля по капле; капля за каплей; по капле"),
+  "effort-and-blessing": names("god helps those who help themselves", "аз ту ҳаракат; аз худо баракат", "از تو حرکت; از خدا برکت", "на бога надейся"),
+  "friend-in-need": names("friend in need", "дӯстро дар сахтӣ; дӯст дар рӯзи сахтӣ", "دوست را در سختی; دوست آن باشد", "друг познаётся; друг познается; друзья познаются")
+}
+export const namesOf = id => Object.values(otherNames[id] || {}).flat()

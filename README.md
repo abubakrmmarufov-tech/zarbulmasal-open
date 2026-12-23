@@ -1,95 +1,119 @@
 # Zarbulmasal Open
 
-Read a Tajik or Persian literary text across scripts, trace its sources, and let an independent educational agent assemble a cited lesson. The first collection follows Rudaki’s Muliyan couplet into Tajik proverbs, vocabulary, and Samanid Bukhara. It also includes a reading of Saʿdi and bibliographic leads.
+Ask about Tajik and Persian literature in Tajik, Persian, Russian or English. The site answers from a small, cited collection: 42 records about poets, poems, proverbs, words, history and books, linked to 46 sources. If the collection has no answer, it says so and shows the closest records.
 
-[Open the live reading room](https://zarbulmasal-open.jomistudio.workers.dev/) · [Import URL](https://zarbulmasal-open.jomistudio.workers.dev/zarbulmasal) · [Published manifest](https://zarbulmasal-open.jomistudio.workers.dev/agent-manifest.json). The site needs no login or model key.
+[Open the site](https://zarbulmasal-open.zarbulmasal-open.workers.dev/). No account, key or payment is needed.
 
-## Run locally
+- **You don’t need a Tajik keyboard.** “Рудаки ки буд?” and “Rudaki ki bud?” work like «Рӯдакӣ кӣ буд?».
+- **It answers follow-ups.** After “Who was Rumi?” you can ask “Where did he die?” or “Translate it into Tajik”.
+- **It corrects a wrong attribution.** “Did Rudaki write Bani Adam?” gets “by Saadi, not by Rudaki”, with the source.
+- **One verse, two alphabets.** Select a word in Tajik Cyrillic and see the same word in Persian script.
+- **Questions stay on the device.** The guide runs in the browser and also works offline after the first visit.
+- **Other agents can use it.** The same guide is published as an importable agent network with read-only MCP tools.
 
-Requires Node.js 22 or newer. The server has no production npm dependencies.
+No language model is called. The answers are the records themselves, so the site cannot invent a poem or a source. The records can still contain mistakes: translations and word meanings were written with AI assistance and await review by a native-speaking specialist.
+
+## Run it
+
+Node.js 22 or newer. The site has no production dependencies. The build uses esbuild.
 
 ```sh
+npm ci
 npm start
 ```
 
-Open [the reading room](http://127.0.0.1:4177) and select **The Rudaki lesson**, then **Ask the guide**. You can also ask an everyday question, such as “Who wrote the Golestan?” Beside the answer heading, select **Ask a follow-up** to continue the current topic. **Start over** clears the reading session. On phones the page scrolls to the answer automatically.
+Open http://127.0.0.1:4177.
 
-The default service uses a deterministic catalog inference adapter. It matches questions against titles, aliases and content, selects published tools through the OpenAI-compatible streaming interface, and assembles source records without a provider account or model charge. It supports the subjects in the collection. Each displayed record is resolved again against the published catalog before rendering.
+## How an answer is found
 
-| Surface | Local address |
-|---|---|
-| Importable network | [http://127.0.0.1:4177/zarbulmasal](http://127.0.0.1:4177/zarbulmasal) |
-| Discovery | [agent-manifest.json](http://127.0.0.1:4177/agent-manifest.json), [links.json](http://127.0.0.1:4177/links.json) |
-| Portable agent graph | [zarbulmasal.network.json](http://127.0.0.1:4177/zarbulmasal.network.json) |
-| Browser execution | [runtime/index.js](http://127.0.0.1:4177/runtime/index.js) |
-| Direct retrieval API | `POST /mcp` for all six tools, or `POST /{domain}/mcp` for a single domain |
-| Source catalog | [catalog.json](http://127.0.0.1:4177/catalog.json) |
+1. The question is normalized. Tajik typed without special letters or in Latin letters is restored.
+2. Names of people and works are recognized in four languages, and a follow-up is linked to the last answer.
+3. Rules decide what is asked for: a fact, a word, a kind of record, a comparison or a remembered verse.
+4. If nothing is named, a search by meaning ranks the records. A small logistic regression model decides whether the best match is good enough to show.
+5. If the requested fact is not in the records, the answer is a refusal, not a guess.
+
+[How the search works](docs/SEARCH.md) describes each step, the evaluation and the known limits.
+
+## Evaluation
+
+A separate AI agent wrote 140 test questions without seeing the program. They were locked before the run, and each system ran once.
+
+| System | Correct (95% interval) | Correct refusals |
+|---|---|---|
+| **Version 0.3** | **84.3%** (77.4–89.4) | 43 of 44 |
+| Rules of version 0.2, same collection | 48.6% (40.4–56.8) | 39 of 44 |
+| Character trigrams | 47.1% (39.1–55.4) | 17 of 44 |
+| BM25 | 47.1% (39.1–55.4) | 26 of 44 |
+| Title match | 35.0% (27.6–43.2) | 32 of 44 |
+
+No native speaker has checked the questions yet, and the collection is small. The [evaluation folder](evaluation/README.md) holds all questions, results, limits and the commands to repeat the test.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A[Zarbulmasal reading room] --> B[Browser runtime]
-  P[Independent classroom agent] --> C[Portable network]
-  C --> B
-  B --> D[Cultural guide]
-  D --> E[Poetry, poets, proverbs, history, glossary and books specialists]
-  E --> F[Read-only MCP with scoped endpoints]
-  F --> G[Allowlisted corpus and source catalog]
-  B --> H[Caller-selected inference router]
-  F --> D
-  D --> I[Cited records and visible activity]
+  A[Reading room in the browser] --> D[Cultural guide]
+  P[Another website's agent] -->|imports the network| D
+  D --> E[Six specialists: poets, poems, proverbs, history, glossary, books]
+  E --> F[Read-only catalog tools]
+  F --> G[42 records with sources]
+  D --> I[Cited answer or a refusal]
 ```
 
-The import URL’s last segment is the network name. A caller derives the publisher’s manifest URL, finds the exact network entry, and fetches its resolved JSON over CORS. The agents run in the caller’s browser. The Zarbulmasal server serves the source records via MCP. A caller may use its own compatible model and credential. The peer manifest cannot choose the caller’s inference router. The network declares no private-context allow rules.
+On the site, the guide, the specialists and the tools all run inside the page. For an agent on another website, the tools run on the server through MCP.
 
-## Reproduce interoperability
+| Address | Content |
+|---|---|
+| `/zarbulmasal` | Import URL of the agent network |
+| `/agent-manifest.json`, `/links.json` | Discovery |
+| `/zarbulmasal.network.json` | The portable agent network |
+| `/mcp`, `/{kind}/mcp` | Read-only tools, all together or for one kind of record |
+| `/catalog.json` | All records and sources |
+| `/runtime/index.js` | Browser runtime for other hosts |
+
+The network asks for no private context and offers no action that writes data. The calling website chooses its own model and keeps its own key.
+
+## Test it
 
 ```sh
-npm ci
-npm test
-npm run audit:corpus
+npm test              # search, answers, follow-ups, server, records
+npm run audit:corpus  # every record has sources, rights and four languages
+npm run test:browser  # the site in Chrome: questions, history, languages, phone, keyboard, accessibility, offline
 ```
 
-Download the [contest-start release archive](https://codeload.github.com/cognizant-ai-labs/agentic-web/tar.gz/e4a8727d5c6807233b8976f28494bbdac7bc1c6e) into its own folder. Pass the absolute path to `skills/agentify-website/runtime` within that checkout to the browser suite.
+The browser tests use Google Chrome. Set `BROWSER_EXECUTABLE` to use another Chromium browser, and `APP_ORIGIN` to test a deployed site:
 
 ```sh
-OFFICIAL_RUNTIME=/absolute/path/to/official/skills/agentify-website/runtime npm run test:browser
+APP_ORIGIN=https://zarbulmasal-open.zarbulmasal-open.workers.dev npm run test:browser
 ```
 
-This suite starts a separate classroom site on another origin and loads the official runtime directly from that checkout. The classroom caller uses a separate tool-capable, deterministic fixture router and a synthetic test key. Its evidence includes exact discovery, consent, actual agent and MCP requests, four returned domains, and network inspection for keys and private context. It also checks everyday questions, follow-ups, topic reset, the phone result jump, RTL, keyboard operation and accessibility. On macOS the suite defaults to Chrome in Applications. Use `BROWSER_EXECUTABLE` to override the browser path. Screenshots and a JSON record of the observed results go to `.local/screenshots/` by default. The baseline Rudaki lesson returns seven records through four specialist MCP tools. The suite also checks that blocked and malformed partner responses fail closed.
-
-To repeat the same browser journeys against the public Worker from a clean checkout:
+A second suite starts a separate classroom website and lets its agent discover, approve and call the network. To run it with the original runtime instead of the modified copy in this repository, download the [upstream release](https://codeload.github.com/cognizant-ai-labs/agentic-web/tar.gz/e4a8727d5c6807233b8976f28494bbdac7bc1c6e) and pass its folder:
 
 ```sh
-APP_ORIGIN=https://zarbulmasal-open.jomistudio.workers.dev \
-OFFICIAL_RUNTIME=/absolute/path/to/official/skills/agentify-website/runtime npm run test:browser
+OFFICIAL_RUNTIME=/absolute/path/to/skills/agentify-website/runtime npm run test:peer
 ```
 
-For a manual demo, run `OFFICIAL_RUNTIME=/absolute/path/to/official/skills/agentify-website/runtime npm run demo:peer`. Open the printed classroom URL, select **Run the lesson**, review the destination and question, then choose **Allow once**. The fixture prints the cited lesson returned by the network.
+`npm run demo:peer` opens the same classroom for a manual demonstration.
 
-To check what a current partner sees, run the [upstream partner checker](https://github.com/cognizant-ai-labs/agentic-web/blob/973af218c654c3da30b013b7361a5f002bad2f94/skills/agentify-website/scripts/check_partner.mjs) from its checkout against the import URL. The upstream runtime bundled in this project comes from `ffae6f28aeb936b8ed05708c0b88a411736d1f34` with documented defensive changes. See [the verification matrix](docs/requirements.md).
+## Publish it
 
-## Host after release approval
+**Cloudflare Workers.** `npx wrangler@4 deploy` builds `dist/` and publishes it with the Worker in `src/worker.mjs`. To go back, run `npx wrangler@4 rollback`.
 
-Use a Node.js service with an HTTPS reverse proxy, a stable canonical URL and free browser access throughout judging. Set `NODE_ENV=production`, `PUBLIC_ORIGIN=https://your-host.example`, and the platform’s `PORT`. Set `HOST=0.0.0.0` if the platform requires it. The canonical origin determines the MCP and inference URLs in discovery responses. Provide HTTPS at the ingress and preserve CORS, streaming and the response headers. Use `/health` as the readiness URL. Deploy only on an approved account and origin.
+**Node.js server.** Set `NODE_ENV=production`, `PUBLIC_ORIGIN=https://your-host.example` and `PORT` behind an HTTPS proxy. `/health` reports whether the server is ready.
 
-For Cloudflare Workers, the pinned development and deployment commands are:
+For local development only, `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` can send the server's inference address to another model. Production refuses these settings. This path was not tested with a real provider.
 
-```sh
-npx --yes wrangler@4.171.0 dev --ip 127.0.0.1 --port 4188
-npx --yes wrangler@4.171.0 deploy
-```
+## Add a record
 
-Wrangler serves the public browser assets from `app/`. The Worker forwards discovery, catalog, MCP and inference requests to the same handler as the Node local server. The HTTPS deployment origin is used for its discovery URLs. The configuration uses no premium binding, custom domain, or model provider.
+1. Add it to `data/classics.mjs` or `data/corpus.mjs` with a title and description in four languages, at least one source and a rights category.
+2. List in `covers` the facts that the text really states. The guide refuses questions about facts that are not listed.
+3. Add names and spellings to `data/names.mjs` and themes to `data/subjects.mjs`.
+4. Run `node scripts/corpus-manifest.mjs`, then the tests.
 
-The default catalog adapter requires no model budget. For direct loopback development only, an operator may set `LLM_BASE_URL`, `LLM_MODEL` and, if needed, `LLM_API_KEY` for an authorized tool-capable router. Production rejects configured provider settings. Leave these variables unset on the public service. The independent caller fixture verifies HTTP and tool flow. No external provider was evaluated for the public release.
+Do not add full books, modern translations by other people, private material or keys.
 
-Before publishing an approved update, test the release inventory, run a Wrangler dry run, and identify the current rollback target with `wrangler deployments list`. Deploy from a clean checkout of the approved public revision. Verify `/health`, the browser journeys above and the public partner checker. If a regression blocks the site, run `wrangler rollback <previous-version-id>` in the Worker project and repeat the public checks. Keep the Worker URL serving HTTPS with no login or inference account through the official judging period.
+## Licences
 
+The code is under [MIT](LICENSE). The agent runtime in `app/runtime` comes from Cognizant AI Lab and is under [Apache-2.0](app/runtime/LICENSE.txt), with changes marked in the files. The fonts are under the [SIL Open Font License](app/fonts/LICENSE.txt). Records, translations and pictures have their own terms: see [credits](docs/attribution.md).
 
-## Contribute
-
-Add or revise independently cleared records in `data/corpus.mjs`, cite the evidence and assign a rights category. Run `node scripts/corpus-manifest.mjs`, then the corpus, unit and browser checks. Keep source evidence specific enough for a reader to verify the relevant claims. Cite a text edition for a poem and distinguish the historical narrative from editorial interpretation. Never add private app assets, full books, credentials, modern third-party translations, or private extraction inputs.
-
-Project code is prepared under [MIT](LICENSE), the bundled runtime under [Apache-2.0](app/runtime/LICENSE.txt), and the corpus and visual assets have [separate attribution and terms](docs/attribution.md). The original Flutter product is a separate project and supplied no code or dataset to this release candidate.
+This project is separate from the author's Flutter app and contains none of its code or data.

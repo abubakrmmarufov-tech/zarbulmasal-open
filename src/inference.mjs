@@ -1,12 +1,6 @@
 import { chooseLanguage, citedRecord, defaultModel, parseRequest, plan } from "./catalog.mjs"
+import { correctionText, refusalText } from "./messages.mjs"
 import { mcpNames } from "./protocol.mjs"
-
-const messages = {
-  en: "The open collection has no matching evidence for this question. Try Rudaki, Bukhara, Saʿdi, or a glossary word from either poem.",
-  tg: "Дар маҷмӯаи боз барои ин савол далели мувофиқ нест. Дар бораи Рӯдакӣ, Бухоро, Саъдӣ ё вожае аз ду шеър бипурсед.",
-  fa: "در مجموعهٔ باز شاهدی برای این پرسش پیدا نشد. دربارهٔ رودکی، بخارا، سعدی یا واژه‌ای از دو شعر بپرسید.",
-  ru: "В открытой коллекции нет подходящих источников. Спросите о Рудаки, Бухаре, Саади или о слове из одного из двух стихотворений."
-}
 
 function call(name, args, index) {
   return { index, id: `call_${name}_${index}`, type: "function",
@@ -49,7 +43,11 @@ export function catalogCompletion(body) {
   if (lookupName && matchedResults.length) return { content: JSON.stringify(matchedResults[0]) }
 
   const previous = priorReading(conversation, userIndex)
-  const { requested, matches, focus, usedContext } = plan(query, { previous })
+  const planned = plan(query, { previous })
+  const { requested, matches, focus, correction } = planned
+  // A refusal can lean on the last answer too: “Where is he buried?” names nobody by itself.
+  const alone = previous && !matches.length ? plan(query) : undefined
+  const usedContext = planned.usedContext || Boolean(alone && (alone.why !== planned.why || String(alone.about) !== String(planned.about)))
   const lang = chooseLanguage(query, selectedLanguage)
   const available = requested.filter(kind => tools.has(kind + "_specialist") && matches.some(record => record.kind === kind))
   if (!returns.length && available.length) {
@@ -67,27 +65,30 @@ export function catalogCompletion(body) {
     language: lang,
     records: found,
     focus: found.length ? focus : undefined,
-    usedContext: usedContext && found.length ? true : undefined,
+    usedContext: usedContext || undefined,
     missing: requested.filter(kind => !found.some(record => record.kind === kind)),
-    message: found.length ? undefined : messages[lang]
+    reason: found.length ? undefined : planned.why?.split(":")[0] || "unknown",
+    // The nearest records of a question that they do not answer.
+    near: found.length || !planned.about?.length ? undefined : planned.about,
+    // “X is by A, not by B”: the record ids behind that sentence.
+    correction: found.length ? correction : undefined,
+    message: found.length ? correction && correctionText(correction, lang) : refusalText(planned, lang)
   }) }
 }
 
-export function sendCatalogCompletion(res, body, result) {
-  const payload = { id: "catalog", created: Math.floor(Date.now() / 1000), model: defaultModel }
-  const { calls, content } = result
+// The OpenAI-compatible reply: one JSON object, or a stream of two events.
+export function completionReply(body, { calls, content }, created = Math.floor(Date.now() / 1000)) {
+  const payload = { id: "catalog", created, model: defaultModel }
+  const finish = calls ? "tool_calls" : "stop"
   if (body.stream !== true) {
     const message = calls ? { role: "assistant", content: null, tool_calls: calls.map(({ index, ...item }) => item) }
       : { role: "assistant", content }
-    res.setHeader("Content-Type", "application/json; charset=utf-8")
-    return res.end(JSON.stringify({ ...payload, object: "chat.completion",
-      choices: [{ index: 0, message, finish_reason: calls ? "tool_calls" : "stop" }] }))
+    return { type: "application/json; charset=utf-8", text: JSON.stringify({ ...payload, object: "chat.completion",
+      choices: [{ index: 0, message, finish_reason: finish }] }) }
   }
   const chunk = (delta, finish_reason = null) => `data: ${JSON.stringify({
     ...payload, object: "chat.completion.chunk", choices: [{ index: 0, delta, finish_reason }]
   })}\n\n`
-  res.setHeader("Content-Type", "text/event-stream; charset=utf-8")
-  res.setHeader("X-Nsdeploy-LLM-Route", "mock")
-  res.write(chunk(calls ? { role: "assistant", tool_calls: calls } : { role: "assistant", content }))
-  res.end(chunk({}, calls ? "tool_calls" : "stop") + "data: [DONE]\n\n")
+  return { type: "text/event-stream; charset=utf-8", route: "mock",
+    text: chunk(calls ? { role: "assistant", tool_calls: calls } : { role: "assistant", content }) + chunk({}, finish) + "data: [DONE]\n\n" }
 }

@@ -1,0 +1,10 @@
+data/sealed-v0.3-final.jsonl · 140 questions · sha256 511147b83b66
+Title match                  success  35.0 found  17.7 abstain C 100.0 D  37.5 precision 100.0 balanced  45.2
+   A 4/36  B1 1/10  B2 2/8  B3 1/4  B4 3/6  C 24/24  D 6/16  E 3/16  F 5/20   |  en 12/30  fa 15/37  ru 10/30  tg 12/43
+BM25                         success  47.1 found  41.7 abstain C  79.2 D  43.8 precision  81.4 balanced  50.4
+   A 26/36  B1 5/10  B2 1/8  B3 1/4  B4 2/6  C 19/24  D 7/16  E 0/16  F 5/20   |  en 16/30  fa 16/37  ru 17/30  tg 17/43
+Character trigrams           success  47.1 found  51.0 abstain C  66.7 D   6.3 precision  86.4 balanced  44.8
+   A 31/36  B1 9/10  B2 2/8  B3 0/4  B4 2/6  C 16/24  D 1/16  E 0/16  F 5/20   |  en 13/30  fa 17/37  ru 16/30  tg 20/43
+Zarbulmasal Open v0.2-rules  success  48.6 found  34.4 abstain C 100.0 D  75.0 precision  85.5 balanced  61.5
+   A 9/36  B1 3/10  B2 1/8  B3 1/4  B4 5/6  C 24/24  D 12/16  E 5/16  F 8/20   |  en 17/30  fa 18/37  ru 14/30  tg 19/43
+citations { returned: 67, valid: 67 } language { right: 124, n: 140 } {"bm25":{"threshold":5.5,"top":1},"trigrams":{"threshold":0.08,"top":1}}

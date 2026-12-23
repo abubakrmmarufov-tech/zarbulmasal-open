@@ -1,0 +1,10 @@
+data/blind-test.jsonl · 120 questions · sha256 689242b1014f
+Title match                  success  52.5 found  40.8 abstain C 100.0 D  56.3 precision  87.9 balanced  62.4
+   A 12/32  B1 3/10  B2 2/8  B3 1/6  B4 5/8  C 28/28  D 9/16  E 3/12   |  en 13/24  fa 18/34  ru 14/24  tg 18/38
+BM25                         success  50.0 found  51.3 abstain C  53.6 D  37.5 precision  88.1 balanced  49.5
+   A 24/32  B1 5/10  B2 1/8  B3 3/6  B4 6/8  C 15/28  D 6/16  E 0/12   |  en 13/24  fa 17/34  ru 13/24  tg 17/38
+Character trigrams           success  59.2 found  53.9 abstain C  92.9 D  25.0 precision  95.0 balanced  61.1
+   A 26/32  B1 5/10  B2 2/8  B3 4/6  B4 4/8  C 26/28  D 4/16  E 0/12   |  en 18/24  fa 21/34  ru 14/24  tg 18/38
+Zarbulmasal Open v0.1.0      success  54.2 found  38.2 abstain C 100.0 D  68.8 precision  92.1 balanced  63.4
+   A 12/32  B1 2/10  B2 0/8  B3 4/6  B4 5/8  C 28/28  D 11/16  E 3/12   |  en 15/24  fa 17/34  ru 16/24  tg 17/38
+citations { returned: 68, valid: 68 } language { right: 95, n: 120 } {"bm25":{"threshold":3,"top":1},"trigrams":{"threshold":0.09,"top":1}}
