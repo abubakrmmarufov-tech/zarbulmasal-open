@@ -2,11 +2,13 @@
 // The question and the records meet on shared ideas (data/thesaurus.mjs) and word stems.
 // A match counts only if it explains enough of the question, so an unknown topic is refused.
 import { records } from "../data/corpus.mjs"
+import { emptyWords } from "../data/empty-words.mjs"
 import { namesOf } from "../data/names.mjs"
 import { subjects } from "../data/subjects.mjs"
 import { concepts, outsideNames } from "../data/thesaurus.mjs"
 import { fold, normalize, stem, words } from "./words.mjs"
 import { soundKeys } from "./tajik-input.mjs"
+import { mostSimilar } from "./trigrams.mjs"
 
 const lookupTables = (() => {
   const exact = new Map(), prefixes = new Map()
@@ -25,51 +27,6 @@ export function ideas(word) {
   return [...found]
 }
 
-// Words that carry no topic: question words, helpers and polite phrases in four languages.
-const emptyWords = words(`a an the and or of in on at by to for from with about as is are was were be been being am do does did done has have had can could will would shall
-  should may might must i you he she it we they me him her us them my your his its our their this that these those there here who whom whose which what when where why how
-  tell show give say says said explain describe please want need read find looking look any some such many much more most very also just only even still really actually than then so if
-  not no yes ok hello hi thanks someone something anyone kind sort type name named called call know known teach teaches taught message materials pronounce pronounced pronunciation spell spelled spelling does another other else besides one ones two between into out up over all own once being long
-  come comes came go goes use used uses make makes made get got take takes let like mean means meaning meant refer refers title english tajik persian russian farsi
-  чи чӣ ки кӣ кист чист кадом куҷо куҷост кай чаро чанд чӣ чигуна гуна тавр тарз хел аз ба бо бе то дар бар барои бораи он ин ки ва ё ҳам на аст буд бошад ҳаст ҳастанд буданд мебошад
-  мешавад шавад шуд шуда шудааст кард карда кардааст кардаанд мекунад мекунанд мекард кун кунед намо намоед нишон деҳ диҳед бигӯ бигӯед гӯ гӯй гӯед мегӯянд мегӯяд гуфт гуфтааст шарҳ нақл маълумот маълумоти
-  мухтасар лутфан мехоҳам хоҳам донам метавон метавонед мумкин худ худи ӯ вай онҳо мо ман шумо маъно маънои маънояш маънӣ яъне омада омадааст меояд доранд дорад дошт дигар ҳар ҳама бисёр хеле низ як ду
-  оё магар инро онро ӯро вайро хонда навишта номи ном дорам чист чистанд ягон кас касе чизе ро меомӯзад меомӯзонад паём паёми мавод бештар муфассал боз
-  چه چی چیست کیست که کی کدام کجا کجاست چرا چند چگونه چطور جور از به با بی تا در بر برای درباره مورد این آن و یا هم نه است بود باشد هست هستند بودند می نمی شود شد شده
-  کرد کرده کند کنند کن کنید بده بدهید دهید بگو بگویید گفت گوید گویند توضیح شرح معرفی نشان لطفا لطفاً خواهم بدانم خود او وی آنها ما من شما معنی معنای یعنی منظور آمده دارد دارند داشت دیگر هر همه بسیار خیلی نیز فقط یک دو
-  را ها های ای ی نام کسی چیزی آیا رو چیه کیه آموزد درس درسی پیام بیشتر
-  что кто кого кому кем чей какой какая какое какие каком какой какую каким каких где куда откуда когда почему зачем как сколько ли и или а но да нет не ни в во на с со из изо от до для по о об обо при про за под над к ко у
-  это этот эта эти этого этой этом тот та те то том был была было были есть быть будет является мне меня я ты вы он она оно они его её ее их им ей него неё нее нему нём нем ней них нам мы свой свои так такой такая такое такие таких также учит учат чему материал материалы материалов подробнее подробно больше имеет называют называется называли тоже только ещё еще уже очень
-  разве неужели правда расскажи расскажите объясни объясните покажи покажите опиши скажи скажите назови пожалуйста хочу узнать можно найти прочитать читать почитать читается читают пишется пишут произносится произношение стоит значит означает означают значение говорится говорят переводится сказать другой другие другую другое один одна одно одну одной два чём чем
-  hello hi hey salom salaam salam thanks happen happens happened occurred event events s t ve re ll d m cant dont didnt doesnt isnt wont told someone everyone nobody nothing anything everything something without within while during before after again always never often sometimes maybe perhaps
-  get gets getting got done doing made keep kept put set seem seems seemed become became turn turned start starts started stop help helped show shown shows ask asked asks answer answers tell telling talk talks talking
-  good better best bad nice great big little lot lots bit few several enough each every both either neither own same new different total totally quite rather pretty right wrong sure fine ok okay yeah please thank
-  back down off out away around through across along near far here there where today tomorrow yesterday now later soon ago still yet already once twice time times day days era period age ages
-  granny grandma grandpa grandfather grandmother mum mom dad kids kid homework essay presentation report article project recommend suggest suitable fit fits need needed looking
-  connection connected connect relationship related relation link links linked compare comparison compared difference different differ similar same between versus understand understanding help helps
-  bring brings quote quoted cite mention mentions mentioned appear appears contain contains include includes included important importance famous interesting interested short briefly brief simple simply
-  modelled modeled based example examples please could student students pupil lesson class teacher school homework grade learn learning curious wondering wonder heard hear think thought idea ideas main first
-  true false belong belongs really difficult hard thing things people person way ways part parts really exactly according original full whole entire line lines
-  дуруст нодуруст рост тааллуқ душвор мушкил робита алоқа алоқаманд фарқ фарқи фарқият муқоиса монанд монандӣ овардааст оварда овардаанд истифода бурда кор корбурд фаҳмидан фаҳмонда мефаҳмонад донистан донам муҳим машҳур маъруф мухтасар кӯтоҳ сода
-  мисол дарс дарси хонанда хонандагон донишҷӯ омӯзгор муаллим синф мактаб савол ҷавоб имрӯз аслан асли асосӣ асосии пурра зикр ёфта меравад рафтааст сухан гап баён тасвир
-  درست نادرست متعلق دشوار سخت رابطه ارتباط مرتبط فرق تفاوت تفاوتی مقایسه شبیه شباهت آورده آورد استفاده کار فهمیدن فهم کمک مهم مشهور معروف کوتاه ساده مختصر مثال درس دانش‌آموز دانشجو معلم کلاس مدرسه سوال جواب امروز اصلی کامل ذکر سخن بیان تصویر
-  دارید داریم اینکه اینها آنکه چنین چنان همین همان سپس بعد قبل جا جای چیز آدم‌ها نوع گونه مردم فرد
-  время времена времени эпоху эпоха эпохи период раз день дня сегодня завтра вчера теперь сейчас потом затем снова всегда никогда иногда часто может быть можете могу нужно надо нужен нужна должен
-  хороший хорошая лучше лучший большой большая маленький новый старый целый целая целое целиком много мало больше меньше более менее самый самая самое самые каждый все весь всё вся всего всем
-  дедушка бабушка сын сыну дочь дочери друг-иностранец ребёнок ребенку говорил говорила говорили говорит говорят сказал сказала сказали спросил спросила звучит получится получается выходит посоветуй подскажите подскажи помоги ищу
-  дома где-то кто-то что-то как-то какой-нибудь какая-нибудь какое-нибудь кажется наверное вроде
-  замон замони замонҳо давр давра даврони вақт вақте гоҳ гоҳе ҳамеша ҳанӯз баъд баъди пеш пеши пас боз акнун дирӯз фардо рӯз рӯзе маро маҳз маълум мехоҳанд мехоҳем медонед медонӣ медиҳад медиҳанд мегӯед гуфтанд гуфтан
-  нависед хонед хондан хонам чунин чунон инро онро инҳо касоне бояд шояд балки агар зеро чунки лекин вале аммо ҳатто қариб нав хуб беҳтар беҳтарин калон хурд чандин бештар камтар лозим даркор тавсия маслиҳат писарам духтарам бобоям бибиям
-  салом ассалому алейкум раҳмат ташаккур рӯй дод ҳодиса воқеа гуногун ҷустан меҷӯям меҷӯем яке дигаре ду се панҷ ёбед диҳед расонед
-  زمان دوره دوران عهد وقت وقتی گاه همیشه هنوز پس پیش باز اکنون الان دیروز فردا امروزه روز روزی من مرا چون اگر زیرا چونکه ولی اما حتی تقریبا خوب بهتر بهترین بزرگ کوچک چندین بیشتر کمتر لازم باید شاید
-  سلام ممنون لطفا اتفاق افتاد رخ داد رسید رساند رسیده میکرد میکرده میکند میکنند میشود میشد میزیست میگوید میگویند میخواهم میتوان میتوانم میدهد خواندن بخوانم بخوانیم پیدا مناسب پیشنهاد توصیه پسرم دخترم پدربزرگم مادربزرگم
-  привет здравствуйте спасибо произошло случилось событие события прославился прославилась прославилось прославлен славится славился славилась
-  связь связаны связан связано связана отношение отношения сравни сравните сравнить сравнение разница отличие отличается похож похожи различие понять понимать помогает помогите использует используется упоминается упомянут встречается
-  содержит входит важен важна важно знаменит известен известна известно известный интересно коротко кратко просто пример урок урока ученик студент учитель школа класс вопрос ответ сегодня главный основной полный полностью целиком перевод переведите переведи
-  строка строки строку думаю интересует дайте дай привести приведите приведи посоветуйте именно вообще свое своё откуда пришло взялось правда неправда под именем имени принадлежит принадлежат принадлежало сложные сложных трудные трудных непонятные
-  ki kist chi chist ast bud ba bo az dar va ro ra in on un kadom kujo kuja chand chera chaguna chie kie kiye chiye yani ya'ne yane mani manish manoi mano maano she sher ye e
-  кардан будан шудан гуфтан хондан навиштан додан доштан омадан рафтан کردن بودن شدن گفتن داشتن دادن
-  meaning in dar borai darborai dar bora baroi mikard mekard mekunad kard karde karda kardast shud shudaast shode hast hastand digar man mo ma shumo shoma ro az to too tu tuye`)
 const empty = new Set(emptyWords)
 const emptyStems = new Set(emptyWords.map(stem))
 const isEmpty = word => empty.has(word) || (/^ن?می/u.test(word) && emptyStems.has(stem(word.replace(/^ن?می/u, "")))) || (!/^[a-z]+$/u.test(word) && stem(word).length > 3 && emptyStems.has(stem(word)))
@@ -77,12 +34,12 @@ const isEmpty = word => empty.has(word) || (/^ن?می/u.test(word) && emptyStems
 const kindIdeas = { poets: ["poet", "writer"], poems: ["poem", "couplet", "quatrain", "ghazal"], proverbs: ["proverb"], history: ["dynasty", "history"], glossary: ["word"], books: ["book", "edition"] }
 const requestIdeas = new Set(Object.values(kindIdeas).flat())
 // A capital is a city, a ghazal is a poem.
-const broader = { dushanbe: ["tajikistan"], khujand: ["tajikistan"], vakhsh: ["tajikistan"], tehran: ["iran"], shiraz: ["iran"], capital: ["city"], ghazal: ["poem"], quatrain: ["poem"], epic: ["poem"], memoir: ["book"] }
+const broader = { dushanbe: ["tajikistan"], khujand: ["tajikistan"], vakhsh: ["tajikistan"], panjakent: ["tajikistan"], hisor: ["tajikistan"], tehran: ["iran"], shiraz: ["iran"], capital: ["city"], ghazal: ["poem"], quatrain: ["poem"], epic: ["poem"], memoir: ["book"] }
 const contextWeight = 0.4
 const uniqueRarity = 3.3 // only one record of the collection holds the word
 const fieldWeight = { title: 2.2, alias: 2, subject: 2, excerpt: 1.4, description: 1 }
 
-function termsOf(word) {
+export function termsOf(word) {
   const known = ideas(word)
   return known.length ? known.map(id => "#" + id) : [stem(word)]
 }
@@ -161,7 +118,7 @@ export const unknownNames = query => questionTerms(query).filter(item => !item.k
 
 export const holdsTerm = (record, word) => termsOf(word).some(term => index.documents.find(item => item.record === record).weights.has(term))
 
-const places = new Set(["tajikistan", "iran", "dushanbe", "khorasan", "transoxiana", "tehran", "shiraz", "samarkand", "khujand", "herat", "tabriz", "balkh", "vakhsh", "konya", "nishapur", "tus", "cairo", "mecca", "badakhshan", "qubodiyon"].map(id => "#" + id))
+const places = new Set(["tajikistan", "iran", "dushanbe", "bukhara", "moscow", "india", "turkey", "afghanistan", "panjakent", "hisor", "uzbekistan", "khorasan", "transoxiana", "tehran", "shiraz", "samarkand", "khujand", "herat", "tabriz", "balkh", "vakhsh", "konya", "nishapur", "tus", "cairo", "mecca", "badakhshan", "qubodiyon"].map(id => "#" + id))
 
 export function questionTerms(query, chat, { every = false } = {}) {
   const text = normalize(query)
@@ -214,16 +171,21 @@ export function rank(query, { only, chat, every } = {}) {
   }).filter(item => item.hits).sort((a, b) => b.score - a.score)
 }
 
+const sameRequest = (asked, kind) => asked === "proverbs" ? kind === "proverbs" : asked === "poems" ? kind === "poems" || kind === "books" : asked === "books" ? kind === "books" : true
 const kindAsked = asked => Object.keys(kindIdeas).find(kind => asked.some(({ terms }) => terms.some(term => kindIdeas[kind].includes(term.slice(1)))))
 
-// The features of the confidence model, for the best candidate.
-export function features(ranked) {
-  const [first, second] = ranked
-  return [first.score / 10, first.coverage, first.missed / 5, Math.min(first.hits, 4) / 4, (first.score - (second?.score || 0)) / first.score, first.asksKind ? (first.rightKind ? 1 : first.coverage - 1) : 0]
+// The features of the confidence model, for the best candidate: how much of the question it explains, whether
+// it is of the requested kind, and whether the comparison by spelling (src/trigrams.mjs) agrees.
+const secondOpinion = (query, record) => {
+  const place = mostSimilar(query, 3).indexOf(record)
+  return place === 0 ? 1 : place > 0 ? 0.6 : 0
+}
+export function features([first], query) {
+  return [Math.log(first.score), first.coverage, first.missed / 5, Math.min(first.hits, 4) / 4, first.asksKind ? (first.rightKind ? 1 : first.coverage - 1) : 0, secondOpinion(query, first.record)]
 }
 // Logistic regression fitted on practice questions only (see docs/SEARCH.md).
-export const model = { bias: -1.606, weights: [1.449, 1.236, -1.096, 0.529, 0.421, 1.443], threshold: 0.55 }
-export const confidence = ranked => 1 / (1 + Math.exp(-features(ranked).reduce((sum, value, i) => sum + value * model.weights[i], model.bias)))
+export const model = { bias: -4.562, weights: [1.744, 0.832, -1.034, 0.47, 2.241, 1.1], threshold: 0.5 }
+export const confidence = (ranked, query) => 1 / (1 + Math.exp(-features(ranked, query).reduce((sum, value, i) => sum + value * model.weights[i], model.bias)))
 
 // “A poem where a reed cries”: one known word is enough when it is a subject of a single record of the requested kind.
 const onlyOneOfItsKind = ([first, ...others]) => first.rightKind && first.strong && first.coverage >= 0.5 &&
@@ -231,12 +193,14 @@ const onlyOneOfItsKind = ([first, ...others]) => first.rightKind && first.strong
 
 // A single shared word is not enough when other words stay unexplained, and a place in the question
 // has to be a place in the record: “the capital of Tajikistan” is not Bukhara.
-function acceptable(ranked, asked) {
+function acceptable(ranked, asked, query) {
   const [first] = ranked
-  if (!first || asked.every(isWeak) || (first.hits === 1 && first.missed > 0 && !onlyOneOfItsKind(ranked))) return false
-  if (asked.some(({ terms }) => terms.some(term => places.has(term)) && !terms.some(term => first.weights.has(term)))) return false
+  const unexplained = asked.some(item => !isWeak(item) && !item.terms.some(term => first?.weights.has(term)))
+  if (!first || asked.every(isWeak) || (first.hits === 1 && unexplained && !onlyOneOfItsKind(ranked))) return false
+  const askedPlaces = asked.filter(({ terms }) => terms.some(term => places.has(term)))
+  if (askedPlaces.length && !askedPlaces.some(({ terms }) => terms.some(term => first.weights.get(term) >= (first.record.kind === "history" ? fieldWeight.description : contextWeight)))) return false
   if (yearsMissing(asked, [first.record])) return false
-  return confidence(ranked) >= model.threshold || fullyExplained(ranked)
+  return confidence(ranked, query) >= model.threshold || fullyExplained(ranked)
 }
 
 // Every word of the question is found in one record, and no other record comes close:
@@ -274,11 +238,13 @@ export function bestMatches(query, { only, chat, topic } = {}) {
   const inKind = part => rank(part, { chat }).filter(item => !kindAsked(asked) || item.record.kind === kindAsked(asked))
   if (parts.length > 1) {
     const each = parts.map(part => inKind(part)[0])
-    if (each.every(item => item && item.coverage > 0.5)) return [...new Set(each.map(item => item.record))]
+    if (each.every(item => item?.strong && item.coverage > 0.5)) return [...new Set(each.map(item => item.record))]
   }
   const themed = topic && kindAsked(asked) ? aboutTopic(topic, kindAsked(asked), chat) : []
   if (themed.length) return themed
-  if (acceptable(ranked, asked)) return [ranked[0].record]
+  // “A proverb about money”: a poet or a dynasty would not be an answer.
+  const wrongKind = topic && ranked[0] && !sameRequest(kindAsked(asked), ranked[0].record.kind)
+  if (!wrongKind && acceptable(ranked, asked, query)) return [ranked[0].record]
   // “A saying about teamwork”: the topic alone decides when one record of that kind clearly carries it.
   if (topic && kindAsked(asked)) {
     const kind = kindAsked(asked)

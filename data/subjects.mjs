@@ -24,14 +24,22 @@ one-hand: unity group alone help
 drop-by-drop: patience saving drop
 effort-and-blessing: effort god
 friend-in-need: friend true hardship help
+bedil: philosophy ghazal india
+lohuti: anthem iran union
+tursunzoda: peace union
+loiq: language homeland modern
 samanids: dynasty court help literature
 bukhara: city capital literature
+ismoil-somoni: king dynasty state founder currency
+navruz: spring holiday heritage
+shashmaqom: music heritage
 tajik-scripts: script cyrillic latin arabic change
 golestan: story moral
 shahnama: epic king story
 masnavi: religion reed
 safarnama: travel
 yoddoshtho: memoir live
+tojikon: history people scholar
 `.trim().split("\n").map(line => {
   const [id, list] = line.split(": ")
   return [id, list.split(" ")]

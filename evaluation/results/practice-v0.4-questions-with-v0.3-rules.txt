@@ -1,0 +1,10 @@
+data/dev-v0.4.jsonl · 1239 questions · sha256 2912100a5021
+Title match                  success  37.4 found  24.6 abstain C  92.8 D  48.2 precision  92.3 balanced  50.5
+   A 85/503  B1 16/80  B2 11/65  B3 7/42  B4 35/49  C 211/233  D 61/123  E 24/102  F 13/42   |  en 108/305  fa 120/295  ru 106/263  tg 129/376
+BM25                         success  48.6 found  42.3 abstain C  80.4 D  43.0 precision  83.0 balanced  54.1
+   A 272/503  B1 31/80  B2 4/65  B3 16/42  B4 22/49  C 183/233  D 53/123  E 5/102  F 16/42   |  en 153/305  fa 150/295  ru 133/263  tg 166/376
+Character trigrams           success  54.4 found  56.4 abstain C  68.9 D  14.9 precision  86.0 balanced  52.7
+   A 337/503  B1 58/80  B2 16/65  B3 23/42  B4 33/49  C 164/233  D 23/123  E 5/102  F 15/42   |  en 159/305  fa 166/295  ru 145/263  tg 204/376
+Zarbulmasal Open v0.3-rules  success  88.3 found  92.1 abstain C  91.4 D  77.2 precision  96.1 balanced  89.2
+   A 440/503  B1 79/80  B2 61/65  B3 41/42  B4 47/49  C 214/233  D 97/123  E 84/102  F 31/42   |  en 258/305  fa 261/295  ru 234/263  tg 341/376
+citations { returned: 1219, valid: 1219 } language { right: 1218, n: 1239 } {"bm25":{"threshold":6,"top":1},"trigrams":{"threshold":0.09,"top":1}}

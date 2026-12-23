@@ -2,7 +2,7 @@
 // material, browsing and questions sent to one specialist.
 import { kinds, records } from "../data/corpus.mjs"
 import { namesOf } from "../data/names.mjs"
-import { normalize } from "./words.mjs"
+import { normalize, remembered } from "./words.mjs"
 
 export const terms = {
   poets: /\bpoets?\b|biograph|teach me about|who (?:was|is)|\b(?:born|died|die|lived|live)\b|шоир|зиндаг[иӣ]|к[иӣ]\s+(?:буд|аст)|кист|شاعر|زندگی|(?:که|کی)\s+(?:بود|است)|کیست|биограф|поэт|кто так/u,
@@ -12,10 +12,21 @@ export const terms = {
   glossary: /glossary|translate the|difficult words|defin|meaning of|words? (?:in|mean)|(?:and|about|explain) the words\b|калима|луғат|тарҷума|ترجمه|واژه|словар|перев|означа/u,
   books: /\b(?:books?|editions?|bibliography|reading)\b|read more|where (?:can|should|do) i (?:read|find)|further read|китоб|нашр|کتاب|چاپ|книг|изда/u
 }
-export const authorship = /who (?:wrote|composed|authored)|written by whom|who (?:is|was) (?:the|its) (?:author|writer|poet)(?! of (?:a|an|this week))|муаллиф|к[иӣ].*(?:навишт|суруд|гуфтааст|эҷод кард)|(?:шоир|нависанда)(?:аш| он| ин)? к[иӣ]|(?:چه کسی|کی).*(?:نوشت|سرود|گفته)|(?:شاعر|نویسنده|سراینده)(?:\s?\u200c?اش|ش| آن| این)? (?:کیست|که بود|چه کسی)|кто (?:\p{L}+ )?(?:написал|сочинил|создал|автор)|(?:^|\s)автор(?! статьи)/u
+export const authorship = /(?:which|what) (?:poet|writer|author) (?:wrote|said|composed)|(?:кадом|чӣ) (?:шоир|нависанда|адиб)\p{L}* (?:онро |инро )?(?:навишт|гуфт|суруд|эҷод)|(?:کدام|چه) (?:شاعر|نویسنده)\p{L}* (?:نوشت|گفته|گفت|سرود)|как(?:ой|ому) (?:поэт|писател|автор)\p{L}* (?:написал|сочинил|создал|принадлеж)|who (?:wrote|composed|authored)|written by whom|who (?:is|was) (?:the|its) (?:author|writer|poet)(?! of (?:a|an|this week))|муаллиф|к[иӣ].*(?:навишт|суруд|гуфтааст|эҷод кард)|(?:шоир|нависанда)(?:аш| он| ин)? к[иӣ]|(?:چه کسی|کی).*(?:نوشت|سرود|گفته)|(?:شاعر|نویسنده|سراینده)(?:\s?\u200c?اش|ش| آن| این)? (?:کیست|که بود|چه کسی)|кто (?:\p{L}+ )?(?:написал|сочинил|создал|автор)|(?:^|\s)автор(?! статьи)/u
 export const referencesRecentSubject = /\b(?:it|its|he|him|his|she|her|they|their|that|this)\b|^(?:and|also)\b|read more\b|more about\b|the words\b|words mean\b|\bӯ|дар бораи он|این شعر|آن را|آن شعر|что это|этом|этого|он написал/u
 // The same answer in another language: “And in Russian?”, “Инро ба англисӣ тарҷума кун”.
-export const forLanguageOnly = /^(?:and |also |please |now |а |ва |лутфан |و |لطفا )*(?:(?:(?:say|show|repeat|translate|explain|read) (?:it|that|this) )?(?:in|into|to) (?:english|tajik|persian|farsi|russian)|(?:инро |онро )?(?:ба|бо) (?:забони )?(?:англисӣ|тоҷикӣ|форсӣ|русӣ)(?: (?:тарҷума|нишон|шарҳ|такрор)?\s?(?:кун|кунед|гӯ|гӯй|гӯед|бигӯ|деҳ|диҳед))?|(?:این را |آن را )?به (?:زبان )?(?:انگلیسی|تاجیکی|فارسی|روسی)(?: (?:ترجمه|تکرار)?\s?(?:کن|کنید|بگو|بگویید))?|(?:(?:переведи|повтори|скажи|покажи|объясни)(?:те)? )?(?:это |его |её )?(?:по-(?:английски|таджикски|персидски|русски)|на (?:английск|таджикск|персидск|русск)(?:ом|ий)(?: язык(?:е)?)?))(?:[,،]?\s+(?:please|пожалуйста|лутфан|لطفا))?[?.!؟]*$/u
+const languages = {
+  en: "(?:english|tajik|persian|farsi|russian)", tg: "(?:забони )?(?:англисӣ|тоҷикӣ|форсӣ|русӣ)",
+  fa: "(?:زبان )?(?:انگلیسی|تاجیکی|فارسی|روسی)", ru: "по-(?:английски|таджикски|персидски|русски)"
+}
+// “How do you say it in Russian?”, “به روسی چه می‌گویند؟”
+const sayItIn = new RegExp(`^(?:and |also |а |ва |و |ҳам |هم )?(?:how (?:do|would) (?:you|we|they) say (?:it|this|that) in ${languages.en}|what is (?:it|this|that) in ${languages.en}` +
+  `|(?:ин |инро |онро )?(?:ба|бо) ${languages.tg} (?:чӣ|чӣ хел|чӣ тавр|чӣ гуна) (?:мешавад|мегӯянд|гуфта мешавад|мегӯем)` +
+  `|(?:این |این را |آن را )?(?:به|در) ${languages.fa} (?:چه|چی|چطور|چگونه) (?:می\\s?\u200c?)?(?:گویند|شود|شه|گن|گوییم)` +
+  `|(?:این را |آن را )?به ${languages.fa} هم (?:بگو|بگویید|بنویس|بنویسید|نشان بده|نشان دهید)|(?:инро |онро )?(?:ба|бо) ${languages.tg} ҳам (?:гӯ|гӯй|гӯед|бигӯ|бигӯед|нишон деҳ|нишон диҳед|нависед)` +
+  `|как (?:это |его |её )?(?:будет |сказать |звучит |говорят )?(?:это )?${languages.ru}(?: будет| звучит)?)[?.!؟]*$`, "u")
+export const forLanguageOnly = { test: text => sayItIn.test(text) || languageRequest.test(text) }
+const languageRequest = /^(?:and |also |please |now |а |ва |лутфан |و |لطفا )*(?:(?:(?:say|show|repeat|translate|explain|read) (?:it|that|this) )?(?:in|into|to) (?:english|tajik|persian|farsi|russian)|(?:инро |онро )?(?:ба|бо) (?:забони )?(?:англисӣ|тоҷикӣ|форсӣ|русӣ)(?: (?:тарҷума|нишон|шарҳ|такрор)?\s?(?:кун|кунед|гӯ|гӯй|гӯед|бигӯ|деҳ|диҳед))?|(?:این را |آن را )?به (?:زبان )?(?:انگلیسی|تاجیکی|فارسی|روسی)(?: (?:ترجمه|تکرار)?\s?(?:کن|کنید|بگو|بگویید))?|(?:(?:переведи|повтори|скажи|покажи|объясни)(?:те)? )?(?:это |его |её )?(?:по-(?:английски|таджикски|персидски|русски)|на (?:английск|таджикск|персидск|русск)(?:ом|ий)(?: язык(?:е)?)?))(?:[,،]?\s+(?:please|пожалуйста|лутфан|لطفا))?[?.!؟]*$/u
 const biographicalPrecision = /\b(?:exact (?:date|day|time|month)|time of day|(?:what|which) (?:month|day))\b/u
 const birthOrDeath = /\b(?:born|birth|died|die|death)\b/u
 const translatorIdentity = /\b(?:who (?:translated|is the translator)|translator of|(?:did|has) [^?]{1,100} translate)\b/u
@@ -79,7 +90,7 @@ const looseKey = word => word.replace(/kh|x/gu, "h").replace(/gh|q/gu, "g").repl
 const looseNames = index.filter(({ record }) => record.kind !== "glossary").flatMap(({ record, names }) => names.map(name => name.trim()).filter(name => /^[a-z]{6,}$/u.test(name)).map(name => [looseKey(name), record]))
 const looseMatch = (record, words) => words.map(word => /^[a-z]{6,}$/u.test(word) && looseNames.some(([key, owner]) => owner === record && key.length >= 5 && key === looseKey(word)) ? ` ${word} ` : undefined).find(Boolean)
 
-export function namedRecords(query) {
+export const namedRecords = remembered(query => {
   const searched = phrase(query)
   const words = tokens(query)
   const found = index.flatMap(({record, names}) => {
@@ -88,10 +99,13 @@ export function namedRecords(query) {
     return matched ? [{record, matched}] : []
   }).sort((a, b) => b.matched.length - a.matched.length)
   // “ҷӯи” inside the title “Бӯи ҷӯи Мӯлиён” is part of the title, so it does not name the glossary word.
-  return found.filter(({matched}, i) => found.slice(0, i).reduce((text, longer) =>
-    longer.matched.length > matched.length && longer.matched.includes(matched) ? text.replaceAll(longer.matched, "  ") : text,
-  searched).includes(matched))
-}
+  return found.flatMap(({record, matched}, i) => {
+    const rest = found.slice(0, i).reduce((text, longer) => longer.matched.length > matched.length && longer.matched.includes(matched) ? text.replaceAll(longer.matched, "  ") : text, searched)
+    if (rest.includes(matched)) return [{record, matched}]
+    const elsewhere = index.find(item => item.record === record).names.find(name => rest.includes(name))
+    return elsewhere ? [{record, matched: elsewhere}] : []
+  })
+})
 
 function searchKind(kind, words) {
   if (!words.length) return []

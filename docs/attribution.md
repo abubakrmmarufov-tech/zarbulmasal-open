@@ -1,6 +1,6 @@
 # Corpus and asset attribution
 
-The [release manifest](../data/release-manifest.json) identifies the source and rights basis of each of the 42 records. The [corpus release review](corpus-release-review.md) records what was checked and changed.
+The [release manifest](../data/release-manifest.json) identifies the source and rights basis of each of the 50 records. The [corpus release review](corpus-release-review.md) records what was checked and changed.
 
 - **Classical verse.** Eight short passages by Rudaki, Ferdowsi, Nosir Khusrav, Khayyam, Rumi, Saʿdi, Hafez and Kamol Khujandi are public-domain literary text, one couplet each. Every record links the edition that its text follows. The project claims no copyright in the verse. The Tajik Cyrillic texts are renderings of the same lines. The English and Russian texts are project reading translations. The publication excludes modern third-party translations, commentary, recordings and edition images.
 - **Word-by-word meanings.** `data/couplets.mjs` pairs each word in Cyrillic with the same word in Persian script and gives a short English and Russian meaning. The pairs and meanings are project reading aids, written with AI assistance. A test checks that the words rebuild the excerpts exactly. A native-speaking specialist has not reviewed them yet.

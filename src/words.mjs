@@ -5,6 +5,7 @@ export const normalize = value => value.toLowerCase().normalize("NFKC")
   .replace(/[يى]/gu, "ی").replace(/ك/gu, "ک").replace(/[ۀة]/gu, "ه").replace(/[أإٱ]/gu, "ا")
   .replace(/\p{Script=Arabic}[\p{M}]+/gu, part => part[0]).replace(/ـ/gu, "").replace(/ضرب[\s\u200c]*المثل/gu, "مثل")
   .replace(/[۰-۹]/gu, digit => String(digit.charCodeAt(0) - 0x6f0)).replace(/[٠-٩]/gu, digit => String(digit.charCodeAt(0) - 0x660))
+  .replace(/(\d)[ ,٬\u00a0\u202f](?=\d{3}(?!\d))/gu, "$1")
 
 // Folding makes ӯ and у, or ҷ and ч, the same letter, so a question typed on a Russian keyboard
 // and the standard spelling meet in the middle.
@@ -36,4 +37,16 @@ export function stem(word) {
     result = result.slice(0, -ending.length)
   }
   return result
+}
+
+// One question passes the same text through several rules, so the latest results are kept.
+export function remembered(compute, size = 60) {
+  const results = new Map()
+  return text => {
+    if (!results.has(text)) {
+      if (results.size >= size) results.delete(results.keys().next().value)
+      results.set(text, compute(text))
+    }
+    return results.get(text)
+  }
 }

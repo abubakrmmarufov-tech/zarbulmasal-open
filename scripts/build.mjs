@@ -18,14 +18,20 @@ await rm(dist, { recursive: true, force: true })
 await mkdir(new URL("static/", dist), { recursive: true })
 
 // Fonts and pictures
-const names = new Map()
+const names = new Map(), inlined = new Map()
+const smallPicture = 600 // bytes: a picture used by the styles costs less inside them than as a request
 for (const folder of ["fonts", "assets"]) for (const file of await readdir(new URL(folder + "/", app))) {
   if (file.endsWith(".txt")) continue
-  const data = await readFile(new URL(`${folder}/${file}`, app)), hashed = file.replace(/(\.\w+)$/u, `.${digest(data)}$1`)
+  const data = await readFile(new URL(`${folder}/${file}`, app))
+  if (file.endsWith(".svg") && data.length < smallPicture) {
+    inlined.set(`/${folder}/${file}`, `data:image/svg+xml;base64,${data.toString("base64")}`)
+    continue
+  }
+  const hashed = file.replace(/(\.\w+)$/u, `.${digest(data)}$1`)
   names.set(`/${folder}/${file}`, `/static/${hashed}`)
   await writeFile(new URL(`static/${hashed}`, dist), data)
 }
-const hashedLinks = text => [...names].reduce((result, [from, to]) => result.replaceAll(from, to), text)
+const hashedLinks = text => [...inlined, ...names].reduce((result, [from, to]) => result.replaceAll(from, to), text)
 
 // Scripts. Inside the page the agent runtime talks to local-network.js instead of the server.
 const localRuntime = {
@@ -46,6 +52,8 @@ const outputs = Object.entries(scripts.metafile.outputs)
 const publicName = file => "/" + file.replace(/^dist\//u, "")
 const main = publicName(outputs.find(([, output]) => output.entryPoint === "app/ui/main.js")[0])
 const others = outputs.map(([file]) => publicName(file)).filter(file => file !== main)
+// The search is only needed once a question is asked, so it gives way to the text, fonts and picture.
+const later = publicName(outputs.find(([, output]) => output.entryPoint === "app/ui/guide.js")[0])
 
 // The page
 const styles = hashedLinks((await transform(await readFile(new URL("style.css", app), "utf8"), { loader: "css", minify: true, target: "es2022" })).code.trim())
@@ -54,7 +62,7 @@ const fill = {
   head: [
     ...firstFonts.map(file => `<link rel="preload" as="font" type="font/woff2" href="${file}" crossorigin>`),
     `<script type="module" src="${main}"></script>`,
-    ...others.map(file => `<link rel="modulepreload" href="${file}">`),
+    ...others.map(file => `<link rel="modulepreload" href="${file}"${file === later ? ' fetchpriority="low"' : ""}>`),
     `<style>${styles}</style>`
   ].join("\n  "),
   languages: languageChoice("interface-language", "en", strings.en.interfaceLanguage),

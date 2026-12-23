@@ -24,7 +24,7 @@ const send = (path, body, headers = {}) => fetch(origin + path, {
 })
 
 test("the open corpus has explicit rights, traceable sources and translations", () => {
-  assert.deepEqual(validateCorpus().counts, { poets: 10, poems: 8, proverbs: 6, history: 3, glossary: 8, books: 7 })
+  assert.deepEqual(validateCorpus().counts, { poets: 14, poems: 8, proverbs: 6, history: 6, glossary: 8, books: 8 })
 })
 test("the Rudaki lesson requires four distinct domains", () => {
   assert.deepEqual(plan(guidePrompt).requested, ["poets", "poems", "proverbs", "glossary"])

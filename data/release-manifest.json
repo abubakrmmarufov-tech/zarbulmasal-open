@@ -9,12 +9,12 @@
     "languageNote": "Project editorial copy and translations were AI-assisted and source-checked."
   },
   "counts": {
-    "poets": 10,
+    "poets": 14,
     "poems": 8,
     "proverbs": 6,
-    "history": 3,
+    "history": 6,
     "glossary": 8,
-    "books": 7
+    "books": 8
   },
   "sources": {
     "rudaki": {
@@ -101,9 +101,17 @@
       "label": "Ganjoor · Shahnama, opening section",
       "url": "https://ganjoor.net/ferdousi/shahname/aghaz/sh1"
     },
+    "ferdowsiLife": {
+      "label": "Encyclopaedia Iranica · Ferdowsi, life",
+      "url": "https://www.iranicaonline.org/articles/ferdowsi-i/"
+    },
     "khayyam": {
       "label": "MacTutor, University of St Andrews · Omar Khayyam",
       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/"
+    },
+    "khayyamLife": {
+      "label": "Encyclopaedia Iranica · Omar Khayyam, life",
+      "url": "https://www.iranicaonline.org/articles/khayyam-omar/khayyam-omar-i-life/"
     },
     "khayyamPoem": {
       "label": "Ganjoor · Khayyam, quatrain 66",
@@ -129,6 +137,10 @@
       "label": "Dar al-Masnavi · The Life and Works of Rumi (PDF)",
       "url": "https://www.dar-al-masnavi.org/mawlana.encyclopaedia.pdf"
     },
+    "rumiTomb": {
+      "label": "Ministry of Culture and Tourism of Türkiye · Konya",
+      "url": "https://www.ktb.gov.tr/EN-99279/konya.html"
+    },
     "masnaviOpening": {
       "label": "Ganjoor · Masnavi, book 1, opening",
       "url": "https://ganjoor.net/moulavi/masnavi/daftar1/sh1"
@@ -136,6 +148,10 @@
     "hafez": {
       "label": "EBSCO Research Starters · Hafiz",
       "url": "https://www.ebsco.com/research-starters/biography/hafiz"
+    },
+    "hafezLife": {
+      "label": "Encyclopaedia Iranica · Hafez, life and times",
+      "url": "https://www.iranicaonline.org/articles/hafez-ii/"
     },
     "hafezTajik": {
       "label": "Rudaki Institute of Language and Literature · The language of Hafiz’s ghazals",
@@ -153,6 +169,10 @@
       "label": "Ministry of Internal Affairs of Tajikistan · Kamol Khujandi",
       "url": "https://www.mvd.tj/57-kamoli-huand.html"
     },
+    "kamolIranica": {
+      "label": "Encyclopaedia Iranica · Kamāl Khojandi",
+      "url": "https://www.iranicaonline.org/articles/kamal-kojandi/"
+    },
     "kamolPoem": {
       "label": "Ganjoor · Kamol Khujandi, ghazal 773",
       "url": "https://ganjoor.net/khojandi/ghazalkk/sh773"
@@ -160,6 +180,14 @@
     "jomi": {
       "label": "Khovar news agency · Honouring Abdurahman Jomi",
       "url": "https://khovar.tj/2014/09/buzurgdoshti-mavlono-abdura-1203-moni-1206-om-1251/"
+    },
+    "jomiLife": {
+      "label": "Encyclopaedia Iranica · Jāmi, life and works",
+      "url": "https://www.iranicaonline.org/articles/jami-i/"
+    },
+    "jomiTomb": {
+      "label": "Golha Project · Jami",
+      "url": "https://www.golha.co.uk/en/people/543"
     },
     "baharestan": {
       "label": "University of Oregon · Al-Beharistan (The Abode of Nature)",
@@ -172,6 +200,10 @@
     "ayni": {
       "label": "Committee on Language and Terminology of Tajikistan · Sadriddin Ayni",
       "url": "https://kumitaizabon.tj/tg/print/152"
+    },
+    "ayniLife": {
+      "label": "Hamilton College · Central Asian history: Sadriddin Ayni",
+      "url": "https://academics.hamilton.edu/central-asian-history/khalid-reformers"
     },
     "scripts": {
       "label": "Omniglot · Tajik alphabets",
@@ -200,6 +232,58 @@
     "qofila": {
       "label": "Moʿin Persian Dictionary · qāfila",
       "url": "https://vajehyab.com/moein/%D9%82%D8%A7%D9%81%D9%84%D9%87"
+    },
+    "bedil": {
+      "label": "Encyclopaedia Iranica · Bīdel, ʿAbd-al-Qāder",
+      "url": "https://www.iranicaonline.org/articles/bidel-bedil-mirza-abd-al-qader-b/"
+    },
+    "bedilTajik": {
+      "label": "Khovar news agency · Conference of Bedil scholars in Dushanbe",
+      "url": "https://khovar.tj/2017/12/ej-uzuri-ma-damat-dar-dushanbe-amoishi-bedilshinoson-barguzor-meshavad/"
+    },
+    "lohuti": {
+      "label": "Encyclopaedia Iranica · Lahuti, Abu’l-Qasem",
+      "url": "https://www.iranicaonline.org/articles/lahuti-abul-qasem/"
+    },
+    "lohutiTajik": {
+      "label": "Rudaki Institute of Language and Literature · Abulqosim Lohuti",
+      "url": "https://izar.tj/en/node/640"
+    },
+    "tursunzoda": {
+      "label": "Khovar news agency · Mirzo Tursunzoda, 114 years",
+      "url": "https://khovar.tj/2025/05/imr-z-ba-zodr-zi-vassofi-sul-u-d-st-mirzo-tursunzoda-114-sol-pur-meshavad/"
+    },
+    "loiq": {
+      "label": "Encyclopaedia Iranica · Lāyeq Šēr-ʿAli",
+      "url": "https://www.iranicaonline.org/articles/layeq-ser-ali/"
+    },
+    "loiqTajik": {
+      "label": "Khovar news agency · Loiq Sherali, 78 years",
+      "url": "https://khovar.tj/2019/05/oyad-az-sheru-suhan-b-i-vatan-imr-z-ba-zodr-zi-shoiri-hal-ii-to-ikiston-loi-sheral-78-sol-pur-meshavad/"
+    },
+    "ghafurov": {
+      "label": "Encyclopaedia Iranica · Gafurov, Bobodzhan",
+      "url": "https://www.iranicaonline.org/articles/gafurov/"
+    },
+    "ghafurovTajik": {
+      "label": "Khovar news agency · Symposium for 115 years of Bobojon Ghafurov",
+      "url": "https://khovar.tj/rus/2023/12/vystuplenie-prezidenta-respubliki-tadzhikistan-emomali-rahmona-na-mezhdunarodnom-simpoziume-bobodzhon-gafurov-krupnejshij-issledovatel-i-propagandist-istorii-tadzhikskogo-naroda-v-chest-115-letiya-aka/"
+    },
+    "somoni": {
+      "label": "National Bank of Tajikistan · Banknotes and coins",
+      "url": "https://nbt.tj/en/banknotes_coins/"
+    },
+    "navruz": {
+      "label": "UNESCO · Decision on Navruz (2016)",
+      "url": "https://ich.unesco.org/en/decisions/11.COM/10.B.1"
+    },
+    "sumanak": {
+      "label": "UNESCO · Culture of sumanak cooking",
+      "url": "https://ich.unesco.org/en/RL/culture-of-sumanak-sumalak-cooking-02336"
+    },
+    "shashmaqom": {
+      "label": "UNESCO · Shashmaqom music",
+      "url": "https://ich.unesco.org/en/RL/shashmaqom-music-00089"
     }
   },
   "records": [
@@ -244,6 +328,7 @@
       "rights": "new-editorial",
       "refs": [
         "fitzwilliam",
+        "ferdowsiLife",
         "agaKhan"
       ],
       "languages": [
@@ -260,7 +345,8 @@
       "kind": "poets",
       "rights": "new-editorial",
       "refs": [
-        "khayyam"
+        "khayyam",
+        "khayyamLife"
       ],
       "languages": [
         "en",
@@ -294,7 +380,8 @@
       "rights": "new-editorial",
       "refs": [
         "rumi",
-        "rumiLife"
+        "rumiLife",
+        "rumiTomb"
       ],
       "languages": [
         "en",
@@ -311,6 +398,7 @@
       "rights": "new-editorial",
       "refs": [
         "hafez",
+        "hafezLife",
         "hafezTajik"
       ],
       "languages": [
@@ -328,7 +416,8 @@
       "rights": "new-editorial",
       "refs": [
         "kamol",
-        "kamolLife"
+        "kamolLife",
+        "kamolIranica"
       ],
       "languages": [
         "en",
@@ -345,6 +434,8 @@
       "rights": "new-editorial",
       "refs": [
         "jomi",
+        "jomiLife",
+        "jomiTomb",
         "baharestan"
       ],
       "languages": [
@@ -361,7 +452,75 @@
       "kind": "poets",
       "rights": "new-editorial",
       "refs": [
-        "ayni"
+        "ayni",
+        "ayniLife"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "bedil",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "bedil",
+        "bedilTajik"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "lohuti",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "lohuti",
+        "lohutiTajik"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "tursunzoda",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "tursunzoda"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "loiq",
+      "kind": "poets",
+      "rights": "new-editorial",
+      "refs": [
+        "loiq",
+        "loiqTajik"
       ],
       "languages": [
         "en",
@@ -760,6 +919,57 @@
       "excerptUse": {}
     },
     {
+      "id": "ismoil-somoni",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "bukhara",
+        "bukharaUnesco",
+        "somoni"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "navruz",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "navruz",
+        "sumanak"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "shashmaqom",
+      "kind": "history",
+      "rights": "new-editorial",
+      "refs": [
+        "shashmaqom"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
       "id": "word-buy",
       "kind": "glossary",
       "rights": "new-editorial",
@@ -1007,6 +1217,23 @@
       "rights": "bibliographic-facts",
       "refs": [
         "ayni"
+      ],
+      "languages": [
+        "en",
+        "tg",
+        "fa",
+        "ru"
+      ],
+      "excerptLanguages": [],
+      "excerptUse": {}
+    },
+    {
+      "id": "tojikon",
+      "kind": "books",
+      "rights": "bibliographic-facts",
+      "refs": [
+        "ghafurovTajik",
+        "ghafurov"
       ],
       "languages": [
         "en",

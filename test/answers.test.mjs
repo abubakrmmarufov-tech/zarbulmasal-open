@@ -35,7 +35,7 @@ test("a question in other words finds the record by its meaning, in every langua
 })
 test("a missing fact, an unknown name or another subject is refused with its reason", () => {
   for (const [query, why] of [
-    ["How many children did Rudaki have?", "fact"], ["Who was Lohuti?", "outside"], ["Who was Shakespeare?", "unknown"], ["What is the capital of Canada?", "unknown"], ["hello", "greeting"]
+    ["How many children did Rudaki have?", "fact"], ["Who was Attar?", "outside"], ["Who was Shakespeare?", "unknown"], ["What is the capital of Canada?", "unknown"], ["hello", "greeting"]
   ]) {
     const { matches, why: reason } = plan(query)
     assert.deepEqual(matches, [], query)
@@ -69,14 +69,21 @@ test("sentences split without breaking abbreviations of names or losing text", (
 })
 test("the marked sentence is the one that answers the question", () => {
   const text = byId.get("rudaki").description.en
-  assert.match(sentences(text)[closestSentence("When did Rudaki die?", text)], /died around 941/)
+  const marked = (query, lang = "en", id = "rudaki") => sentences(byId.get(id).description[lang])[closestSentence(query, byId.get(id).description[lang])]
+  assert.match(marked("When did Rudaki die?"), /858–941/)
+  assert.match(marked("Where is Rudaki buried?"), /Panjrud/)
+  assert.match(marked("Who found the grave of Rudaki?"), /Ayni/)
+  assert.match(marked("Ҳофиз дар куҷо таваллуд шудааст?", "tg", "hafez"), /дар Шероз таваллуд/)
+  assert.match(marked("Где похоронен Айни?", "ru", "ayni"), /похоронен/)
+  assert.match(marked("فردوسی کی درگذشت؟", "fa", "ferdowsi"), /درگذشت/)
   assert.equal(closestSentence("Rudaki", text), -1)
 })
 
 test("where and when are different questions", () => {
   for (const query of ["Where was Kamol Khujandi born?", "Где родился Камол?", "Камоли Хуҷандӣ дар куҷо таваллуд шудааст?"]) assert.deepEqual(ids(query), ["kamol"], query)
-  assert.equal(plan("When was Kamol Khujandi born?").why, "fact:birth")
-  assert.equal(plan("Where was Rudaki born?").why, "fact:birthPlace")
+  assert.equal(plan("When was Saadi born?").why, "fact:birth")
+  assert.equal(plan("Where was Saadi born?").why, "fact:birthPlace")
+  assert.equal(plan("Where was Bedil born?").why, "fact:birthPlace")
 })
 test("a wrong author is corrected in every kind of question", () => {
   for (const query of ["Оё «Сафарнома»-ро Ҷомӣ навиштааст?", "Did Jomi write the Safarnama?", "Правда ли, что «Гулистан» написал Рудаки?", "«Банӣ Одам»-ро Ҳофиз гуфтааст?", "Разве «Бахаристан» не Хайям написал?"]) assert(plan(query).correction, query)

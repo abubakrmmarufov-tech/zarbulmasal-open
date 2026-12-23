@@ -1,5 +1,14 @@
 # Corpus release review
 
+## Version 0.4: eight more records and corrected texts
+
+Completed December 24, 2026, China time. Version 0.4 adds four poets (Bedil, Abulqosim Lohuti, Mirzo Tursunzoda, Loiq Sherali), three history and culture records (Ismoil Somoni, Navruz, Shashmaqom) and one book (“The Tajiks” by Bobojon Ghafurov). Together there are 50 records, linked to 67 sources.
+
+- Poems by Lohuti, Tursunzoda and Loiq are not quoted, because modern verse is under copyright. The records state facts only.
+- Records of several poets now also state facts that readers asked for, such as the burial place of Rudaki, with their sources.
+- A second AI reviewer read all Tajik, Persian and Russian texts of the records and the interface. Its corrections of grammar and wording were compared with the records before they were applied.
+- **No native-speaking specialist has reviewed the texts yet.** One spelling is marked for that review: «Бӯи ҷӯи» or «Бӯйи ҷӯйи» in the first line of Rudaki’s poem.
+
 ## Version 0.3: 26 more records
 
 Completed December 23, 2026, China time. Version 0.3 adds eight poets, six poems, four proverbs, one history record, three words and four books. Together with the first 16 records there are 42, linked to 46 sources.

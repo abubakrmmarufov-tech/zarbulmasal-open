@@ -1,9 +1,10 @@
+import { fileURLToPath } from "node:url"
 import { once } from "node:events"
 import { makeServer } from "../../src/server.mjs"
 import { teacherServer } from "./teacher.mjs"
 
-const officialRuntime = process.env.OFFICIAL_RUNTIME
-if (!officialRuntime) throw new Error("Set OFFICIAL_RUNTIME to the contest-start runtime folder as described in the README.")
+// The original runtime if its folder is given, otherwise the modified copy in this repository.
+const officialRuntime = process.env.OFFICIAL_RUNTIME || fileURLToPath(new URL("../../app/runtime", import.meta.url))
 const app = makeServer()
 await once(app.listen(0, "127.0.0.1"), "listening")
 const directory = `http://127.0.0.1:${app.address().port}`

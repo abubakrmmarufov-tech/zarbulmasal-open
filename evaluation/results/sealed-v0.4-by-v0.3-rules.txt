@@ -1,0 +1,46 @@
+data/sealed-v0.4.jsonl · 200 questions · sha256 6397ae7d1b3a
+Title match                  success  46.5 found  34.3 abstain C 100.0 D  54.2 precision 100.0 balanced  53.7
+   A 14/56  B1 5/12  B2 3/12  B3 1/6  B4 5/6  C 32/32  D 13/24  E 6/20  F 14/32   |  en 22/43  fa 23/54  ru 23/43  tg 25/60
+BM25                         success  55.5 found  52.6 abstain C  84.4 D  50.0 precision  82.7 balanced  57.2
+   A 38/56  B1 6/12  B2 2/12  B3 4/6  B4 6/6  C 27/32  D 12/24  E 4/20  F 12/32   |  en 23/43  fa 30/54  ru 27/43  tg 31/60
+Character trigrams           success  58.0 found  63.5 abstain C  78.1 D  16.7 precision  91.7 balanced  54.8
+   A 42/56  B1 10/12  B2 5/12  B3 6/6  B4 4/6  C 25/32  D 4/24  E 2/20  F 18/32   |  en 22/43  fa 36/54  ru 26/43  tg 32/60
+Zarbulmasal Open v0.3-rules  success  82.0 found  81.0 abstain C  96.9 D  66.7 precision  97.5 balanced  82.6
+   A 51/56  B1 11/12  B2 10/12  B3 5/6  B4 6/6  C 31/32  D 16/24  E 12/20  F 22/32   |  en 35/43  fa 41/54  ru 36/43  tg 52/60
+citations { returned: 174, valid: 174 } language { right: 193, n: 200 } {"bm25":{"threshold":6,"top":1},"trigrams":{"threshold":0.09,"top":1}}
+  ✗ Y013 A en «Whose poems do people open at random to tell their fortune?» need [hafez] got [] wrong []
+  ✗ Y024 A tg «Суманак аз чӣ тайёр мешавад?» need [navruz] got [] wrong []
+  ✗ Y036 A fa «آن مثلی که می‌گوید وقتی کسی را نبینی کم‌کم فراموشش می‌کنی چه بود؟» need [out-of-sight] got [] wrong []
+  ✗ Y039 A fa «ساز نی را از چه درست می‌کنند؟» need [word-nay] got [reed-song] wrong []
+  ✗ Y051 A ru «Кто из таджикских поэтов написал поэму «Сын Родины»?» need [tursunzoda] got [loiq] wrong [loiq]
+  ✗ Y066 B1 tg «Шашмаком гуфта чиро мегуянд?» need [shashmaqom] got [] wrong []
+  ✗ Y078 B2 fa «naser khosro chand bar rafte haj?» need [safarnama] got [] wrong []
+  ✗ Y079 B2 fa «ghafele yani chi? to ye robaei didamesh» need [word-qofila] got [] wrong []
+  ✗ Y085 B3 fa «اسمعیل سامانی از چه سالی تا چه سالی حکومت میکرد» need [ismoil-somoni] got [samanids] wrong []
+  ✗ Y113 C fa «هخامنشیان چند سال حکومت کردند؟» need [] got [ismoil-somoni] wrong [ismoil-somoni]
+  ✗ Y127 D en «How tall is Ismoil Somoni's mausoleum in Bukhara?» need [] got [ismoil-somoni] wrong [ismoil-somoni]
+  ✗ Y128 D en «What are the six maqoms called?» need [] got [shashmaqom] wrong [shashmaqom]
+  ✗ Y129 D en «Who was the first to translate Khayyam's quatrains into English?» need [] got [khayyam,caravan-of-life] wrong [khayyam,caravan-of-life]
+  ✗ Y133 D tg «Қадимтарин дастхати «Шоҳнома» дар куҷо нигоҳ дошта мешавад?» need [] got [knowledge-couplet,shahnama] wrong [knowledge-couplet,shahnama]
+  ✗ Y139 D fa «خیام چه معادله‌هایی را حل کرد؟» need [] got [khayyam] wrong [khayyam]
+  ✗ Y144 D ru «За что Лахути приговорили к смерти в Иране?» need [] got [lohuti] wrong [lohuti]
+  ✗ Y146 D ru «Сколько человек сейчас живёт в Бухаре?» need [] got [rudaki-edition,bukhara] wrong [rudaki-edition,bukhara]
+  ✗ Y147 D ru «Кто разработал таджикскую латиницу?» need [] got [tajik-scripts] wrong [tajik-scripts]
+  ✗ Y151 E en «I'm comparing how different poets praise knowledge. Which poems should I put side by side?» need [knowledge-couplet,tree-of-knowledge] got [] wrong []
+  ✗ Y152 E en «Who was the first head of the Tajik Writers' Union, and who led it from 1946?» need [lohuti,tursunzoda] got [tursunzoda] wrong []
+  ✗ Y153 E en «Which poets were buried in their own gardens?» need [ferdowsi,kamol] got [] wrong []
+  ✗ Y158 E tg «Ду мақол лозим аст: яке дар бораи ҳамкорӣ, дигаре дар бораи сабру тоқат.» need [one-hand,drop-by-drop] got [drop-by-drop] wrong []
+  ✗ Y159 E fa «کدام شعرهای این مجموعه به بخارا ربط دارند؟» need [shirazi-turk,muliyan-poem] got [] wrong []
+  ✗ Y162 E fa «دو تا ضرب‌المثل می‌خواهم که کلمهٔ «چشم» در آن‌ها باشد» need [out-of-sight,four-eyes] got [] wrong []
+  ✗ Y166 E ru «Какие таджикские традиции признаны ЮНЕСКО?» need [navruz,shashmaqom] got [navruz] wrong []
+  ✗ Y167 E ru «Рудаки служил у Исмаила Самани или у другого эмира? И когда правил Исмаил?» need [rudaki,ismoil-somoni] got [ismoil-somoni] wrong []
+  ✗ Y172 F en «Tell me about the life of Nasir Khusraw. » Is there a poem of his I could read?» need [tree-of-knowledge] got [caravan-of-life,khayyam] wrong [caravan-of-life,khayyam]
+  ✗ Y178 F tg «Камоли Хуҷандӣ дар куҷо таваллуд шудааст? » Баъд ба куҷо рафт?» need [kamol] got [] wrong []
+  ✗ Y180 F tg «Шеъри «Банӣ Одам» дар бораи чист? » Он дар кадом китоб омадааст?» need [golestan] got [bani-adam] wrong []
+  ✗ Y182 F tg «Калимаи «ҷӯй» чӣ маъно дорад? » ба русӣ чӣ мешавад?» need [word-juy] got [] wrong []
+  ✗ Y183 F tg «Дар бораи Садриддин Айнӣ нақл кун. » Занаш кӣ буд?» need [] got [ayni] wrong [ayni]
+  ✗ Y185 F fa «رودکی که بود؟ » در چه سال‌هایی زندگی می‌کرد؟» need [rudaki] got [yoddoshtho] wrong [yoddoshtho]
+  ✗ Y188 F fa «ابوالقاسم لاهوتی کیست؟ » کجا فوت کرد؟» need [lohuti] got [] wrong []
+  ✗ Y189 F fa «تاجیک‌ها امروز زبانشان را با چه خطی می‌نویسند؟ » قبل از آن چطور می‌نوشتند؟» need [tajik-scripts] got [] wrong []
+  ✗ Y190 F fa «شعر «این قافلهٔ عمر عجب می‌گذرد» چه می‌گوید؟ » ترجمهٔ انگلیسی‌اش را هم دارید؟» need [caravan-of-life] got [] wrong []
+  ✗ Y194 F ru «Что значит пословица «У труса четыре глаза»? » есть похожая русская?» need [four-eyes] got [] wrong []

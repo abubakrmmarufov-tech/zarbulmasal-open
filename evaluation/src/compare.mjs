@@ -3,7 +3,9 @@
 import { readFile } from "node:fs/promises"
 import { wilson } from "./metrics.mjs"
 
-const UNCERTAIN = new Set(["T042", "T062", "T090", "T105", "T110", "T111",
+// The author of the test for version 0.4 stored the doubtful labels with a reason in data/sealed-v0.4-uncertain.json.
+const listed = await readFile(new URL("../data/sealed-v0.4-uncertain.json", import.meta.url), "utf8").then(JSON.parse, () => ({}))
+const UNCERTAIN = new Set([...Object.keys(listed), "T042", "T062", "T090", "T105", "T110", "T111",
   "V009", "V035", "V056", "V060", "V062", "V063", "V092", "V094", "V104", "V106", "V107", "V110", "V114", "V115", "V117", "V120", "V122", "V127", "V137"])
 const files = process.argv.slice(2)
 

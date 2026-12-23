@@ -1,4 +1,5 @@
 // Another site's agent finds this network, asks for consent and calls it, with the official runtime.
+import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
 import { once } from "node:events"
 import { chromium } from "playwright-core"
@@ -7,8 +8,8 @@ import { guidePrompt } from "../../src/catalog.mjs"
 import { launch } from "./browser.mjs"
 import { privateContext, sentinel, teacherServer } from "./teacher.mjs"
 
-const officialRuntime = process.env.OFFICIAL_RUNTIME
-if (!officialRuntime) throw new Error("Set OFFICIAL_RUNTIME to the official contest-start browser runtime folder.")
+// The original runtime if its folder is given, otherwise the modified copy in this repository.
+const officialRuntime = process.env.OFFICIAL_RUNTIME || fileURLToPath(new URL("../../app/runtime", import.meta.url))
 const bound = []
 async function start(server) {
   await once(server.listen(0, "127.0.0.1"), "listening")

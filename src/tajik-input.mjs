@@ -1,20 +1,21 @@
 // Restores standard Tajik spelling in questions typed without a Tajik keyboard.
 // Two everyday habits are covered: Russian-keyboard Cyrillic (ҷӯй → чуй, Рӯдакӣ → Рудаки)
 // and Latin chat spelling (Rudaki ki bud?). Both are compared through one sound key.
-// The planner calls this only when the original question found nothing, so a question
-// that already works keeps its result.
+// The planner tries the restored text first only when it names more records than the typed text does.
+// Otherwise it is used when the typed text found nothing.
 import { records } from "../data/corpus.mjs"
 import { otherNames } from "../data/names.mjs"
+import { remembered } from "./words.mjs"
 
 // Words that show the question itself is Tajik or colloquial Persian, in standard spelling.
 const functionWords = ("кӣ кист чӣ чист буд аст ва аз дар бо ба бораи барои ин кадом кай куҷо чаро чанд дорад дошт " +
   "маъно маънои маънояш яъне шеър шеъри шеърро байт байти мақол мақоли зарбулмасал зарбулмасали калима калимаи вожа вожаи луғат " +
   "шоир шоири китоб китоби асар таърих таърихи дарбор дарбори пойтахт зиндагӣ зиндагии навиштааст навишта шудааст навишт суруд " +
-  "тарҷума тарҷумаи хон гӯй деҳ нишон фаҳмон маълумот нақл шарҳ ӯ ӯро онро инро вафот кард муаллифаш шеърашро ҷилд боб").split(" ")
+  "тарҷума тарҷумаи хон гӯй деҳ нишон фаҳмон маълумот нақл шарҳ ӯ ӯро онро инро вафот кард муаллифаш шеърашро ҷилд боб куҷост қабри оромгоҳи мақбараи зодгоҳи таваллуд марги меравад гуфтааст гуфт дорам доред мехоҳам лозим лутфан").split(" ")
 const english = /\b(?:the|what|who|whose|which|where|when|why|how|is|are|was|were|do|does|did|of|about|tell|show|me|my|and|for|with|please|a|an)\b(?!['’ʿ])/iu
 // “in” and “on” are English prepositions, but in chat spelling they are also ин (“this”) and он (“that”).
 const unclearEnglish = /\b(?:in|on)\b/iu
-const chatWord = /\b(?:az|dar|ki|kist|chi|chist|kadom|bud|ast|ba|va|baroi|borai|misra'?|she'?ri?|maqoli?|kay|key|koja|kujo|chon|chun|ney|nay|hame|yani|ya'ne)\b/iu
+const chatWord = /\b(?:az|dar|ki|kist|chi|chist|chiye|kiye|kadom|kudom|kujost|kojast|kojost|mano|qabri|aramgahe?|oromgohi|navishtaast|bud|ast|ba|va|baroi|borai|misra'?|she'?ri?|maqoli?|kay|key|koja|kujo|chon|chun|ney|nay|hame|yani|ya'ne)\b/iu
 
 const russian = /(?<!\p{L})(?:кто|что|чём|чем|как|какой|какая|какие|каким|где|когда|почему|это|для|про|из|на|о|об|и|в|с|она|его|её|или|мне|расскажи|объясни|покажи)(?!\p{L})/iu
 
@@ -85,7 +86,7 @@ function matchesName(name, tokens, start) {
 
 // Returns the question in standard Tajik spelling, or null when the text gives no sign
 // of being Tajik typed on another keyboard.
-export function restoreTajik(query) {
+export const restoreTajik = remembered(query => {
   const words = split(query)
   if (!words.length || words.some(word => /\p{Script=Arabic}/u.test(word))) return null
   if (russian.test(query) || (words.some(isLatin) && (english.test(query) || (unclearEnglish.test(query) && !chatWord.test(query))))) return null
@@ -109,7 +110,7 @@ export function restoreTajik(query) {
   }
   const isTajik = functionHits > 1 || (functionHits === 1 && nameHits > 0)
   return isTajik || nameHits > 1 ? { text: result.join(" "), isTajik } : null
-}
+})
 
 // True for Tajik or Persian typed in Latin letters. Unknown words are normal in such spelling.
 export const isChat = query => split(query).some(isLatin) && !english.test(query) && (chatWord.test(query) || Boolean(restoreTajik(query)))

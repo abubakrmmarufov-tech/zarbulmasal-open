@@ -1,0 +1,28 @@
+v0.4 against each other system, 200 questions, whole-question success
+  vs Zarbulmasal Open v0.3-rules gained 3  lost 2  p = 1.0000
+     gained: Y128 D en, Y180 F tg, Y182 F tg
+     lost: Y191, Y198
+  vs Title match                gained 85  lost 13  p = 0.0000
+  vs BM25                       gained 66  lost 12  p = 0.0000
+  vs Character trigrams         gained 63  lost 14  p = 0.0000
+
+Without the labels their author marked as uncertain
+  Zarbulmasal Open v0.4          146/178 = 82.0% [75.7, 87.0]
+  Zarbulmasal Open v0.3-rules    146/178 = 82.0% [75.7, 87.0]
+  Title match                    83/178 = 46.6% [39.4, 54.0]
+  BM25                           97/178 = 54.5% [47.2, 61.6]
+  Character trigrams             101/178 = 56.7% [49.4, 63.8]
+
+Tajik questions only, and spelling groups B1+B2 (Tajik and Persian typed without the right keyboard)
+  Zarbulmasal Open v0.4          tg 54/60 = 90.0% [79.9, 95.3]   B1+B2 21/24 = 87.5% [69.0, 95.7]
+  Zarbulmasal Open v0.3-rules    tg 52/60 = 86.7% [75.8, 93.1]   B1+B2 21/24 = 87.5% [69.0, 95.7]
+  Title match                    tg 25/60 = 41.7% [30.1, 54.3]   B1+B2 8/24 = 33.3% [18.0, 53.3]
+  BM25                           tg 31/60 = 51.7% [39.3, 63.8]   B1+B2 8/24 = 33.3% [18.0, 53.3]
+  Character trigrams             tg 32/60 = 53.3% [40.9, 65.4]   B1+B2 15/24 = 62.5% [42.7, 78.8]
+
+How failures split, per system: answerable with nothing returned / wrong or partial record / unanswerable but answered
+  Zarbulmasal Open v0.4          15 / 10 / 10
+  Zarbulmasal Open v0.3-rules    16 / 10 / 10
+  Title match                    77 / 13 / 17
+  BM25                           33 / 32 / 24
+  Character trigrams             16 / 34 / 34

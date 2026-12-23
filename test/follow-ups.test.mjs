@@ -20,7 +20,10 @@ test("“he” is the poet, also after a question about the book", () => {
   assert.deepEqual(ids(after("safarnama", "u ki bud?")), ["nosir-khusrav"])
 })
 test("a fact that is missing stays missing in a follow-up", () => {
-  for (const query of ["Where is he buried?", "Где он похоронен?", "Қабри ӯ дар куҷост?", "آرامگاه او کجاست؟"]) assert.equal(after("rudaki", query).why, "fact:grave", query)
+  for (const query of ["Where is he buried?", "Где он похоронен?", "Қабри ӯ дар куҷост?", "آرامگاه او کجاست؟"]) {
+    assert.equal(after("bedil", query).why, "fact:grave", query)
+    assert.deepEqual(ids(after("rudaki", query)), ["rudaki"], query)
+  }
 })
 test("a new subject does not lean on the last answer", () => {
   for (const query of ["Is it going to rain?", "Who wrote Hamlet?", "Кто автор «Войны и мира»?", "Кто президент?", "Обу ҳаво чӣ хел аст?", "چه کسی هملت را نوشت؟"]) assert.deepEqual(ids(after("bani-adam", query)), [], query)

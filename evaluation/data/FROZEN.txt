@@ -32,3 +32,18 @@ Rules fixed before the run:
 - 20 questions (category F) are the second step of a conversation. Zarbulmasal remembers its own answer to the first step, as on the site. The baselines search for both steps joined together.
 - The author marked 19 labels as uncertain (list in src/compare.mjs). The result without them is reported too.
 - One run. No change to the search or to the labels afterwards. All systems and all failures are reported.
+
+Version 0.4 search frozen 2026-12-23T15:52:18Z, before the sealed test for it was written
+dc1ba2d65ad7ebc1bda2bdbb677a1d85193e8f0affc69c3e2dc55cda3b88b66e  data/*.mjs + src/{browse,catalog,evidence,facts,follow-up,language,lists,messages,planner,rules,search,sentences,tajik-input,trigrams,verses,words}.mjs (joined in this order)
+Rules fixed at the same time:
+- The test has 200 new questions, written by a separate agent that sees only catalog-v0.4-for-author.json and SEALED-SET-GUIDELINES-v0.4.md.
+- Main result: share of all 200 questions handled correctly, judged by src/metrics.mjs as in the earlier tests.
+- Compared on the same questions and the same collection of 50 records: version 0.4, the unchanged rules of version 0.3, the three baselines tuned on data/dev-v0.4.jsonl, and the rules of version 0.2.
+- Version 0.4 replaces version 0.3 only if it handles more questions correctly than the rules of version 0.3 do.
+- Labels that the author marks as uncertain stay in the main result. The result without them is reported too.
+- One run. No change to the search or to the labels afterwards. All systems and all failures are reported.
+
+Sealed test for version 0.4 locked 2026-12-23T15:58:04Z, before any system ran on it
+6397ae7d1b3afdbec7329a1dc14503b4e643b570a6c83841b87832dc116e5602  data/sealed-v0.4.jsonl
+642451d0b3823da418111da3d21ab4d5646ad44d2d63f37d76f03941cef7a781  data/sealed-v0.4-uncertain.json
+The author marked 22 labels as uncertain, with reasons, in data/sealed-v0.4-uncertain.json.

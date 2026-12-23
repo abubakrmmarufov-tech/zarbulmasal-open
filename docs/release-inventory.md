@@ -1,6 +1,6 @@
 # Public source inventory
 
-The exact list of files in the public repository for version 0.3. The site itself is built into `dist/`, which is not stored in the repository. Private app material, contest documents, personal contact details and local test output stay outside.
+The exact list of files in the public repository for version 0.4. The site itself is built into `dist/`, which is not stored in the repository. Private app material, contest documents, personal contact details and local test output stay outside.
 
 ```text
 .env.example
@@ -78,6 +78,10 @@ app/ui/view.js
 data/classics.mjs
 data/corpus.mjs
 data/couplets.mjs
+data/empty-words.mjs
+data/heritage.mjs
+data/lines.mjs
+data/lives.mjs
 data/names.mjs
 data/release-manifest.json
 data/subjects.mjs
@@ -93,16 +97,21 @@ evaluation/data/BLIND-SET-GUIDELINES.md
 evaluation/data/FROZEN.txt
 evaluation/data/SEALED-SET-GUIDELINES-v0.3-final.md
 evaluation/data/SEALED-SET-GUIDELINES-v0.3.md
+evaluation/data/SEALED-SET-GUIDELINES-v0.4.md
 evaluation/data/blind-test.jsonl
 evaluation/data/catalog-v0.3-final-for-author.json
 evaluation/data/catalog-v0.3-for-author.json
+evaluation/data/catalog-v0.4-for-author.json
 evaluation/data/dev-v0.3-everyday.jsonl
 evaluation/data/dev-v0.3-new-questions-2.jsonl
 evaluation/data/dev-v0.3-new-questions.jsonl
 evaluation/data/dev-v0.3-old-questions.jsonl
+evaluation/data/dev-v0.4.jsonl
 evaluation/data/dev.jsonl
 evaluation/data/sealed-v0.3-final.jsonl
 evaluation/data/sealed-v0.3.jsonl
+evaluation/data/sealed-v0.4-uncertain.json
+evaluation/data/sealed-v0.4.jsonl
 evaluation/frozen-v0.3-first/data/classics.mjs
 evaluation/frozen-v0.3-first/data/corpus.mjs
 evaluation/frozen-v0.3-first/data/couplets.mjs
@@ -143,6 +152,8 @@ evaluation/results/dev-v0.2.json
 evaluation/results/live-parity-2026-12-23.txt
 evaluation/results/live-parity-v0.2-2026-12-23.txt
 evaluation/results/practice-v0.3.txt
+evaluation/results/practice-v0.4-questions-with-v0.3-rules.txt
+evaluation/results/practice-v0.4.txt
 evaluation/results/sealed-final-comparison.txt
 evaluation/results/sealed-final-v0.2-rules.json
 evaluation/results/sealed-final-v0.2-rules.txt
@@ -152,6 +163,13 @@ evaluation/results/sealed-v0.2-rules-on-v0.3-catalog.json
 evaluation/results/sealed-v0.2-rules.txt
 evaluation/results/sealed-v0.3.json
 evaluation/results/sealed-v0.3.txt
+evaluation/results/sealed-v0.4-by-v0.2-rules.json
+evaluation/results/sealed-v0.4-by-v0.2-rules.txt
+evaluation/results/sealed-v0.4-by-v0.3-rules.json
+evaluation/results/sealed-v0.4-by-v0.3-rules.txt
+evaluation/results/sealed-v0.4-by-v0.4.json
+evaluation/results/sealed-v0.4-by-v0.4.txt
+evaluation/results/sealed-v0.4-comparison.txt
 evaluation/results/site-parity-v0.3.txt
 evaluation/src/baselines.mjs
 evaluation/src/compare.mjs
@@ -175,6 +193,7 @@ src/follow-up.mjs
 src/headers.mjs
 src/inference.mjs
 src/language.mjs
+src/lists.mjs
 src/mcp.mjs
 src/messages.mjs
 src/planner.mjs
@@ -184,6 +203,7 @@ src/search.mjs
 src/sentences.mjs
 src/server.mjs
 src/tajik-input.mjs
+src/trigrams.mjs
 src/verses.mjs
 src/version.mjs
 src/words.mjs
@@ -196,7 +216,9 @@ test/browser/run.mjs
 test/browser/teacher.mjs
 test/core.test.mjs
 test/couplets.test.mjs
+test/facts.test.mjs
 test/follow-ups.test.mjs
+test/lists.test.mjs
 test/tajik-input.test.mjs
 test/trail.test.mjs
 wrangler.jsonc

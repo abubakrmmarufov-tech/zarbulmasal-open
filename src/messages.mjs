@@ -3,6 +3,11 @@ import { records } from "../data/corpus.mjs"
 
 const byId = new Map(records.map(record => [record.id, record]))
 const title = (id, lang) => (byId.get(id)?.title[lang] || "").replace(/\s*\(.*\)$/u, "")
+// A title that has quotation marks of its own, «Тоҷикон»-и Бобоҷон Ғафуров, gets no second pair.
+const quoted = (id, lang) => {
+  const name = title(id, lang)
+  return /[«“"]/u.test(name) ? name : lang === "en" ? `“${name}”` : `«${name}»`
+}
 
 const refusals = {
   greeting: {
@@ -12,10 +17,10 @@ const refusals = {
     ru: "Здравствуйте! Спросите о поэте, стихотворении, пословице, книге или отдельном слове."
   },
   fact: {
-    en: name => `The collection has a record on “${name}”, but it does not answer this question.`,
-    tg: name => `Дар маҷмӯа дар бораи «${name}» маълумот ҳаст, аммо ҷавоби ин савол дар он нест.`,
-    fa: name => `در مجموعه دربارهٔ «${name}» مطلبی هست، اما پاسخ این پرسش در آن نیست.`,
-    ru: name => `В коллекции есть запись «${name}», но ответа на этот вопрос в ней нет.`
+    en: name => `The collection has a record on ${name}, but it does not answer this question.`,
+    tg: name => `Дар маҷмӯа дар бораи ${name} маълумот ҳаст, аммо ҷавоби ин савол дар он нест.`,
+    fa: name => `در مجموعه دربارهٔ ${name} مطلبی هست، اما پاسخ این پرسش در آن نیست.`,
+    ru: name => `В коллекции есть запись ${name}, но ответа на этот вопрос в ней нет.`
   },
   outside: {
     en: "This person or work is not in the collection yet.",
@@ -26,7 +31,7 @@ const refusals = {
   topic: {
     en: "The collection has nothing on this topic.",
     tg: "Дар маҷмӯа дар ин мавзӯъ чизе ёфт нашуд.",
-    fa: "در مجموعه چیزی در این موضوع پیدا نشد.",
+    fa: "در مجموعه چیزی دربارهٔ این موضوع پیدا نشد.",
     ru: "На эту тему в коллекции ничего нет."
   },
   unknown: {
@@ -37,17 +42,17 @@ const refusals = {
   }
 }
 const corrections = {
-  en: (work, author, claimed) => `“${work}” is by ${author}, not by ${claimed}.`,
-  tg: (work, author, claimed) => `«${work}» асари ${author} аст, на асари ${claimed}.`,
-  fa: (work, author, claimed) => `«${work}» از ${author} است، نه از ${claimed}.`,
-  ru: (work, author, claimed) => `Автор «${work}» — ${author}, а не ${claimed}.`
+  en: (work, author, claimed) => `${work} is by ${author}, not by ${claimed}.`,
+  tg: (work, author, claimed) => `${work} асари ${author} аст, на асари ${claimed}.`,
+  fa: (work, author, claimed) => `${work} از ${author} است، نه از ${claimed}.`,
+  ru: (work, author, claimed) => `Автор ${work} — ${author}, а не ${claimed}.`
 }
 
 export function refusalText({ why = "unknown", about = [] }, lang) {
   const reason = why.split(":")[0]
-  if (reason === "fact" || (reason === "work" && about.length) || (reason === "unknown" && about.length)) return refusals.fact[lang](title(about[0], lang))
+  if (reason === "fact" || (reason === "work" && about.length) || (reason === "unknown" && about.length)) return refusals.fact[lang](quoted(about[0], lang))
   return (refusals[reason === "work" ? "outside" : reason] || refusals.unknown)[lang]
 }
 
 export const correctionText = ({ work, author, claimed }, lang) =>
-  corrections[lang](title(work, lang), title(author, lang), title(claimed, lang))
+  corrections[lang](quoted(work, lang), title(author, lang), title(claimed, lang))

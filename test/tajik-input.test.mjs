@@ -28,11 +28,11 @@ test("a restored question is answered in Tajik", () => {
 })
 test("ordinary English and Russian words are not turned into Tajik glossary words", () => {
   assert.deepEqual(ids("Tell me about joy"), ["caravan-of-life"]) // the poem on joy, not the word ҷӯй
-  for (const query of ["The boy next door", "Who was Lohuti of Kermanshah?", "a bud in my yard"]) {
+  for (const query of ["The boy next door", "Who was Attar of Nishapur?", "a bud in my yard"]) {
     assert.equal(restoreTajik(query), null, query)
     assert.deepEqual(ids(query), [], query)
   }
-  for (const query of ["Кто такой Лоик Шерали?", "Какая погода в Душанбе?", "Бедил ки буд?", "Loiq Sherali ki bud?", "Мирзо Турсунзода ки буд?", "Баҳор кай меояд?"]) {
+  for (const query of ["Кто такой Бозор Собир?", "Какая погода в Душанбе?", "Аттор ки буд?", "Gulrukhsor ki bud?", "Сотим Улуғзода ки буд?", "Зимистон кай меояд?"]) {
     assert.deepEqual(ids(query), [], query)
   }
 })
@@ -48,8 +48,10 @@ test("two catalog names joined by a conjunction return both records", () => {
   assert.deepEqual(ids("Расскажи о Саади и его книге «Гулистан».").sort(), ["golestan", "saadi"])
 })
 test("a word inside a title does not replace the titled poem, and a word is answered with its poem", () => {
-  assert.deepEqual(ids("Бӯи ҷӯи Мӯлиён"), ["muliyan-poem"])
-  assert.deepEqual(ids("What does ҷӯй mean in Бӯи ҷӯи Мӯлиён?"), ["word-juy", "muliyan-poem"])
+  for (const title of ["Бӯи ҷӯи Мӯлиён", "Бӯйи ҷӯйи Мӯлиён"]) { // both spellings are in use
+    assert.deepEqual(ids(title), ["muliyan-poem"])
+    assert.deepEqual(ids(`What does ҷӯй mean in ${title}?`), ["word-juy", "muliyan-poem"])
+  }
 })
 test("a Persian title typed as two words still names the book, and a question about its writer adds the writer", () => {
   assert.deepEqual(ids("شاه نامه را چه کسی سروده است؟"), ["shahnama", "ferdowsi"])
@@ -60,7 +62,7 @@ test("restoration never changes a question that already found records", () => {
 })
 test("neither restoration nor a conjunction weakens a refusal", () => {
   for (const query of ["Бухоро обу ҳаво чӣ гуна аст", "Нархи нон дар Бухоро чанд аст", "What did Rudaki and Saadi say about bitcoin",
-    "Are Rudaki and Saadi buried in London", "Rudaki and Bukhara weather"]) assert.deepEqual(ids(query), [], query)
+    "Did Rudaki and Saadi visit London", "Rudaki and Bukhara weather"]) assert.deepEqual(ids(query), [], query)
 })
 test("Latin “dar borai” reads as “дар бораи” and “он” may open a Tajik question", () => {
   assert.deepEqual(ids("Maqol dar borai chashm"), ids("Мақол дар бораи чашм"))

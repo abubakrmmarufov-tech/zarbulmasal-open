@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 
-const policy = styles => `default-src 'none'; script-src 'self'; style-src 'self'${styles}; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`
+const policy = styles => `default-src 'none'; script-src 'self'; style-src 'self'${styles}; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`
 
 export const siteHeaders = {
   "Content-Security-Policy": policy(""),

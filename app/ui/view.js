@@ -21,7 +21,7 @@ export function recordView(id, lang, { heading = "h3", marked = -1 } = {}) {
   const record = byId.get(id), t = strings[lang]
   const translation = record.excerpt?.[lang]
   const related = (record.related || []).filter(item => byId.has(item))
-  const title = html`${inLanguage(lang, record.title[lang])}`
+  const title = html`${inLanguage(lang, record.title[lang].replace(/-(?=\p{L})/gu, "-\u2060"))}` // “al-Din” stays on one line
   return html`<article class="record" data-record="${id}">
     <header>
       <p class="kind">${t.kind[record.kind]}</p>

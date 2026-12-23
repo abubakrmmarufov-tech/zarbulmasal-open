@@ -1,6 +1,6 @@
 # Zarbulmasal Open
 
-Ask about Tajik and Persian literature in Tajik, Persian, Russian or English. The site answers from a small, cited collection: 42 records about poets, poems, proverbs, words, history and books, linked to 46 sources. If the collection has no answer, it says so and shows the closest records.
+Ask about Tajik and Persian literature in Tajik, Persian, Russian or English. The site answers from a small, cited collection: 50 records about poets, poems, proverbs, words, history and books, linked to 67 sources. If the collection has no answer, it says so and shows the closest records.
 
 [Open the site](https://zarbulmasal-open.zarbulmasal-open.workers.dev/). No account, key or payment is needed.
 
@@ -36,15 +36,18 @@ Open http://127.0.0.1:4177.
 
 ## Evaluation
 
-A separate AI agent wrote 140 test questions without seeing the program. They were locked before the run, and each system ran once.
+A separate AI agent wrote 200 test questions without seeing the program. They were locked before the run, and each system ran once on the same 50 records.
 
 | System | Correct (95% interval) | Correct refusals |
 |---|---|---|
-| **Version 0.3** | **84.3%** (77.4–89.4) | 43 of 44 |
-| Rules of version 0.2, same collection | 48.6% (40.4–56.8) | 39 of 44 |
-| Character trigrams | 47.1% (39.1–55.4) | 17 of 44 |
-| BM25 | 47.1% (39.1–55.4) | 26 of 44 |
-| Title match | 35.0% (27.6–43.2) | 32 of 44 |
+| **Version 0.4** | **82.5%** (76.6–87.1) | 53 of 63 |
+| Rules of version 0.3 | 82.0% (76.1–86.7) | 53 of 63 |
+| Character trigrams | 58.0% (51.1–64.6) | 29 of 63 |
+| BM25 | 55.5% (48.6–62.2) | 39 of 63 |
+| Title match | 46.5% (39.7–53.4) | 46 of 63 |
+| Rules of version 0.2 | 44.5% (37.8–51.4) | 60 of 63 |
+
+Version 0.4 is one question ahead of the rules of version 0.3, which is no measurable difference. It adds eight records, corrected texts and list questions, but it does not choose records better.
 
 No native speaker has checked the questions yet, and the collection is small. The [evaluation folder](evaluation/README.md) holds all questions, results, limits and the commands to repeat the test.
 
@@ -56,7 +59,7 @@ flowchart LR
   P[Another website's agent] -->|imports the network| D
   D --> E[Six specialists: poets, poems, proverbs, history, glossary, books]
   E --> F[Read-only catalog tools]
-  F --> G[42 records with sources]
+  F --> G[50 records with sources]
   D --> I[Cited answer or a refusal]
 ```
 
@@ -87,7 +90,7 @@ The browser tests use Google Chrome. Set `BROWSER_EXECUTABLE` to use another Chr
 APP_ORIGIN=https://zarbulmasal-open.zarbulmasal-open.workers.dev npm run test:browser
 ```
 
-A second suite starts a separate classroom website and lets its agent discover, approve and call the network. To run it with the original runtime instead of the modified copy in this repository, download the [upstream release](https://codeload.github.com/cognizant-ai-labs/agentic-web/tar.gz/e4a8727d5c6807233b8976f28494bbdac7bc1c6e) and pass its folder:
+A second suite starts a separate classroom website and lets its agent discover, approve and call the network. `npm run test:peer` uses the modified runtime in this repository. To use the original one, download the [upstream release](https://codeload.github.com/cognizant-ai-labs/agentic-web/tar.gz/e4a8727d5c6807233b8976f28494bbdac7bc1c6e) and pass its folder:
 
 ```sh
 OFFICIAL_RUNTIME=/absolute/path/to/skills/agentify-website/runtime npm run test:peer
@@ -105,7 +108,7 @@ For local development only, `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` can se
 
 ## Add a record
 
-1. Add it to `data/classics.mjs` or `data/corpus.mjs` with a title and description in four languages, at least one source and a rights category.
+1. Add it to `data/classics.mjs`, `data/heritage.mjs` or `data/corpus.mjs` with a title and description in four languages, at least one source and a rights category.
 2. List in `covers` the facts that the text really states. The guide refuses questions about facts that are not listed.
 3. Add names and spellings to `data/names.mjs` and themes to `data/subjects.mjs`.
 4. Run `node scripts/corpus-manifest.mjs`, then the tests.
