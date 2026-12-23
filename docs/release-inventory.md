@@ -171,6 +171,7 @@ evaluation/results/sealed-v0.4-by-v0.4.json
 evaluation/results/sealed-v0.4-by-v0.4.txt
 evaluation/results/sealed-v0.4-comparison.txt
 evaluation/results/site-parity-v0.3.txt
+evaluation/results/site-parity-v0.4.txt
 evaluation/src/baselines.mjs
 evaluation/src/compare.mjs
 evaluation/src/fit-confidence.mjs
